@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "genesis:block/incubator_front_active",
+    "side": "genesis:block/incubator_side",
+    "top": "genesis:block/incubator_top",
+    "bottom": "genesis:block/incubator_bottom"
+  }
+}

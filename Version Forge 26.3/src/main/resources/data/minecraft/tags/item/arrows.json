@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "genesis:bioagent_arrow_herpes",
+    "genesis:bioagent_arrow_zombie",
+    "genesis:bioagent_arrow_corona"
+  ]
+}

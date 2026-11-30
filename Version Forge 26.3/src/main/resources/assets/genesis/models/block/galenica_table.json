@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "genesis:block/galenica_table_front",
+    "side": "genesis:block/galenica_table_side",
+    "top": "genesis:block/galenica_table_top",
+    "bottom": "genesis:block/galenica_table_bottom"
+  }
+}

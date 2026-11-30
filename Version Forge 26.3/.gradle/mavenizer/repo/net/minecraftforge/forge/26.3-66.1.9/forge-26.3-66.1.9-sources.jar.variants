@@ -1,0 +1,26 @@
+[
+  {
+    "name": "sources",
+    "attributes": {
+      "net.minecraftforge.mappings.channel": "official",
+      "net.minecraftforge.mappings.version": "26.3",
+      "org.gradle.category": "documentation",
+      "org.gradle.dependency.bundling": "external",
+      "org.gradle.docstype": "sources",
+      "org.gradle.libraryelements": "jar",
+      "org.gradle.status": "release",
+      "org.gradle.usage": "java-runtime"
+    },
+    "files": [
+      {
+        "name": "forge-26.3-66.1.9-sources.jar",
+        "url": "forge-26.3-66.1.9-sources.jar",
+        "size": 10097892,
+        "sha1": "3829e020d61e367d753b48631c5bfb6eb910df89",
+        "sha256": "b43891a0e757b5d4c653718cec7ae55dd63e7bbc6d87893fa8941e37fd2c18d8",
+        "sha512": "3a4ef6d0eac8a6a23458b1576b65fe68895beedf26f81b30cc2943cee3f339dda622dfd5a584c13d4c8440688ac697c6b7853ce4628a63aa78f401fb869c6c4c",
+        "md5": "1753ae4a1f3037b0b545eb35fecb6b8b"
+      }
+    ]
+  }
+]

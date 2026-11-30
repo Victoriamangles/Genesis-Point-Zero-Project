@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "genesis:bioseal"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "genesis:bioseal"
+      }
+    ]
+  }
+}

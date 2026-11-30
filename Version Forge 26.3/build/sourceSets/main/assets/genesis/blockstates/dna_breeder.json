@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "genesis:block/dna_breeder"
+    },
+    "active=true,facing=north": {
+      "model": "genesis:block/dna_breeder_active"
+    },
+    "active=false,facing=east": {
+      "model": "genesis:block/dna_breeder",
+      "y": 90
+    },
+    "active=true,facing=east": {
+      "model": "genesis:block/dna_breeder_active",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "genesis:block/dna_breeder",
+      "y": 180
+    },
+    "active=true,facing=south": {
+      "model": "genesis:block/dna_breeder_active",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "genesis:block/dna_breeder",
+      "y": 270
+    },
+    "active=true,facing=west": {
+      "model": "genesis:block/dna_breeder_active",
+      "y": 270
+    }
+  }
+}

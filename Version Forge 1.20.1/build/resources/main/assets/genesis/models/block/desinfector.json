@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "genesis:block/desinfector_front",
+    "side": "genesis:block/desinfector_side",
+    "top": "genesis:block/desinfector_top",
+    "bottom": "genesis:block/desinfector_bottom"
+  }
+}

@@ -1,0 +1,24 @@
+Minecraft Maven is up-to-date, took 0:00.525
+Reusing configuration cache.
+> Task :processTestResources NO-SOURCE
+> Task :processResources UP-TO-DATE
+
+> Task :compileJava
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+
+> Task :classes
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :glibsJar
+> Task :jar
+> Task :assemble
+> Task :build
+
+[Incubating] Problems report is available at: file:///E:/Minecraft%20Projekt/Genesis-Point-Zero-Project/forge-26.3/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2s
+4 actionable tasks: 3 executed, 1 up-to-date
+Configuration cache entry reused.

@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="genesis"
+version="0.1.0"
+displayName="Genesis Point Zero"
+authors="Victoriamangles"
+description='''Virus-, Bakterien- und DNA-Oekosystem fuer das TechnoKalypse-Modpack.'''
+
+[[dependencies.genesis]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.4,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.genesis]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

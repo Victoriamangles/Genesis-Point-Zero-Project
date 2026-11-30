@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "genesis:block/centrifuge_front",
+    "side": "genesis:block/centrifuge_side",
+    "top": "genesis:block/centrifuge_top",
+    "bottom": "genesis:block/centrifuge_bottom"
+  }
+}

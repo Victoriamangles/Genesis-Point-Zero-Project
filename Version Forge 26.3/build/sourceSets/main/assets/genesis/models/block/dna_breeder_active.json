@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "genesis:block/dna_breeder_front_active",
+    "side": "genesis:block/dna_breeder_side",
+    "top": "genesis:block/dna_breeder_top",
+    "bottom": "genesis:block/dna_breeder_bottom"
+  }
+}

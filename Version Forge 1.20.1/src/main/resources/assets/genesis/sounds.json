@@ -1,0 +1,32 @@
+{
+  "corona_cough": {
+    "subtitle": "subtitles.genesis.corona_cough",
+    "sounds": [
+      {
+        "name": "minecraft:mob/panda/sneeze1",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/panda/sneeze2",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/panda/sneeze3",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "herpes_scratch": {
+    "subtitle": "subtitles.genesis.herpes_scratch",
+    "sounds": [
+      {
+        "name": "minecraft:block/sweet_berry_bush/break1",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block/sweet_berry_bush/break2",
+        "pitch": 1.4
+      }
+    ]
+  }
+}
