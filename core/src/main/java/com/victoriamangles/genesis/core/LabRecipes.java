@@ -22,7 +22,9 @@ public final class LabRecipes {
         INCUBATOR("incubator", 2, true, 1000, 3600),
         ANALYSER("dna_analyser", 1, false, 1000, 3600),
         BREEDER("dna_breeder", 3, false, 2000, 6000),
-        WARHEADS("military_warheads_table", 2, false, 500, 2400);
+        WARHEADS("military_warheads_table", 2, false, 500, 2400),
+        DESINFECTOR("desinfector", 2, false, 500, 2400),
+        GALENICA("galenica_table", 3, false, 100, 200);
 
         public final String id;
         public final int inputs;
@@ -39,6 +41,9 @@ public final class LabRecipes {
             return null;
         }
     }
+
+    /** Platzhalter-Item: kontaminierte Waffe im Desinfector bzw. deren gereinigte Kopie. */
+    public static final String CONTAMINATED = "contaminated_weapon", CLEANED = "cleaned_weapon";
 
     /** Inhalt eines Eingangs-Slots; {@code item == null} = leer. */
     public record Stack(String item, int count, SampleInfo info) {
@@ -91,6 +96,11 @@ public final class LabRecipes {
             case ANALYSER -> analyser(in[0]);
             case BREEDER -> breeder(in);
             case WARHEADS -> warheads(in);
+            case DESINFECTOR -> in[0].is(CONTAMINATED) && in[1].is("soap") ? "clean" : null;
+            case GALENICA -> {
+                GalenicaRecipes.Recipe r = GalenicaRecipes.find(in);
+                yield r == null ? null : r.id();
+            }
         };
     }
 
@@ -127,6 +137,9 @@ public final class LabRecipes {
     private static String breeder(Stack[] in) {
         Stack a = in[0], b = in[1], c = in[2];
         if (geneSyringe(a) && geneSyringe(b)) return "combine";
+        // synthetic gene: herpes profile ("herpes DNA") + plasmid carrier ("enzyme carrier")
+        if (a.is("pathogen_profile") && PathogenDefinitions.HERPES.equals(a.info().pathogen) && b.is("plasmid_carrier")
+                && c.is("plasmid_syringe_empty")) return "cleanse";
         if (a.is("gene_material_raw") && !a.info().gene.isEmpty() && b.is("plasmid_carrier") && c.is("plasmid_syringe_empty")) {
             GeneRarity r = GeneSources.rarityOf(a.info().gene);
             int need = r == null ? GeneRarity.COMMON.dnaAmount : r.dnaAmount;
@@ -153,6 +166,12 @@ public final class LabRecipes {
      */
     public static Result finish(Machine m, String program, Stack[] in, int purity, Random random, ToDoubleFunction<GeneRarity> rate) {
         return switch (m) {
+            case DESINFECTOR -> new Result(new int[]{1, 1}, List.of(new CentrifugeRecipes.Output(CLEANED, 1, new SampleInfo())), false);
+            case GALENICA -> {
+                GalenicaRecipes.Recipe r = GalenicaRecipes.find(in);
+                yield new Result(GalenicaRecipes.consume(r, in),
+                        List.of(new CentrifugeRecipes.Output(r.result(), r.count(), new SampleInfo())), false);
+            }
             case INCUBATOR -> incubatorResult(program, in, purity);
             case ANALYSER -> analyserResult(program, in[0], purity, random);
             case BREEDER -> breederResult(program, in, random, rate);
@@ -214,6 +233,10 @@ public final class LabRecipes {
             SampleInfo d = new SampleInfo();
             d.gene = String.join(",", all);
             return new Result(new int[]{1, 1, 0}, List.of(new CentrifugeRecipes.Output("plasmid_syringe_filled", 1, d)), false);
+        }
+        if (program.equals("cleanse")) {
+            if (random.nextDouble() >= rate.applyAsDouble(GeneRarity.LEGENDARY)) return new Result(new int[]{1, 0, 0}, List.of(), true);
+            return new Result(new int[]{1, 1, 1}, List.of(new CentrifugeRecipes.Output("gene_dna_cleanse_herpes", 1, new SampleInfo())), false);
         }
         String gene = in[0].info().gene;
         GeneRarity r = orCommon(GeneSources.rarityOf(gene));

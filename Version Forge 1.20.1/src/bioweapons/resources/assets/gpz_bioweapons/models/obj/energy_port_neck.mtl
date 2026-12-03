@@ -1,0 +1,13 @@
+newmtl dark
+map_Kd #dark
+
+newmtl grey
+map_Kd #grey
+
+newmtl red
+Ka 1.0 1.0 1.0
+map_Kd #red
+
+newmtl white
+map_Kd #white
+

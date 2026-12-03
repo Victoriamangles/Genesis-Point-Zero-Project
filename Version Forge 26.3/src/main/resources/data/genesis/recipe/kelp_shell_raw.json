@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:kelp",
+    "minecraft:kelp",
+    "minecraft:kelp",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "genesis:kelp_shell_raw",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "gpz_bioweapons:dense_powder"
+  }
+ },
+ "result": {
+  "item": "gpz_bioweapons:ultra_powder"
+ }
+}

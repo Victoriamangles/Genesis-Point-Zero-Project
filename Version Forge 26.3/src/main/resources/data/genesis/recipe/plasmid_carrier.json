@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:slime_ball",
+    "minecraft:bone_meal",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "genesis:plasmid_carrier",
+    "count": 2
+  }
+}

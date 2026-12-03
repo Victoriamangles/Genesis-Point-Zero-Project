@@ -61,6 +61,13 @@ public final class GenesisCommand {
                                 .then(Commands.argument("pathogen", StringArgumentType.greedyString())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(GenesisRegistries.PATHOGENS.ids(), b))
                                         .executes(GenesisCommand::cure))))
+                        .then(Commands.literal("strain").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("contagion", FloatArgumentType.floatArg(0.25f, 3f))
+                                        .then(Commands.argument("speed", FloatArgumentType.floatArg(0.25f, 3f))
+                                                .then(Commands.argument("severity", FloatArgumentType.floatArg(0.25f, 3f))
+                                                        .then(Commands.argument("pathogen", StringArgumentType.greedyString())
+                                                                .suggests((c, b) -> SharedSuggestionProvider.suggest(GenesisRegistries.PATHOGENS.ids(), b))
+                                                                .executes(GenesisCommand::strain)))))))
                         .then(Commands.literal("stage").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("stage", IntegerArgumentType.integer(0, 10))
                                         .then(Commands.argument("pathogen", StringArgumentType.greedyString())
@@ -132,7 +139,8 @@ public final class GenesisCommand {
             PathogenState s = PathogenManager.read(tag);
             String line = s.stage == 0 ? " - " + id + ": Inkubation/incubation " + s.incubation / 20 + " s"
                     : " - " + id + ": Stufe/stage " + s.stage + " (" + s.timer / 20 + " s)" + (s.expired ? " [abgelaufen/expired]" : "");
-            c.getSource().sendSuccess(() -> Component.literal(line), false);
+            String strain = com.victoriamangles.genesis.pathogen.Strains.describe(com.victoriamangles.genesis.pathogen.Strains.read(tag));
+            c.getSource().sendSuccess(() -> Component.literal(line + strain), false);
         });
         return d.activePathogens.size();
     }
@@ -170,6 +178,25 @@ public final class GenesisCommand {
         if (path == null) return 0;
         PathogenManager.setStage(p, path, IntegerArgumentType.getInteger(c, "stage"));
         c.getSource().sendSuccess(() -> Component.translatable("message.genesis.cmd.result", "STAGE " + PathogenManager.stage(p, path.getId().toString())), true);
+        return 1;
+    }
+
+    private static int strain(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        IPathogen path = pathogen(c);
+        GenesisPlayerData d = PlayerDataEvents.get(p);
+        if (path == null || d == null) return 0;
+        net.minecraft.nbt.CompoundTag tag = d.activePathogens.get(path.getId().toString());
+        if (tag == null) {
+            c.getSource().sendSuccess(() -> Component.translatable("message.genesis.cmd.result", "NOT_INFECTED"), false);
+            return 0;
+        }
+        com.victoriamangles.genesis.core.Strain s = new com.victoriamangles.genesis.core.Strain(
+                FloatArgumentType.getFloat(c, "contagion"), FloatArgumentType.getFloat(c, "speed"),
+                FloatArgumentType.getFloat(c, "severity"), com.victoriamangles.genesis.pathogen.Strains.read(tag).generation() + 1);
+        com.victoriamangles.genesis.pathogen.Strains.write(tag, s);
+        c.getSource().sendSuccess(() -> Component.translatable("message.genesis.cmd.result",
+                "STRAIN" + com.victoriamangles.genesis.pathogen.Strains.describe(s)), true);
         return 1;
     }
 

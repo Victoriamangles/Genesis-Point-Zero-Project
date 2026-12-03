@@ -1,0 +1,24 @@
+newmtl electronics
+map_Kd #electronics
+
+newmtl fin
+map_Kd #fin
+
+newmtl inner
+map_Kd #inner
+
+newmtl plate
+map_Kd #plate
+
+newmtl powder
+map_Kd #powder
+
+newmtl rim
+map_Kd #rim
+
+newmtl skin
+map_Kd #skin
+
+newmtl tnt
+map_Kd #tnt
+

@@ -1,0 +1,12 @@
+{
+ "replace": false,
+ "values": [
+  "gpz_bioweapons:launch_station",
+  "genesis:military_warheads_table",
+  "gpz_bioweapons:launch_terminal",
+  "gpz_bioweapons:fuel_tank",
+  "gpz_bioweapons:energy_port",
+  "gpz_bioweapons:item_port",
+  "gpz_bioweapons:fluid_port"
+ ]
+}

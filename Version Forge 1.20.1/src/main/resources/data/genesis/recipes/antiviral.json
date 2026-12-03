@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "genesis:serum_base"
+  },
+  {
+   "item": "genesis:pill_capsule"
+  },
+  {
+   "item": "minecraft:glow_berries"
+  }
+ ],
+ "result": {
+  "item": "genesis:antiviral",
+  "count": 2
+ }
+}

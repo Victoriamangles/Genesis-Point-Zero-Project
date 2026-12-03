@@ -1,0 +1,10 @@
+newmtl cyan
+Ka 1.0 1.0 1.0
+map_Kd #cyan
+
+newmtl dark
+map_Kd #dark
+
+newmtl yellow
+map_Kd #yellow
+

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "gpz_bioweapons:ultra_powder"
+  }
+ ],
+ "result": {
+  "item": "gpz_bioweapons:dense_powder",
+  "count": 9
+ }
+}

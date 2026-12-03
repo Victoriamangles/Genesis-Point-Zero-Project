@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "genesis:pill_capsule",
+      "count": 4
+    },
+    {
+      "item": "minecraft:snowball",
+      "count": 4
+    },
+    {
+      "item": "minecraft:sugar",
+      "count": 2
+    }
+  ],
+  "result": "genesis:antipyretic",
+  "count": 4
+}

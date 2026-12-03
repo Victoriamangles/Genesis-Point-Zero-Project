@@ -4,6 +4,11 @@ import com.victoriamangles.genesis.GenesisMod;
 import com.victoriamangles.genesis.core.LabRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import com.victoriamangles.genesis.player.GenesisPlayerData;
+import com.victoriamangles.genesis.player.PlayerDataEvents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -59,6 +64,16 @@ public class LabMachineBlock extends HorizontalDirectionalBlock implements Entit
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
+        // Desinfector: schleichend mit leerer Hand = 5 Min. Händedesinfektion (3.5, Entscheidung 71)
+        if (machine == LabRecipes.Machine.DESINFECTOR && player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {
+            GenesisPlayerData d = PlayerDataEvents.get(player);
+            if (d != null) {
+                d.disinfectionExpiry = level.getGameTime() + 6000;
+                player.sendSystemMessage(Component.translatable("message.genesis.soap.disinfected"));
+                level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.3f);
+            }
+            return InteractionResult.CONSUME;
+        }
         if (level.getBlockEntity(pos) instanceof LabMachineBlockEntity be && player instanceof ServerPlayer sp)
             NetworkHooks.openScreen(sp, be, buf -> buf.writeVarInt(machine.ordinal()));
         return InteractionResult.CONSUME;

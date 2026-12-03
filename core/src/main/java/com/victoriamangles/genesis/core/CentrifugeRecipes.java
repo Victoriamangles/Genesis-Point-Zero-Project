@@ -34,6 +34,12 @@ public final class CentrifugeRecipes {
             "plasma_infected", "plasma_viral_high", "plasma_concentrate", "lymph_fluid", "cerebrospinal_fluid",
             "gene_material_raw", "pathogen_sample_viral", "pathogen_sample_bacterial", "pathogen_concentrate", "serum_base");
 
+    /** Blood and lymph spoil after maxTicks unless cryo preserved; 0 = never (config). */
+    public static boolean spoiled(String item, SampleInfo in, long now, long maxTicks) {
+        if (maxTicks <= 0 || item == null || in == null || in.cryo || in.time <= 0) return false;
+        return (item.startsWith("blood_sample") || item.equals("lymph_fluid")) && now - in.time > maxTicks;
+    }
+
     /**
      * Rezept zu Eingang und Zieltemperatur oder null (dann startet die Maschine nicht).
      *
@@ -45,7 +51,7 @@ public final class CentrifugeRecipes {
             case -5: return SAMPLES.contains(item) && !in.cryo ? Recipe.CRYO : null;
             case 4: return item.equals("plasma_clean") ? Recipe.PLASMA_CONCENTRATE : null;
             case 20: return item.equals("blood_sample_player") && in.healthy() ? Recipe.PLASMA_CLEAN : null;
-            case 30: return item.equals("blood_sample_mob") && GeneSources.MAMMALS.contains(in.mob) ? Recipe.LYMPH : null;
+            case 30: return item.equals("blood_sample_mob") && GeneSources.isMammal(in.mob) ? Recipe.LYMPH : null;
             case 37: return item.equals("blood_sample_player")
                     && (in.pathogen.equals(PathogenDefinitions.CORONA) || in.pathogen.equals(PathogenDefinitions.HERPES))
                     ? Recipe.PLASMA_INFECTED : null;

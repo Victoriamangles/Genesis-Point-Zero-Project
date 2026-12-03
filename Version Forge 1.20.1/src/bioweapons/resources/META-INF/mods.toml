@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="gpz_bioweapons"
+version="0.1.0"
+displayName="GPZ Bioweapons"
+authors="Victoriamangles"
+description="Abschussstation fuer die Kampfstoffe von Genesis Point Zero."
+
+[[dependencies.gpz_bioweapons]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.gpz_bioweapons]]
+    modId="genesis"
+    mandatory=true
+    versionRange="[0.1.0,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -57,6 +57,8 @@ public final class HerpesManager {
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, DiseaseRules.STUN_TICKS, 1, true, false, true));
             player.level().playSound(null, player.blockPosition(), GenesisMod.HERPES_SCRATCH.get(), SoundSource.PLAYERS, 0.8f, 1f);
         }
+        if (d.herpesOutbreakStage > 0)
+            player.addEffect(new MobEffectInstance(GenesisMod.HERPES_OUTBREAK.getHolder().orElseThrow(), interval + 40, 0, true, false, true));
         spread(player, interval);
     }
 

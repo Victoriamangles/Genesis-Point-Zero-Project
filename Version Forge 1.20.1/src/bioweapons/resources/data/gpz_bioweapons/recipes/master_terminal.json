@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["GDG", "RTR", "III"], "key": {"I": {"item": "minecraft:iron_ingot"}, "G": {"item": "minecraft:gold_ingot"}, "D": {"item": "minecraft:diamond"}, "R": {"item": "minecraft:redstone_block"}, "T": {"item": "gpz_bioweapons:launch_terminal"}}, "result": {"item": "gpz_bioweapons:master_terminal"}}

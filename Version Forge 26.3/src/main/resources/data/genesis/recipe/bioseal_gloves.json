@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "L L"
+  ],
+  "key": {
+    "F": "genesis:sterile_fabric",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "genesis:bioseal_gloves",
+    "count": 1
+  }
+}

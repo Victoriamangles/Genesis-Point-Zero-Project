@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "genesis:plasmid_syringe_empty",
+      "count": 1
+    },
+    {
+      "item": "genesis:plasma_concentrate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:fermented_spider_eye",
+      "count": 2
+    }
+  ],
+  "result": "genesis:plasmid_syringe_purge",
+  "count": 1
+}

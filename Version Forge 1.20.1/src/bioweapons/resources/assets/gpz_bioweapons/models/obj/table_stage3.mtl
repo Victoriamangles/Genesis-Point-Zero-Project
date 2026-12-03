@@ -1,0 +1,18 @@
+newmtl fin
+map_Kd #fin
+
+newmtl inner
+map_Kd #inner
+
+newmtl powder
+map_Kd #powder
+
+newmtl rim
+map_Kd #rim
+
+newmtl skin
+map_Kd #skin
+
+newmtl tnt
+map_Kd #tnt
+

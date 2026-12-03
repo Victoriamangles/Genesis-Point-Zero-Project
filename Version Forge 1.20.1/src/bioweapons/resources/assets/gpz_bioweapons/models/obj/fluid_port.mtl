@@ -1,0 +1,19 @@
+newmtl black
+map_Kd #black
+
+newmtl cyan
+Ka 1.0 1.0 1.0
+map_Kd #cyan
+
+newmtl dark
+map_Kd #dark
+
+newmtl grey
+map_Kd #grey
+
+newmtl steel
+map_Kd #steel
+
+newmtl white
+map_Kd #white
+

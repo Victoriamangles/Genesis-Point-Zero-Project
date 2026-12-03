@@ -472,12 +472,16 @@ Bereits umgesetzt: Infektions-Grundwerte, Zombie-Radius, Gen-Limit, Gene-nach-To
 8. ✅ „Infiziert“ (Zombie-Biss 99 %, Schaden je Stufe), Zombifizierung (1 h, Stärke/Hunger/Sonnenbrand, Kontakt 100 %, Golems greifen an, Zombies nicht), Herpes (Ausbrüche, Betäubung, Silent Spread), Waffen-Kontamination (Tooltip, 2 h Regel, Seife), Hochvirales Plasma 30 Min., Anti-Exploit-Pause als Zuschauer – nur Spieler (beide Versionen, 29.11.).
 9. ✅ BioSeal Suit: 4 Rüstungsteile (210 Haltbarkeit, Reparatur mit Sterile Fabric), in 1.20.1 Handschuhe/Atemfilter in Curios-Slots (optional, ohne Pflicht-Abhängigkeit), Integrität → Schutz laut Tabelle auf alle Ansteckungswege, sichere Blutabnahme, `bioseal_supervirus_chance` (beide Versionen, 29.11.).
 10. ✅ Kampfstoffe Pfeil + Granate (Vanilla-Entities mit Erreger-Markierung), Gaswolke (60–120 s, Radius `bioagent_cloud_radius` 2,5, 30 %/s), Bioagent Dispenser (Werfer-Basis), Military Warheads Table (Konzentrat/Viral-Plasma + Hülle, Pfeil ×4), Mobs/Tiere/Dorfbewohner infizierbar (beide Versionen, 29.11.).
-11. Galenica Table, Desinfector, Genesis Kodex.
-12. Integrationen: JEI (1.20.1), Serene Seasons (beide), Tier-Mods/NPCs/Horror (1.20.1).
-13. Rezepte (zuletzt).
+11. ✅ Galenica Table (Datapack-Rezepte `data/genesis/galenica/`), Desinfector, Genesis Kodex (2 Bücher) (beide Versionen, 03.12.).
+12. ✅ Integrationen: Serene Seasons (beide), Tier-Mods/NPCs/Horror (1.20.1) fertig (03.12.), ungetestet mit den Mods. JEI-Anzeige (1.20.1, nur zur Compile-Zeit eingebunden) fertig, im Spiel ungetestet.
+13. ✅ Rezepte: Werkbank und Ofen für alle nicht aus Maschinen stammenden Items und alle 8 Blöcke (aus `tools/generate_resources.py`, beide Versionen, 03.12.; im Spiel zu prüfen).
+
+Nachtrag 03.12. (V1.0-Lücken geschlossen, beide Versionen, im Spiel ungetestet): Erreger-Erkennung (Glimmen nur für Gen-Träger), DNA-Reinigung züchtbar (Herpes-Erregerprofil = Herpes-DNA, Plasmid-Träger = Enzym-Träger, leere Plasmid-Spritze, Rate LEGENDARY), infizierte Mobs greifen an, Dorfbewohner fliehen vor Zombifizierten, Inkubator-Graph, Kodex mit Vorbild und Wechselwirkung, Abbau-Malus per Marker-Effekt auf Client und Server, Regeneration halbiert den Infiziert-Schaden.
 
 ### V1.x
 RPG + Werfer, Gen-Löscher (falls bestätigt), Tier-Gen-Mapping erweitern, Impfung mit Zustimmungs-Chat, Kryo-Funktion ausbauen.
+
+Stand 03.12.: V1.x umgesetzt (beide Versionen, im Spiel ungetestet): `bioagent_launcher` (verschießt RPG-Munition, Wolke ×2,5, 3 s Abklingzeit, 128 Schüsse), Zustimmung per Chat (`/genesisconsent`, 60 s; Schleichen gilt weiter), Kryo mit Wirkung über Config `sample_spoil_minutes` (Standard 0 = aus), 10 weitere Vanilla-Genquellen. Gen-Löscher bestand schon.
 
 ### V2.0
 Erreger-Mutation, 50–100+ Gene, Gene für Mobs, weitere (bakterielle) Erreger, Addon-Dokumentation + Template-Repo `Victoriamangles/GPZ-Addon-Template`, weitere Sprachen.
@@ -582,6 +586,13 @@ Morphing als Spieler-Eigenschaft; Krankheit als NBT auf Tränken.
 | 67 | Bioagent Dispenser | eigene GUI | Vanilla-Werfer als Basis (3×3-Inventar, Redstone-Flanke, 6 Richtungen); schießt nur Kampfstoff-Pfeile geradeaus, sonst Klick; Trichter füllen nur Kampfstoff-Pfeile ein | Vanilla-Verhalten bekannt, wenig Code |
 | 68 | Kampfstoff-Pfeile | Aufheben offen | nicht wieder aufhebbar, keine Unendlichkeit; Schütze wird nicht infiziert | sonst Vervielfältigung |
 | 69 | Spieler-Schutz bei Kampfstoffen | – | nur mit `allow_pvp_bioweapons`; Faktor BioSeal (Superviren-Restrisiko) × Gene; Corona zusätzlich Maske und Impfung | wie 2.2/2.5 |
+| 70 | Galenica-Rezepte | Rezepttyp `genesis:galenica` | JSON in `data/<ns>/galenica/` (Zutaten, Ergebnis, Anzahl) mit eigenem Lader; 3 Slots, Reihenfolge egal; fest 100 RF und 10 s; Ergebnis nur genesis-Items | gleich in beiden Versionen, viel weniger Code als ein Vanilla-Rezepttyp |
+| 71 | Desinfector-Handdesinfektion | „Rechtsklick mit leerer Hand“ | schleichend + leere Hand; normaler Rechtsklick öffnet die GUI | sonst nicht unterscheidbar |
+| 72 | Genesis Kodex | zwei Bücher | `genesis_kodex_pathogen` und `genesis_kodex_dna`, herstellbar am Galenica Table (Buch + leere Spritze bzw. Plasmid-Spritze); Rezeptliste vom Generator ins Buch geschrieben | Client kennt Server-Datapacks nicht |
+| 73 | Jahreszeiten | nur Fieber beziffert | Fieberanstieg Winter ×0,7, Sommer ×1,2; Maschinen-Umgebung Winter −8, Herbst −2, Sommer +6 °C; Anbindung per Reflection; Config `seasons_enabled` | keine Compile-Abhängigkeit |
+| 74 | Horror-Ereignis | „bei Stufe 5“ | The Knocker erscheint einmal 12 Blöcke hinter dem Spieler beim Erreichen der letzten „Infiziert“-Stufe; Config `horror_events` | Werte fehlten |
+| 75 | Custom NPCs | eigene Integration | keine eigene Anbindung nötig: NPCs sind LivingEntities und damit schon infizierbar (nur durch Spieler) | bestehende Mob-Infektion reicht |
+| 76 | Rezeptzutaten | offen | Vanilla-Materialien (Eisen, Glas, Redstone u. a.), Tabelle `CRAFTING` im Generator | Balancing später |
 
 ---
 

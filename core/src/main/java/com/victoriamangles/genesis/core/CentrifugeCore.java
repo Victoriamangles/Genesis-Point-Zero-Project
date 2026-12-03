@@ -41,6 +41,7 @@ public final class CentrifugeCore {
         float ambientTemp();
         boolean requireEnergy();
         Random random();
+        default boolean inputSpoiled() { return false; }
     }
 
     public int targetTemp = 20;
@@ -60,7 +61,7 @@ public final class CentrifugeCore {
     /** Start-Knopf. Liefert false, wenn kein Rezept passt (Status NO_RECIPE). */
     public boolean start(Io io) {
         CentrifugeRecipes.Recipe r = CentrifugeRecipes.match(io.inputItem(), io.inputInfo(), targetTemp);
-        if (r == null) {
+        if (r == null || io.inputSpoiled()) {
             status = Status.NO_RECIPE;
             return false;
         }

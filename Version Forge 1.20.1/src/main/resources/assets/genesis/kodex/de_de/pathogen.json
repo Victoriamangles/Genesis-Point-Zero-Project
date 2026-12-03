@@ -1,0 +1,20 @@
+{
+  "pages": [
+    {
+      "title": "Genesis Point Zero",
+      "text": "Dieses Buch sammelt, was über die Erreger bekannt ist. Blättere mit den Pfeilen."
+    },
+    {
+      "title": "Infektionsschutz",
+      "text": "Maske, BioSeal-Anzug, Impfung, Seife und Abstand senken das Risiko. Kontaminierte Waffen reinigst du im Desinfector oder mit Seife."
+    },
+    {
+      "title": "Maschinen",
+      "text": "Alle Maschinen brauchen Energie (RF).\n\nGalenica Table: stellt Medikamente her, 100 RF.\n\nDesinfector: Waffe + Seife, 2 Min. Schleichend mit leerer Hand: 5 Min. Händedesinfektion."
+    },
+    {
+      "title": "Galenica-Rezepte",
+      "text": "1x Impfung (Spritze): 1x Basis-Serum + 1x Erregerprofil + 1x Leere Spritze\n\n1x Normales Medi Kit: 1x Sterile Fabric + 1x Basis-Serum + 2x Pillenhülle\n\n1x Corona-Medikament: 1x Basis-Serum + 1x Erregerprofil + 1x Pillenhülle\n\n1x Spezial-Heilmittel: 1x Basis-Serum + 1x Plasma-Konzentrat + 1x Goldener Apfel\n\n4x Fiebersenker: 4x Pillenhülle + 4x Schneeball + 2x Zucker\n\n4x Pillenhülle: 1x Kelp Shell (Getrocknet)\n\n2x Desinfektionsseife: 1x Honigwabe + 2x Knochenmehl\n\n2x Sterile Fabric: 1x Weiße Wolle + 1x Desinfektionsseife\n\n2x Zellmedium (Rein): 2x Zucker + 1x Schleimball + 1x Glasflasche\n\n1x Gen-Löscher: 1x Plasmid-Spritze (leer) + 1x Plasma-Konzentrat + 2x Fermentiertes Spinnenauge\n\n1x Genesis Kodex: Erreger: 1x Buch + 1x Leere Spritze\n\n1x Genesis Kodex: DNA: 1x Buch + 1x Plasmid-Spritze (leer)"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"gpz_bioweapons:block/master_terminal"},"facing=east":{"model":"gpz_bioweapons:block/master_terminal","y":90},"facing=south":{"model":"gpz_bioweapons:block/master_terminal","y":180},"facing=west":{"model":"gpz_bioweapons:block/master_terminal","y":270}}}

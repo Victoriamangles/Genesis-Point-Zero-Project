@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "genesis:serum_base",
+      "count": 1
+    },
+    {
+      "item": "genesis:plasma_concentrate",
+      "count": 1
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "result": "genesis:cure_special",
+  "count": 1
+}

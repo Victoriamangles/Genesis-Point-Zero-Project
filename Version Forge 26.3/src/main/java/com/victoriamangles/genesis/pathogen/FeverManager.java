@@ -1,5 +1,7 @@
 package com.victoriamangles.genesis.pathogen;
 
+import com.victoriamangles.genesis.compat.Seasons;
+import com.victoriamangles.genesis.core.SeasonRules;
 import com.victoriamangles.genesis.core.GenesisIds;
 import com.victoriamangles.genesis.core.GenesisMath;
 import com.victoriamangles.genesis.core.PathogenDefinitions;
@@ -47,6 +49,7 @@ public final class FeverManager {
         float next = GenesisMath.feverStep(old, goal, GeneManager.has(player, "gene_temperature_adapt"));
         if (stage > 0 && now % FLUCTUATION_PERIOD < interval && player.getRandom().nextFloat() < FLUCTUATION_CHANCE)
             next += player.getRandom().nextBoolean() ? FLUCTUATION : -FLUCTUATION;
+        if (next > old) next = old + (next - old) * SeasonRules.feverRiseFactor(Seasons.current(player.level()));
         if (next == old) return;
         if (Math.abs(GenesisMath.round1(next) - GenesisMath.round1(old)) >= 0.099f
                 && FeverChangeEvent.BUS.post(new FeverChangeEvent(player, old, next))) return;

@@ -37,6 +37,7 @@ public final class GenesisForgeEvents {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
         GenesisCommand.register(event.getDispatcher());
+        Consent.register(event.getDispatcher());
     }
 }
 

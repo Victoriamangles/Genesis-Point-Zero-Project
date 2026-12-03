@@ -1,5 +1,8 @@
 package com.victoriamangles.genesis.gene;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.LivingEntity;
+import com.victoriamangles.genesis.pathogen.MobInfection;
 import com.victoriamangles.genesis.core.GeneDefinitions;
 import com.victoriamangles.genesis.core.GeneDefinitions.Def;
 import com.victoriamangles.genesis.core.GeneticsEnums.GeneCategory;
@@ -30,6 +33,8 @@ public class LaunchGene implements IGene {
 
     /** Effektdauer: lang genug, dass nichts flackert (Nachtsicht blinkt unter 10 s). */
     private static final int EFFECT_TICKS = 300;
+
+    private static final int DETECT_RANGE = 15;
 
     private final Def def;
     private final Identifier id;
@@ -72,6 +77,10 @@ public class LaunchGene implements IGene {
 
     @Override
     public void onTick(ServerPlayer player) {
+        if (def.path().equals("gene_pathogen_detect")) {
+            if (player.tickCount % 40 < intervalGuess()) detect(player);
+            return;
+        }
         if (def.effect() == GeneDefinitions.EffectKind.REGENERATION) {
             if (player.tickCount % GeneDefinitions.REGEN_INTERVAL_TICKS < intervalGuess() && player.getHealth() < player.getMaxHealth())
                 player.heal(GeneDefinitions.REGEN_AMOUNT);
@@ -86,6 +95,20 @@ public class LaunchGene implements IGene {
         MobEffectInstance cur = player.getEffect(e);
         if (cur == null || cur.getDuration() < EFFECT_TICKS / 2)
             player.addEffect(new MobEffectInstance(e, EFFECT_TICKS, 0, true, false, true));
+    }
+
+    /** Infected beings within 15 blocks glimmer, visible only to the gene carrier. */
+    private static void detect(ServerPlayer player) {
+        for (LivingEntity t : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(DETECT_RANGE),
+                t -> t != player && t.distanceToSqr(player) <= DETECT_RANGE * DETECT_RANGE && infected(t)))
+            player.level().sendParticles(player, ParticleTypes.GLOW, true, true, t.getX(), t.getY() + t.getBbHeight() * 0.7, t.getZ(),
+                    8, 0.3, 0.4, 0.3, 0);
+    }
+
+    private static boolean infected(LivingEntity t) {
+        if (!(t instanceof ServerPlayer p)) return !MobInfection.firstPathogen(t).isEmpty();
+        GenesisPlayerData d = PlayerDataEvents.get(p);
+        return d != null && (!d.activePathogens.isEmpty() || d.herpesPresent || d.zombifiedEnd > 0);
     }
 
     /** Gen-Effekt fällt durch Krankheit aus (Wechselwirkungs-Matrix 5.3). */

@@ -1,5 +1,6 @@
 package com.victoriamangles.genesis.pathogen;
 
+import com.victoriamangles.genesis.GenesisMod;
 import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.core.DiseaseRules;
 import com.victoriamangles.genesislib.GenesisRegistries;
@@ -103,9 +104,9 @@ public final class InfectionEvents {
         return zombieMob(event.getEntity()) && event.getNewTarget() instanceof ServerPlayer sp && ZombieManager.zombified(sp);
     }
 
-    /** Herpes-Ausbruch: Abbau −20 % (wirkt serverseitig, Entscheidung 51). */
+    /** Herpes-Ausbruch: Abbau −20 % (Marker-Effekt, wirkt auf Client und Server). */
     private static void breakSpeed(PlayerEvent.BreakSpeed event) {
-        if (event.getEntity() instanceof ServerPlayer sp && HerpesManager.outbreak(sp))
+        if (event.getEntity().hasEffect(GenesisMod.HERPES_OUTBREAK.getHolder().orElseThrow()))
             event.setNewSpeed(event.getNewSpeed() * DiseaseRules.OUTBREAK_MINING_FACTOR);
     }
 

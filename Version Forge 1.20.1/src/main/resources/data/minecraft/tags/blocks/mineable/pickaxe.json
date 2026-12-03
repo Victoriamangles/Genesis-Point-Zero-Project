@@ -6,8 +6,6 @@
     "genesis:dna_analyser",
     "genesis:dna_breeder",
     "genesis:desinfector",
-    "genesis:galenica_table",
-    "genesis:military_warheads_table",
-    "genesis:bioagent_dispenser"
+    "genesis:galenica_table"
   ]
 }

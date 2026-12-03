@@ -1,7 +1,9 @@
 package com.victoriamangles.genesislib;
 
 import com.victoriamangles.genesis.core.GenesisRegistry;
+import com.victoriamangles.genesislib.warhead.WarheadPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Zentrale Registries für Gene und Erreger (GLibs-API, Spezifikation 5 und 6).
@@ -13,6 +15,31 @@ public final class GenesisRegistries {
 
     public static final GenesisRegistry<IGene> GENES = new GenesisRegistry<>("gene");
     public static final GenesisRegistry<IPathogen> PATHOGENS = new GenesisRegistry<>("pathogen");
+
+    public static final GenesisRegistry<WarheadPayload> PAYLOADS = new GenesisRegistry<>("warhead_payload");
+
+    /** In FMLCommonSetupEvent (über enqueueWork) aufrufen. */
+    public static WarheadPayload registerPayload(WarheadPayload payload) {
+        return PAYLOADS.register(payload.id().toString(), payload);
+    }
+
+    /** Nutzlast zur Erreger-Karte oder null. */
+    public static WarheadPayload payloadByCard(ItemStack stack) {
+        if (!stack.isEmpty()) for (WarheadPayload p : PAYLOADS.values()) if (stack.is(p.card().get())) return p;
+        return null;
+    }
+
+    /** Nutzlast zur Rakete oder null. */
+    public static WarheadPayload payloadByRocket(ItemStack stack) {
+        if (!stack.isEmpty()) for (WarheadPayload p : PAYLOADS.values()) if (stack.is(p.rocket().get())) return p;
+        return null;
+    }
+
+    /** Nutzlast zum Erreger-Schlüssel ({@link WarheadPayload#key()}) oder null. */
+    public static WarheadPayload payloadByKey(String key) {
+        for (WarheadPayload p : PAYLOADS.values()) if (p.key().equals(key)) return p;
+        return null;
+    }
 
     /**
      * Platzhalter-ID in {@link IGene#getPathogenInteractions()}: Der Multiplikator gilt für alle Erreger
@@ -52,6 +79,7 @@ public final class GenesisRegistries {
     public static void freeze() {
         GENES.freeze();
         PATHOGENS.freeze();
+        PAYLOADS.freeze();
     }
 }
 

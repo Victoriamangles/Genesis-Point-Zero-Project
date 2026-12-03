@@ -47,6 +47,8 @@ public final class GenesisIds {
         new Entry("kelp_shell_raw", Group.MEDICAL, 64, "Kelp Shell (Roh)", "Raw Kelp Shell"),
         new Entry("kelp_shell_dried", Group.MEDICAL, 64, "Kelp Shell (Getrocknet)", "Dried Kelp Shell"),
         new Entry("sterile_fabric", Group.MEDICAL, 64, "Sterile Fabric", "Sterile Fabric"),
+        new Entry("genesis_kodex_pathogen", Group.MEDICAL, 1, "Genesis Kodex: Erreger", "Genesis Codex: Pathogens"),
+        new Entry("genesis_kodex_dna", Group.DNA, 1, "Genesis Kodex: DNA", "Genesis Codex: DNA"),
         // --- Schutzausrüstung (Rüstungsverhalten folgt in Phase 2, jetzt als Platzhalter-Items) ---
         new Entry("mask", Group.PROTECTION, 1, "Schutzmaske", "Face Mask"),
         new Entry("bioseal_helmet", Group.PROTECTION, 1, "BioSeal Helm", "BioSeal Helmet"),
@@ -94,16 +96,17 @@ public final class GenesisIds {
         // --- Kampfstoffe ---
         new Entry("bioagent_arrow_herpes", Group.BIOAGENT, 16, "Kampfstoff-Pfeil (Herpes)", "Bioagent Arrow (Herpes)"),
         new Entry("bioagent_grenade_herpes", Group.BIOAGENT, 16, "Kampfstoff-Granate (Herpes)", "Bioagent Grenade (Herpes)"),
-        new Entry("bioagent_rpg_herpes", Group.BIOAGENT, 4, "Kampfstoff-RPG (Herpes)", "Bioagent RPG (Herpes)"),
+        new Entry("bioagent_rpg_herpes", Group.BIOAGENT, 16, "Kampfstoff-RPG (Herpes)", "Bioagent RPG (Herpes)"),
         new Entry("bioagent_arrow_zombie", Group.BIOAGENT, 16, "Kampfstoff-Pfeil (Zombie)", "Bioagent Arrow (Zombie)"),
         new Entry("bioagent_grenade_zombie", Group.BIOAGENT, 16, "Kampfstoff-Granate (Zombie)", "Bioagent Grenade (Zombie)"),
-        new Entry("bioagent_rpg_zombie", Group.BIOAGENT, 4, "Kampfstoff-RPG (Zombie)", "Bioagent RPG (Zombie)"),
+        new Entry("bioagent_rpg_zombie", Group.BIOAGENT, 16, "Kampfstoff-RPG (Zombie)", "Bioagent RPG (Zombie)"),
         new Entry("bioagent_arrow_corona", Group.BIOAGENT, 16, "Kampfstoff-Pfeil (Corona)", "Bioagent Arrow (Corona)"),
         new Entry("bioagent_grenade_corona", Group.BIOAGENT, 16, "Kampfstoff-Granate (Corona)", "Bioagent Grenade (Corona)"),
-        new Entry("bioagent_rpg_corona", Group.BIOAGENT, 4, "Kampfstoff-RPG (Corona)", "Bioagent RPG (Corona)"),
+        new Entry("bioagent_rpg_corona", Group.BIOAGENT, 16, "Kampfstoff-RPG (Corona)", "Bioagent RPG (Corona)"),
         new Entry("bioagent_casing_arrow", Group.BIOAGENT, 64, "Pfeil-Hülle (leer)", "Empty Arrow Casing"),
         new Entry("bioagent_casing_grenade", Group.BIOAGENT, 64, "Granaten-Hülle (leer)", "Empty Grenade Casing"),
-        new Entry("bioagent_casing_rpg", Group.BIOAGENT, 16, "RPG-Munition (leer)", "Empty RPG Casing")
+        new Entry("bioagent_casing_rpg", Group.BIOAGENT, 16, "RPG-Munition (leer)", "Empty RPG Casing"),
+        new Entry("bioagent_launcher", Group.BIOAGENT, 1, "Kampfstoff-Werfer", "Bioagent Launcher")
     );
 
     /** Alle Blöcke (je ein Block-Item mit gleicher ID). */

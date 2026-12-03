@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    " S ",
+    " F "
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "S": "minecraft:stick",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "genesis:bioagent_casing_arrow",
+    "count": 4
+  }
+}

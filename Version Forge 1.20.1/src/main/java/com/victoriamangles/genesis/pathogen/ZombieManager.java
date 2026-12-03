@@ -1,5 +1,8 @@
 package com.victoriamangles.genesis.pathogen;
 
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.phys.Vec3;
 import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.core.DiseaseRules;
 import com.victoriamangles.genesis.core.GenesisIds;
@@ -104,6 +107,11 @@ public final class ZombieManager {
         double r = GenesisConfig.ZOMBIE_CONTACT_RADIUS.get();
         for (ServerPlayer t : player.serverLevel().getPlayers(p -> p != player && p.distanceToSqr(player) <= r * r))
             tryInfect(t, 1f, player);
+        if (!player.isCreative() && !player.isSpectator())
+            for (Villager v : player.level().getEntitiesOfClass(Villager.class, player.getBoundingBox().inflate(10))) {
+                Vec3 away = DefaultRandomPos.getPosAway(v, 16, 7, player.position());
+                if (away != null) v.getNavigation().moveTo(away.x, away.y, away.z, 0.8);
+            }
         if (!player.isCreative() && !player.isSpectator())
             for (IronGolem g : player.level().getEntitiesOfClass(IronGolem.class, player.getBoundingBox().inflate(DiseaseRules.GOLEM_RANGE),
                     g -> g.getTarget() == null)) g.setTarget(player);

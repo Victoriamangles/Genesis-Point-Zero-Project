@@ -1,0 +1,12 @@
+{
+  "pages": [
+    {
+      "title": "DNA und Gene",
+      "text": "Blutproben von Tieren liefern Gene. Auf den folgenden Seiten steht jedes Gen mit Quelle und Wirkung. Das Gen-Limit begrenzt, wie viele du tragen kannst."
+    },
+    {
+      "title": "Maschinen",
+      "text": "Zentrifuge: trennt Proben bei der richtigen Temperatur.\n\nInkubator: Seren und Konzentrate.\n\nDNA Analyser: gewinnt Gen-Material.\n\nDNA Breeder: züchtet Gen-Spritzen.\n\nDNA-Reinigung: Herpes-Erregerprofil + Plasmid-Träger + leere Plasmid-Spritze."
+    }
+  ]
+}

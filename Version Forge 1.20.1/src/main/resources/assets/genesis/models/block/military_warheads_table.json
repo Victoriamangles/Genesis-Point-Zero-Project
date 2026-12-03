@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "genesis:block/military_warheads_table_front",
-    "side": "genesis:block/military_warheads_table_side",
-    "top": "genesis:block/military_warheads_table_top",
-    "bottom": "genesis:block/military_warheads_table_bottom"
-  }
-}

@@ -17,6 +17,7 @@ public final class GenesisContent {
     /** Im Mod-Konstruktor: eigene Inhalte vor allen Addons (die in FMLCommonSetupEvent folgen). */
     public static void registerLaunchContent() {
         for (PathogenDefinitions.Def d : PathogenDefinitions.LAUNCH) GenesisRegistries.registerPathogen(new LaunchPathogen(d));
+        com.victoriamangles.genesis.pathogen.DataPathogens.register();
         for (GeneDefinitions.Def d : GeneDefinitions.LAUNCH) GenesisRegistries.registerGene(new LaunchGene(d));
     }
 

@@ -1,0 +1,457 @@
+{
+  "recipes": [
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:blood_sample_player",
+          "count": 1
+        }
+      ],
+      "result": "genesis:plasma_clean",
+      "count": 1,
+      "temp": 20
+    },
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:plasma_clean",
+          "count": 1
+        }
+      ],
+      "result": "genesis:plasma_concentrate",
+      "count": 1,
+      "temp": 4
+    },
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:blood_sample_player",
+          "count": 1
+        }
+      ],
+      "result": "genesis:plasma_infected",
+      "count": 1,
+      "temp": 37
+    },
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:blood_sample_mob",
+          "count": 1
+        }
+      ],
+      "result": "genesis:lymph_fluid",
+      "count": 1,
+      "temp": 30
+    },
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:blood_sample_player",
+          "count": 1
+        }
+      ],
+      "result": "genesis:plasma_viral_high",
+      "count": 1,
+      "temp": 39
+    },
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:blood_sample_mob",
+          "count": 1
+        }
+      ],
+      "result": "genesis:cerebrospinal_fluid",
+      "count": 1,
+      "temp": 39
+    },
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:blood_sample_mob",
+          "count": 1
+        }
+      ],
+      "result": "genesis:gene_material_raw",
+      "count": 1,
+      "temp": 45
+    },
+    {
+      "machine": "centrifuge",
+      "inputs": [
+        {
+          "item": "genesis:gene_material_raw",
+          "count": 1
+        }
+      ],
+      "result": "genesis:gene_material_raw",
+      "count": 1,
+      "temp": 55
+    },
+    {
+      "machine": "incubator",
+      "inputs": [
+        {
+          "item": "genesis:cell_medium_clean",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasma_clean",
+          "count": 1
+        }
+      ],
+      "result": "genesis:serum_base",
+      "count": 1,
+      "temp": 37
+    },
+    {
+      "machine": "incubator",
+      "inputs": [
+        {
+          "item": "genesis:cell_medium_clean",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasma_infected",
+          "count": 1
+        }
+      ],
+      "result": "genesis:pathogen_sample_viral",
+      "count": 1,
+      "temp": 37
+    },
+    {
+      "machine": "incubator",
+      "inputs": [
+        {
+          "item": "genesis:pathogen_sample_viral",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasma_viral_high",
+          "count": 1
+        }
+      ],
+      "result": "genesis:pathogen_concentrate",
+      "count": 1,
+      "temp": 39
+    },
+    {
+      "machine": "dna_analyser",
+      "inputs": [
+        {
+          "item": "genesis:plasma_infected",
+          "count": 1
+        }
+      ],
+      "result": "genesis:pathogen_profile",
+      "count": 1
+    },
+    {
+      "machine": "dna_analyser",
+      "inputs": [
+        {
+          "item": "genesis:blood_sample_mob",
+          "count": 1
+        }
+      ],
+      "result": "genesis:gene_material_raw",
+      "count": 1
+    },
+    {
+      "machine": "dna_breeder",
+      "inputs": [
+        {
+          "item": "genesis:gene_material_raw",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasmid_carrier",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasmid_syringe_empty",
+          "count": 1
+        }
+      ],
+      "result": "genesis:plasmid_syringe_filled",
+      "count": 1
+    },
+    {
+      "machine": "dna_breeder",
+      "inputs": [
+        {
+          "item": "genesis:pathogen_profile",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasmid_carrier",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasmid_syringe_empty",
+          "count": 1
+        }
+      ],
+      "result": "genesis:gene_dna_cleanse_herpes",
+      "count": 1
+    },
+    {
+      "machine": "military_warheads_table",
+      "inputs": [
+        {
+          "item": "genesis:pathogen_concentrate",
+          "count": 1
+        },
+        {
+          "item": "genesis:bioagent_casing_arrow",
+          "count": 1
+        }
+      ],
+      "result": "genesis:bioagent_arrow_zombie",
+      "count": 4
+    },
+    {
+      "machine": "military_warheads_table",
+      "inputs": [
+        {
+          "item": "genesis:pathogen_concentrate",
+          "count": 1
+        },
+        {
+          "item": "genesis:bioagent_casing_grenade",
+          "count": 1
+        }
+      ],
+      "result": "genesis:bioagent_grenade_zombie",
+      "count": 1
+    },
+    {
+      "machine": "military_warheads_table",
+      "inputs": [
+        {
+          "item": "genesis:pathogen_concentrate",
+          "count": 1
+        },
+        {
+          "item": "genesis:bioagent_casing_rpg",
+          "count": 1
+        }
+      ],
+      "result": "genesis:bioagent_rpg_zombie",
+      "count": 1
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "genesis:serum_base",
+          "count": 1
+        },
+        {
+          "item": "genesis:pathogen_profile",
+          "count": 1
+        },
+        {
+          "item": "genesis:syringe_empty",
+          "count": 1
+        }
+      ],
+      "result": "genesis:vaccine",
+      "count": 1
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "genesis:sterile_fabric",
+          "count": 1
+        },
+        {
+          "item": "genesis:serum_base",
+          "count": 1
+        },
+        {
+          "item": "genesis:pill_capsule",
+          "count": 2
+        }
+      ],
+      "result": "genesis:medkit_normal",
+      "count": 1
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "genesis:serum_base",
+          "count": 1
+        },
+        {
+          "item": "genesis:pathogen_profile",
+          "count": 1
+        },
+        {
+          "item": "genesis:pill_capsule",
+          "count": 1
+        }
+      ],
+      "result": "genesis:cure_corona",
+      "count": 1
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "genesis:serum_base",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasma_concentrate",
+          "count": 1
+        },
+        {
+          "item": "minecraft:golden_apple",
+          "count": 1
+        }
+      ],
+      "result": "genesis:cure_special",
+      "count": 1
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "genesis:pill_capsule",
+          "count": 4
+        },
+        {
+          "item": "minecraft:snowball",
+          "count": 4
+        },
+        {
+          "item": "minecraft:sugar",
+          "count": 2
+        }
+      ],
+      "result": "genesis:antipyretic",
+      "count": 4
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "genesis:kelp_shell_dried",
+          "count": 1
+        }
+      ],
+      "result": "genesis:pill_capsule",
+      "count": 4
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "minecraft:honeycomb",
+          "count": 1
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 2
+        }
+      ],
+      "result": "genesis:soap",
+      "count": 2
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "minecraft:white_wool",
+          "count": 1
+        },
+        {
+          "item": "genesis:soap",
+          "count": 1
+        }
+      ],
+      "result": "genesis:sterile_fabric",
+      "count": 2
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "minecraft:sugar",
+          "count": 2
+        },
+        {
+          "item": "minecraft:slime_ball",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        }
+      ],
+      "result": "genesis:cell_medium_clean",
+      "count": 2
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "genesis:plasmid_syringe_empty",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasma_concentrate",
+          "count": 1
+        },
+        {
+          "item": "minecraft:fermented_spider_eye",
+          "count": 2
+        }
+      ],
+      "result": "genesis:plasmid_syringe_purge",
+      "count": 1
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "minecraft:book",
+          "count": 1
+        },
+        {
+          "item": "genesis:syringe_empty",
+          "count": 1
+        }
+      ],
+      "result": "genesis:genesis_kodex_pathogen",
+      "count": 1
+    },
+    {
+      "machine": "galenica_table",
+      "inputs": [
+        {
+          "item": "minecraft:book",
+          "count": 1
+        },
+        {
+          "item": "genesis:plasmid_syringe_empty",
+          "count": 1
+        }
+      ],
+      "result": "genesis:genesis_kodex_dna",
+      "count": 1
+    }
+  ]
+}

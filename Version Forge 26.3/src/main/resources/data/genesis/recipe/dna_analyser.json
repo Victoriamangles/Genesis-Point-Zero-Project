@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "RDR",
+    "IQI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "D": "minecraft:diamond",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "genesis:dna_analyser",
+    "count": 1
+  }
+}

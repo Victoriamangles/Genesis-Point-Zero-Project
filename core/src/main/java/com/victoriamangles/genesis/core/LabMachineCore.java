@@ -14,6 +14,7 @@ public final class LabMachineCore {
 
     /** Anbindung an die Welt. */
     public interface Io {
+        default boolean inputSpoiled() { return false; }
         LabRecipes.Stack input(int slot);
         boolean canOutput(List<CentrifugeRecipes.Output> outputs);
         void output(List<CentrifugeRecipes.Output> outputs);
@@ -53,7 +54,7 @@ public final class LabMachineCore {
 
     public boolean start(Io io) {
         String p = LabRecipes.match(machine, inputs(io), targetTemp);
-        if (p == null) {
+        if (p == null || io.inputSpoiled()) {
             status = Status.NO_RECIPE;
             return false;
         }

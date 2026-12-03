@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"red":"gpz_bioweapons:block/silo_red","particle":"gpz_bioweapons:block/silo_panel"},"elements":[{"from":[8,0,0],"to":[12,2,4],"faces":{"north":{"texture":"#red"},"south":{"texture":"#red"},"east":{"texture":"#red"},"west":{"texture":"#red"},"up":{"texture":"#red"}}}]}

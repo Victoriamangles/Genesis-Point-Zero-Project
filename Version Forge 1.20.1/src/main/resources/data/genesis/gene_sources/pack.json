@@ -1,0 +1,74 @@
+{
+  "sources": {
+    "naturalist:boar": [
+      "gene_zombie_resistance"
+    ],
+    "naturalist:great_white_shark": [
+      "gene_broad_immunity"
+    ],
+    "alexsmobs:frilled_shark": [
+      "gene_broad_immunity"
+    ],
+    "alexsmobs:hammerhead_shark": [
+      "gene_broad_immunity"
+    ],
+    "naturalist:capybara": [
+      "gene_broad_immunity"
+    ],
+    "alexsmobs:potoo": [
+      "gene_night_vision"
+    ],
+    "alexsmobs:tiger": [
+      "gene_speed_boost"
+    ],
+    "alexsmobs:snow_leopard": [
+      "gene_speed_boost"
+    ],
+    "naturalist:tiger": [
+      "gene_speed_boost"
+    ],
+    "alexsmobs:kangaroo": [
+      "gene_jump_boost"
+    ],
+    "naturalist:giraffe": [
+      "gene_jump_boost"
+    ],
+    "naturalist:mole": [
+      "gene_mining_speed"
+    ],
+    "alexsmobs:grizzly_bear": [
+      "gene_strength"
+    ],
+    "naturalist:bear": [
+      "gene_strength"
+    ],
+    "naturalist:black_bear": [
+      "gene_strength"
+    ],
+    "alexsmobs:gorilla": [
+      "gene_strength"
+    ],
+    "naturalist:lion": [
+      "gene_strength"
+    ],
+    "alexsmobs:sugar_glider": [
+      "gene_fall_damage"
+    ]
+  },
+  "mammals": [
+    "naturalist:boar",
+    "naturalist:capybara",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "naturalist:tiger",
+    "alexsmobs:kangaroo",
+    "naturalist:giraffe",
+    "naturalist:mole",
+    "alexsmobs:grizzly_bear",
+    "naturalist:bear",
+    "naturalist:black_bear",
+    "alexsmobs:gorilla",
+    "naturalist:lion",
+    "alexsmobs:sugar_glider"
+  ]
+}

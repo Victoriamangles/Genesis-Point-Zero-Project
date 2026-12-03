@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "F F",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "item": "genesis:sterile_fabric"
+    }
+  },
+  "result": {
+    "item": "genesis:bioseal_legs",
+    "count": 1
+  }
+}

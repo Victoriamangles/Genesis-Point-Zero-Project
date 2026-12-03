@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "genesis:serum_base"
+  },
+  {
+   "item": "genesis:pill_capsule"
+  },
+  {
+   "item": "minecraft:honey_bottle"
+  }
+ ],
+ "result": {
+  "item": "genesis:antimycotic",
+  "count": 2
+ }
+}

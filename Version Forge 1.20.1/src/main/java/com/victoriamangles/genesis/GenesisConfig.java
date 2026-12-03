@@ -104,12 +104,21 @@ public final class GenesisConfig {
     public static final ForgeConfigSpec.DoubleValue BIOSEAL_SUPERVIRUS = B
             .comment("DE: Restrisiko trotz voll intaktem BioSeal-Anzug bei Superviren (Kampfstoffe)", "EN: Residual risk of a fully intact BioSeal suit against superviruses")
             .defineInRange("bioseal_supervirus_chance", 0.02, 0.0, 1.0);
+    public static final ForgeConfigSpec.IntValue SAMPLE_SPOIL_MINUTES = B
+            .comment("DE: Blut/Lymphe verderben nach X Minuten ohne Kryo (0 = nie)", "EN: Blood/lymph spoil after X minutes without cryo (0 = never)")
+            .defineInRange("sample_spoil_minutes", 0, 0, 10000);
     public static final ForgeConfigSpec.BooleanValue VACCINE_CONSENT = B
             .comment("DE: Impfen anderer Spieler braucht Zustimmung", "EN: Vaccinating others requires consent")
             .define("vaccine_requires_consent", false);
     public static final ForgeConfigSpec.BooleanValue BLOOD_CONSENT = B
             .comment("DE: Blutabnahme bei anderen Spielern braucht Zustimmung", "EN: Blood sampling others requires consent")
             .define("blood_sample_requires_consent", false);
+    public static final ForgeConfigSpec.BooleanValue SEASONS_ENABLED = B
+            .comment("DE: Jahreszeiten (Serene Seasons) wirken auf Fieber und Maschinen", "EN: Seasons (Serene Seasons) affect fever and machines")
+            .define("seasons_enabled", true);
+    public static final ForgeConfigSpec.BooleanValue HORROR_EVENTS = B
+            .comment("DE: The Knocker erscheint bei Infektion Stufe 5 (nur wenn installiert)", "EN: The Knocker appears at infection stage 5 (only if installed)")
+            .define("horror_events", true);
     static { B.pop(); }
 
     public static final ForgeConfigSpec SPEC = B.build();

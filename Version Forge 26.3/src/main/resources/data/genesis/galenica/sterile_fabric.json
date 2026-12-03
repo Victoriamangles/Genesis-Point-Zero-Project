@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool",
+      "count": 1
+    },
+    {
+      "item": "genesis:soap",
+      "count": 1
+    }
+  ],
+  "result": "genesis:sterile_fabric",
+  "count": 2
+}

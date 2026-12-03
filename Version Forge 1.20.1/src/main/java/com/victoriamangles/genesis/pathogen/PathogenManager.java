@@ -84,6 +84,13 @@ public final class PathogenManager {
         PathogenState s = PathogenState.infect(pathogen.rollIncubationTicks(target.getRandom()));
         d.activePathogens.put(id, write(s));
         if (id.equals(GenesisIds.MODID + ":" + PathogenDefinitions.HERPES)) d.herpesPresent = true;
+        // der Stamm des Überträgers geht mit und kann dabei mutieren
+        if (source instanceof ServerPlayer from) {
+            GenesisPlayerData fd = PlayerDataEvents.get(from);
+            CompoundTag tag = fd == null ? null : fd.activePathogens.get(id);
+            if (tag != null) Strains.write(d.activePathogens.get(id),
+                    Strains.read(tag).pass(new java.util.Random(target.getRandom().nextLong())));
+        }
         if (s.stage > 0) stageMessage(target, pathogen, s.stage);
         return true;
     }
@@ -107,7 +114,8 @@ public final class PathogenManager {
         int st = Math.max(0, Math.min(stage, pathogen.getMaxStage()));
         PathogenState s = st == 0 ? new PathogenState(0, 0, Math.max(20, pathogen.rollIncubationTicks(target.getRandom())), false)
                 : new PathogenState(st, 0, 0, false);
-        d.activePathogens.put(pathogen.getId().toString(), write(s));
+        String key = pathogen.getId().toString();
+        d.activePathogens.put(key, Strains.write(write(s), Strains.read(d.activePathogens.get(key))));
         if (st > 0) stageMessage(target, pathogen, st);
         return true;
     }
@@ -152,17 +160,27 @@ public final class PathogenManager {
             }
             PathogenState s = read(e.getValue());
             int old = s.stage;
-            PathogenState.Change c = s.advance(lp.def(), interval);
+            com.victoriamangles.genesis.core.Strain strain = Strains.read(e.getValue());
+            PathogenState.Change c = s.advance(lp.def(), Math.max(1, Math.round(interval * strain.speed())));
             if (c == PathogenState.Change.STAGE_UP) {
                 if (MinecraftForge.EVENT_BUS.post(new PathogenStageChangeEvent(player, p, old, s.stage))) {
                     s.stage = old;
                     s.timer = 0;
-                } else stageMessage(player, p, s.stage);
+                } else {
+                    stageMessage(player, p, s.stage);
+                    if (e.getKey().equals(ZombieManager.INFECTED_ID) && s.stage == p.getMaxStage())
+                        com.victoriamangles.genesis.compat.Horror.finalStage(player);
+                }
             }
             // FINAL_EXPIRED: Corona → Fiebertod über FeverManager; Infiziert → Zombifizierung
             if (c == PathogenState.Change.FINAL_EXPIRED && e.getKey().equals(ZombieManager.INFECTED_ID)
                     && !player.isCreative() && ZombieManager.zombify(player)) continue;
-            d.activePathogens.put(e.getKey(), write(s));
+            if (c == PathogenState.Change.FINAL_EXPIRED && p instanceof DataPathogen data && "recover".equals(data.ending())) {
+                cure(player, e.getKey());
+                player.sendSystemMessage(Component.translatable("message.genesis.data.recovered", p.getDisplayName()));
+                continue;
+            }
+            d.activePathogens.put(e.getKey(), Strains.write(write(s), strain));
             if (s.stage > 0) p.onTick(player, s.stage);
         }
         spreadDroplets(player);
@@ -181,14 +199,15 @@ public final class PathogenManager {
         double max = GenesisConfig.CORONA_MAX_DISTANCE.get();
         for (Map.Entry<String, CompoundTag> e : new ArrayList<>(d.activePathogens.entrySet())) {
             IPathogen p = GenesisRegistries.pathogen(e.getKey());
-            if (!(p instanceof LaunchPathogen lp) || p.getTransmissionType() != TransmissionType.DROPLET) continue;
+            if (!(p instanceof LaunchPathogen lp) || (p.getTransmissionType() != TransmissionType.DROPLET && !(p instanceof DataPathogen))) continue;
             if (!read(e.getValue()).contagious(lp.def())) continue;
             for (ServerPlayer t : source.serverLevel().getPlayers(pl -> pl != source && !pl.isSpectator() && !pl.isCreative()
                     && pl.distanceToSqr(source) <= max * max)) {
                 if (stage(t, e.getKey()) >= 0) continue;
                 if (e.getKey().equals(CORONA_ID) && vaccinated(t)) continue;
-                float chance = p.getInfectionChance(Math.sqrt(t.distanceToSqr(source)), GeneManager.genes(t));
-                if (MaskItem.wearsMask(t)) chance *= 1f - GenesisConfig.MASK_REDUCTION.get().floatValue();
+                float chance = p.getInfectionChance(Math.sqrt(t.distanceToSqr(source)), GeneManager.genes(t))
+                        * Strains.read(e.getValue()).contagion();
+                if (p.getTransmissionType() == TransmissionType.DROPLET && MaskItem.wearsMask(t)) chance *= 1f - GenesisConfig.MASK_REDUCTION.get().floatValue();
                 chance *= BioSeal.factor(t, false);
                 if (t.getRandom().nextFloat() < chance) infect(t, p, source);
             }
@@ -227,6 +246,10 @@ public final class PathogenManager {
 
     private static void stageMessage(ServerPlayer player, IPathogen p, int stage) {
         if (!p.getId().getNamespace().equals(GenesisIds.MODID)) return;
+        if (p instanceof DataPathogen) {
+            player.sendSystemMessage(Component.translatable("message.genesis.data.stage", p.getDisplayName(), stage, p.getMaxStage()));
+            return;
+        }
         player.sendSystemMessage(Component.translatable("message.genesis." + p.getId().getPath() + ".stage" + stage));
     }
 

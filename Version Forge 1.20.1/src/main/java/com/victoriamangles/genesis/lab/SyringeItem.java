@@ -1,5 +1,6 @@
 package com.victoriamangles.genesis.lab;
 
+import com.victoriamangles.genesis.Consent;
 import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.GenesisMod;
 import com.victoriamangles.genesis.core.GeneSources;
@@ -62,10 +63,7 @@ public class SyringeItem extends Item {
         s.time = user.level().getGameTime();
         String result;
         if (target instanceof ServerPlayer tp) {
-            if (tp != user && GenesisConfig.BLOOD_CONSENT.get() && !tp.isShiftKeyDown()) {
-                user.sendSystemMessage(Component.translatable("message.genesis.medicine.consent", tp.getDisplayName()));
-                return false;
-            }
+            if (tp != user && GenesisConfig.BLOOD_CONSENT.get() && !Consent.check(user, tp, "blood")) return false;
             if (MinecraftForge.EVENT_BUS.post(new PlayerBloodSampleEvent(tp, user))) return false;
             s.source = tp.getGameProfile().getName();
             fillPathogen(tp, s);
@@ -116,6 +114,14 @@ public class SyringeItem extends Item {
         if (d != null && d.herpesPresent) {
             s.pathogen = PathogenDefinitions.HERPES;
             s.stage = d.herpesOutbreakStage;
+        }
+        // sonst der erste Daten-Erreger, den der Spieler trägt
+        if (s.pathogen == null || s.pathogen.isEmpty()) if (d != null) for (String id : d.activePathogens.keySet()) {
+            if (com.victoriamangles.genesislib.GenesisRegistries.pathogen(id) instanceof com.victoriamangles.genesis.pathogen.DataPathogen dp) {
+                s.pathogen = dp.def().path();
+                s.stage = PathogenManager.stage(p, id);
+                break;
+            }
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.victoriamangles.genesis.pathogen;
 
+import com.victoriamangles.genesis.Consent;
 import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.player.GenesisPlayerData;
 import com.victoriamangles.genesis.player.PlayerDataEvents;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.Level;
  */
 public class MedicineItem extends Item {
 
-    public enum Kind { VACCINE, MEDKIT, CURE_CORONA, CURE_SPECIAL, ANTIPYRETIC, SOAP }
+    public enum Kind { VACCINE, MEDKIT, CURE_CORONA, CURE_SPECIAL, ANTIPYRETIC, SOAP, DRUG }
 
     private final Kind kind;
 
@@ -39,6 +40,7 @@ public class MedicineItem extends Item {
             case "medkit_normal" -> Kind.MEDKIT;
             case "cure_corona" -> Kind.CURE_CORONA;
             case "cure_special" -> Kind.CURE_SPECIAL;
+            case "antibiotic", "antiviral", "antimycotic", "antiparasitic" -> Kind.DRUG;
             case "antipyretic" -> Kind.ANTIPYRETIC;
             case "soap" -> Kind.SOAP;
             default -> null;
@@ -68,12 +70,8 @@ public class MedicineItem extends Item {
         Component who = target.getDisplayName();
         switch (kind) {
             case VACCINE -> {
-                // Zustimmung (Config): das Ziel stimmt zu, indem es beim Impfen schleicht (Entscheidung 33)
-                if (other && GenesisConfig.VACCINE_CONSENT.get() && !target.isShiftKeyDown()) {
-                    user.sendSystemMessage(Component.translatable("message.genesis.medicine.consent", who));
-                    target.sendSystemMessage(Component.translatable("message.genesis.medicine.consent_request", user.getDisplayName()));
-                    return false;
-                }
+                // Zustimmung (Config): Schleichen oder Zustimmung im Chat
+                if (other && GenesisConfig.VACCINE_CONSENT.get() && !Consent.check(user, target, "vaccine")) return false;
                 d.vaccineExpiry = now + GenesisConfig.VACCINE_DURATION.get();
                 say(user, target, "message.genesis.medicine.vaccinated");
             }
@@ -83,7 +81,7 @@ public class MedicineItem extends Item {
                 int healed = PathogenManager.applyCure(target, stack);
                 say(user, target, healed > 0 ? "message.genesis.medicine.medkit_cured" : "message.genesis.medicine.medkit");
             }
-            case CURE_CORONA, CURE_SPECIAL -> {
+            case CURE_CORONA, CURE_SPECIAL, DRUG -> {
                 int healed = PathogenManager.applyCure(target, stack);
                 if (healed < 0) {
                     user.sendSystemMessage(Component.translatable(kind == Kind.CURE_SPECIAL

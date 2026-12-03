@@ -1,5 +1,6 @@
 package com.victoriamangles.genesis.pathogen;
 
+import com.victoriamangles.genesis.Consent;
 import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.player.GenesisPlayerData;
 import com.victoriamangles.genesis.player.PlayerDataEvents;
@@ -67,12 +68,8 @@ public class MedicineItem extends Item {
         Component who = target.getDisplayName();
         switch (kind) {
             case VACCINE -> {
-                // Zustimmung (Config): das Ziel stimmt zu, indem es beim Impfen schleicht (Entscheidung 33)
-                if (other && GenesisConfig.VACCINE_CONSENT.get() && !target.isShiftKeyDown()) {
-                    user.sendSystemMessage(Component.translatable("message.genesis.medicine.consent", who));
-                    target.sendSystemMessage(Component.translatable("message.genesis.medicine.consent_request", user.getDisplayName()));
-                    return false;
-                }
+                // Zustimmung (Config): Schleichen oder Zustimmung im Chat
+                if (other && GenesisConfig.VACCINE_CONSENT.get() && !Consent.check(user, target, "vaccine")) return false;
                 d.vaccineExpiry = now + GenesisConfig.VACCINE_DURATION.get();
                 say(user, target, "message.genesis.medicine.vaccinated");
             }

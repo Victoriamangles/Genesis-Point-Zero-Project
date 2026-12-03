@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "loader": "forge:obj", "model": "gpz_bioweapons:models/obj/table_done_herpes.obj", "flip_v": true, "automatic_culling": false, "shade_quads": true, "emissive_ambient": true, "textures": {"fin": "gpz_bioweapons:block/rocket_fin_herpes", "skin": "gpz_bioweapons:block/rocket_herpes", "particle": "gpz_bioweapons:block/design/dark"}}

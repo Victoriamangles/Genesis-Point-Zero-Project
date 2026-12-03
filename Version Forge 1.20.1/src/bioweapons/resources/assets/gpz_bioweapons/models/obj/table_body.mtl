@@ -1,0 +1,45 @@
+newmtl amber
+Ka 1.0 1.0 1.0
+map_Kd #amber
+
+newmtl black
+map_Kd #black
+
+newmtl cyan
+Ka 1.0 1.0 1.0
+map_Kd #cyan
+
+newmtl dark
+map_Kd #dark
+
+newmtl green
+Ka 1.0 1.0 1.0
+map_Kd #green
+
+newmtl grey
+map_Kd #grey
+
+newmtl hazard
+map_Kd #hazard
+
+newmtl red
+Ka 1.0 1.0 1.0
+map_Kd #red
+
+newmtl screen
+Ka 1.0 1.0 1.0
+map_Kd #screen
+
+newmtl steel
+map_Kd #steel
+
+newmtl violet
+Ka 1.0 1.0 1.0
+map_Kd #violet
+
+newmtl white
+map_Kd #white
+
+newmtl yellow
+map_Kd #yellow
+

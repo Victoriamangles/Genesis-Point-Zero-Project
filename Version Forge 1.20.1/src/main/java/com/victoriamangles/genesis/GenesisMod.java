@@ -1,5 +1,7 @@
 package com.victoriamangles.genesis;
 
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import com.mojang.logging.LogUtils;
 import com.victoriamangles.genesis.core.GenesisIds;
 import com.victoriamangles.genesis.client.GenesisClient;
@@ -60,6 +62,10 @@ public final class GenesisMod {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GenesisIds.MODID);
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, GenesisIds.MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, GenesisIds.MODID);
+    public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, GenesisIds.MODID);
+    /** Marker for a herpes outbreak; effects are synced, so the client slows mining too. */
+    public static final RegistryObject<MobEffect> HERPES_OUTBREAK = EFFECTS.register("herpes_outbreak",
+            () -> new MobEffect(MobEffectCategory.HARMFUL, 0xB0405A) {});
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, GenesisIds.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, GenesisIds.MODID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, GenesisIds.MODID);
@@ -76,14 +82,19 @@ public final class GenesisMod {
     /** Alle registrierten Blöcke (ID → Objekt). */
     public static final Map<String, RegistryObject<Block>> BLOCK_MAP = new LinkedHashMap<>();
 
+    /** Kampfstoffe und ihre Maschinen meldet das Add-on „GPZ Bioweapons“ an (gleiche IDs, unter „genesis“). */
+    public static boolean isAddonContent(GenesisIds.Entry e) {
+        return e.group() == GenesisIds.Group.BIOAGENT || e.id().equals("military_warheads_table") || e.id().equals("bioagent_dispenser");
+    }
+
     static {
         // Maschinenblöcke: Zentrifuge, Labor-Maschinen (Inkubator/Analyser/Breeder), übrige vorerst einfache Metallblöcke
         for (GenesisIds.Entry e : GenesisIds.BLOCKS) {
+            if (isAddonContent(e)) continue;
             RegistryObject<Block> block = BLOCKS.register(e.id(), () -> {
                 BlockBehaviour.Properties p = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops();
+                        .mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion() /* eigene Modelle, keine vollen Würfel */;
                 if (e.id().equals("centrifuge")) return new CentrifugeBlock(p);
-                if (e.id().equals("bioagent_dispenser")) return new com.victoriamangles.genesis.machine.BioagentDispenser.Block(p);
                 LabRecipes.Machine m = LabRecipes.Machine.byId(e.id());
                 return m != null ? new LabMachineBlock(p, m) : new Block(p);
             });
@@ -91,6 +102,7 @@ public final class GenesisMod {
             ITEM_MAP.put(e.id(), ITEMS.register(e.id(), () -> new BlockItem(block.get(), new Item.Properties())));
         }
         for (GenesisIds.Entry e : GenesisIds.ITEMS) {
+            if (isAddonContent(e)) continue;
             ITEM_MAP.put(e.id(), ITEMS.register(e.id(), () -> createItem(e)));
         }
     }
@@ -102,9 +114,7 @@ public final class GenesisMod {
     /** Ein BlockEntity-Typ für alle Labor-Maschinen; die Maschine ergibt sich aus dem Block. */
     public static final RegistryObject<BlockEntityType<LabMachineBlockEntity>> LAB_MACHINE_BE = BLOCK_ENTITIES.register("lab_machine",
             () -> BlockEntityType.Builder.of(LabMachineBlockEntity::new, java.util.Arrays.stream(LabRecipes.Machine.values())
-                    .map(m -> BLOCK_MAP.get(m.id).get()).toArray(Block[]::new)).build(null));
-    public static final RegistryObject<BlockEntityType<com.victoriamangles.genesis.machine.BioagentDispenser.Entity>> BIOAGENT_DISPENSER_BE = BLOCK_ENTITIES.register("bioagent_dispenser",
-            () -> BlockEntityType.Builder.of(com.victoriamangles.genesis.machine.BioagentDispenser.Entity::new, BLOCK_MAP.get("bioagent_dispenser").get()).build(null));
+                    .filter(m -> BLOCK_MAP.containsKey(m.id)).map(m -> BLOCK_MAP.get(m.id).get()).toArray(Block[]::new)).build(null));
     public static final RegistryObject<MenuType<LabMachineMenu>> LAB_MACHINE_MENU = MENUS.register("lab_machine",
             () -> IForgeMenuType.create(LabMachineMenu::new));
 
@@ -115,14 +125,21 @@ public final class GenesisMod {
             "pathogen_profile");
 
     /** Creative Tab „Genesis Point Zero“ mit allen Inhalten in Gruppen-Reihenfolge. */
+    /** Medikamente der Daten-Erreger (vorerst nur 1.20.1). */
+    public static final java.util.List<RegistryObject<Item>> DRUGS = java.util.stream.Stream
+            .of("antibiotic", "antiviral", "antimycotic", "antiparasitic")
+            .map(id -> ITEMS.register(id, () -> (Item) new MedicineItem(new Item.Properties().stacksTo(16), MedicineItem.Kind.DRUG)))
+            .toList();
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.genesis.main"))
             .icon(() -> ITEM_MAP.get("syringe_empty").get().getDefaultInstance())
             .displayItems((params, output) -> {
                 for (GenesisIds.Group g : GenesisIds.Group.values()) {
-                    GenesisIds.ITEMS.stream().filter(e -> e.group() == g).forEach(e -> output.accept(ITEM_MAP.get(e.id()).get()));
-                    GenesisIds.BLOCKS.stream().filter(e -> e.group() == g).forEach(e -> output.accept(ITEM_MAP.get(e.id()).get()));
+                    GenesisIds.ITEMS.stream().filter(e -> e.group() == g && ITEM_MAP.containsKey(e.id()) && !isAddonContent(e)).forEach(e -> output.accept(ITEM_MAP.get(e.id()).get()));
+                    GenesisIds.BLOCKS.stream().filter(e -> e.group() == g && ITEM_MAP.containsKey(e.id()) && !isAddonContent(e)).forEach(e -> output.accept(ITEM_MAP.get(e.id()).get()));
                 }
+                DRUGS.forEach(drug -> output.accept(drug.get()));
             }).build());
 
     /** Items mit eigenem Verhalten; alle anderen sind vorerst einfache Items. */
@@ -133,8 +150,8 @@ public final class GenesisMod {
         if (LAB_ITEMS.contains(e.id())) return new LabItem(props.stacksTo(e.maxStack()));
         if (e.group() == GenesisIds.Group.GENE || e.id().equals("plasmid_syringe_filled")) return new GeneSyringeItem(props.stacksTo(e.maxStack()));
         return switch (e.id()) {
-            case "bioagent_arrow_herpes", "bioagent_arrow_zombie", "bioagent_arrow_corona" -> new com.victoriamangles.genesis.pathogen.Bioagents.ArrowAgent(props.stacksTo(e.maxStack()));
-            case "bioagent_grenade_herpes", "bioagent_grenade_zombie", "bioagent_grenade_corona" -> new com.victoriamangles.genesis.pathogen.Bioagents.GrenadeAgent(props.stacksTo(e.maxStack()));
+            case "genesis_kodex_pathogen" -> new com.victoriamangles.genesis.kodex.KodexItem(props.stacksTo(1), "pathogen");
+            case "genesis_kodex_dna" -> new com.victoriamangles.genesis.kodex.KodexItem(props.stacksTo(1), "dna");
             case "plasmid_syringe_purge" -> new GenePurgeItem(props.stacksTo(e.maxStack()));
             case "syringe_empty" -> new SyringeItem(props.stacksTo(e.maxStack()));
             case "thermometer" -> new ThermometerItem(props.stacksTo(e.maxStack()));
@@ -156,6 +173,7 @@ public final class GenesisMod {
     public GenesisMod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
         BLOCKS.register(modBus);
+        EFFECTS.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
         SOUNDS.register(modBus);
@@ -165,9 +183,15 @@ public final class GenesisMod {
         modBus.addListener(PlayerDataEvents::registerCapabilities);
         modBus.addListener(GenesisContent::onLoadComplete);
         MinecraftForge.EVENT_BUS.register(PlayerDataEvents.class);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent e) ->
+                {
+            e.addListener(new com.victoriamangles.genesis.machine.GalenicaLoader());
+            e.addListener(new com.victoriamangles.genesis.compat.GeneSourceLoader());
+        });
         MinecraftForge.EVENT_BUS.register(GenesisForgeEvents.class);
         MinecraftForge.EVENT_BUS.register(com.victoriamangles.genesis.pathogen.InfectionEvents.class);
         MinecraftForge.EVENT_BUS.register(com.victoriamangles.genesis.pathogen.Bioagents.class);
+        MinecraftForge.EVENT_BUS.register(com.victoriamangles.genesis.pathogen.DataPathogens.class);
         GenesisContent.registerLaunchContent();
         context.registerConfig(ModConfig.Type.COMMON, GenesisConfig.SPEC, "genesis-common.toml");
         LOGGER.info("Genesis Point Zero geladen: {} Items, {} Bloecke", GenesisIds.ITEMS.size(), GenesisIds.BLOCKS.size());

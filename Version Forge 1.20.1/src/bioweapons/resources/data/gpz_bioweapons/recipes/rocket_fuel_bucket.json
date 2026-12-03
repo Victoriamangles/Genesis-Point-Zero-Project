@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CPC",
+  "PBP",
+  "CPC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:coal"
+  },
+  "P": {
+   "item": "minecraft:blaze_powder"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  }
+ },
+ "result": {
+  "item": "gpz_bioweapons:rocket_fuel_bucket",
+  "count": 1
+ }
+}

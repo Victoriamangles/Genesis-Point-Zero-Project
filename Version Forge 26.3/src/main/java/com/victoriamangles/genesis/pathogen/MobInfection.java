@@ -1,5 +1,8 @@
 package com.victoriamangles.genesis.pathogen;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
+import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.core.DiseaseRules;
 import com.victoriamangles.genesis.core.GenesisIds;
 import com.victoriamangles.genesis.core.PathogenDefinitions;
@@ -82,6 +85,7 @@ public final class MobInfection {
                 }
                 DiseaseRules.Damage dm = DiseaseRules.infectedDamage(s.stage);
                 if (dm != null && DiseaseRules.due(now, dm.period(), 20)) e.hurtServer(level, ZombieManager.source(e, ZombieManager.INFECTION), dm.amount());
+                if (s.stage >= 1) attack(level, e);
             } else if (path.equals(PathogenDefinitions.CORONA)) {
                 if (c == PathogenState.Change.FINAL_EXPIRED) {
                     e.hurtServer(level, ZombieManager.source(e, FeverManager.FEVER), Float.MAX_VALUE);
@@ -91,6 +95,28 @@ public final class MobInfection {
             }
         }
         e.getPersistentData().put(ROOT, r);
+    }
+
+    /** AI extension (4.5): infected mobs hunt and bite healthy beings. */
+    private static void attack(ServerLevel level, LivingEntity e) {
+        if (!(e instanceof Mob m) || e instanceof Villager) return;
+        LivingEntity t = null;
+        for (LivingEntity c : e.level().getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(8), c -> c != e && healthy(c)))
+            if (t == null || c.distanceToSqr(e) < t.distanceToSqr(e)) t = c;
+        if (t == null) return;
+        m.getNavigation().moveTo(t, 1.2);
+        double reach = e.getBbWidth() + t.getBbWidth() + 0.5;
+        if (e.distanceToSqr(t) > reach * reach || !t.hurtServer(level, e.damageSources().mobAttack(m), 2f)) return;
+        if (t instanceof ServerPlayer p) ZombieManager.tryInfect(p, GenesisConfig.ZOMBIE_BITE_CHANCE.get().floatValue(), e);
+        else if (e.getRandom().nextFloat() < GenesisConfig.ZOMBIE_BITE_CHANCE.get()) {
+            IPathogen p = ZombieManager.infected();
+            if (p != null) infect(t, p, e);
+        }
+    }
+
+    private static boolean healthy(LivingEntity c) {
+        if (c instanceof ServerPlayer p) return !p.isCreative() && !p.isSpectator() && !ZombieManager.carrier(p);
+        return infectable(c) && !has(c, ZombieManager.INFECTED_ID);
     }
 
     /** Ende „Infiziert“: Dorfbewohner werden Zombie-Dorfbewohner, andere Mobs sterben. */

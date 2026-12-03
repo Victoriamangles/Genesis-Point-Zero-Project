@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "genesis:serum_base"
+  },
+  {
+   "item": "genesis:pill_capsule"
+  },
+  {
+   "item": "minecraft:brown_mushroom"
+  }
+ ],
+ "result": {
+  "item": "genesis:antibiotic",
+  "count": 2
+ }
+}

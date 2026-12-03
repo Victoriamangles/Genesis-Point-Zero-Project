@@ -21,7 +21,7 @@ public final class GenesisForgeEvents {
         TickEvent.PlayerTickEvent.Post.BUS.addListener(GenesisForgeEvents::playerTick);
         // Predicate: true = Event abbrechen
         LivingFallEvent.BUS.addListener((Predicate<LivingFallEvent>) GenesisForgeEvents::fall);
-        RegisterCommandsEvent.BUS.addListener(e -> GenesisCommand.register(e.getDispatcher()));
+        RegisterCommandsEvent.BUS.addListener(e -> { GenesisCommand.register(e.getDispatcher()); Consent.register(e.getDispatcher()); });
     }
 
     private static void playerTick(TickEvent.PlayerTickEvent.Post event) {

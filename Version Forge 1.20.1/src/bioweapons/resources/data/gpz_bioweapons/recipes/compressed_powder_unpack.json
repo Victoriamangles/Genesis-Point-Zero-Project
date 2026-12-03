@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "gpz_bioweapons:compressed_powder"
+  }
+ ],
+ "result": {
+  "item": "minecraft:gunpowder",
+  "count": 9
+ }
+}

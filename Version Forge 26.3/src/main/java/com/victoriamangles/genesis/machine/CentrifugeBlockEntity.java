@@ -99,10 +99,15 @@ public class CentrifugeBlockEntity extends BlockEntity implements MenuProvider {
         }
         @Override public void consumeInput() { items.extractItem(SLOT_IN, 1, false); }
         @Override public float ambientTemp() {
-            return level == null ? 20f : level.getBiome(worldPosition).value().getBaseTemperature() * 25f;
+            return level == null ? 20f : level.getBiome(worldPosition).value().getBaseTemperature() * 25f
+                    + com.victoriamangles.genesis.core.SeasonRules.ambientOffset(com.victoriamangles.genesis.compat.Seasons.current(level));
         }
         @Override public boolean requireEnergy() { return true; }
         @Override public Random random() { return random; }
+        @Override public boolean inputSpoiled() {
+            return level != null && com.victoriamangles.genesis.core.CentrifugeRecipes.spoiled(inputItem(), inputInfo(), level.getGameTime(),
+                    com.victoriamangles.genesis.GenesisConfig.SAMPLE_SPOIL_MINUTES.get() * 1200L);
+        }
     };
 
     public CentrifugeBlockEntity(BlockPos pos, BlockState state) {

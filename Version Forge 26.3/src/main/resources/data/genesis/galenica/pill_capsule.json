@@ -1,0 +1,10 @@
+{
+  "ingredients": [
+    {
+      "item": "genesis:kelp_shell_dried",
+      "count": 1
+    }
+  ],
+  "result": "genesis:pill_capsule",
+  "count": 4
+}

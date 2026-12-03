@@ -1,0 +1,495 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "genesis:block/bioagent_dispenser_front",
+    "side": "genesis:block/bioagent_dispenser_side",
+    "top": "genesis:block/bioagent_dispenser_top",
+    "bottom": "genesis:block/bioagent_dispenser_bottom",
+    "particle": "genesis:block/bioagent_dispenser_side"
+  },
+  "elements": [
+    {
+      "name": "armored_body",
+      "from": [
+        2,
+        2,
+        3
+      ],
+      "to": [
+        14,
+        14,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            13,
+            14
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            3,
+            2,
+            14,
+            14
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            13
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "front_muzzle_rim",
+      "from": [
+        4,
+        4,
+        1
+      ],
+      "to": [
+        12,
+        12,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            15,
+            12
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            4,
+            12
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            4,
+            1,
+            12,
+            4
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            4,
+            12,
+            12,
+            15
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "muzzle_inner_bore",
+      "from": [
+        5,
+        5,
+        0.9
+      ],
+      "to": [
+        11,
+        11,
+        1.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            14.9,
+            5,
+            15.1,
+            11
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            0.9,
+            5,
+            1.1,
+            11
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            5,
+            0.9,
+            11,
+            1.1
+          ],
+          "texture": "#side"
+        },
+        "down": {
+          "uv": [
+            5,
+            14.9,
+            11,
+            15.1
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "upper_rear_carapace",
+      "from": [
+        3,
+        13,
+        5
+      ],
+      "to": [
+        13,
+        15,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1,
+            13,
+            3
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            13,
+            3
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            3,
+            1,
+            11,
+            3
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            5,
+            1,
+            13,
+            3
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            3,
+            5,
+            13,
+            13
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            11
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "amber_side_marker",
+      "from": [
+        1,
+        7,
+        7
+      ],
+      "to": [
+        2,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            6,
+            15,
+            9
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            2,
+            9
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            5,
+            6,
+            9,
+            9
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            7,
+            6,
+            11,
+            9
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            2,
+            11
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            1,
+            5,
+            2,
+            9
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "lower_base_skid",
+      "from": [
+        3,
+        1,
+        5
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14,
+            13,
+            15
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            3,
+            14,
+            13,
+            15
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            3,
+            14,
+            11,
+            15
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            5,
+            14,
+            13,
+            15
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            3,
+            5,
+            13,
+            13
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            11
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "top_cyan_indicator",
+      "from": [
+        6,
+        14,
+        6
+      ],
+      "to": [
+        10,
+        15,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            1,
+            10,
+            2
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            6,
+            1,
+            10,
+            2
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            5,
+            1,
+            10,
+            2
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            11,
+            2
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            11
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            6,
+            5,
+            10,
+            10
+          ],
+          "texture": "#bottom"
+        }
+      }
+    }
+  ]
+}

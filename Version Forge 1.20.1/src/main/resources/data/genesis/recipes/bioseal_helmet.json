@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "FGF"
+  ],
+  "key": {
+    "F": {
+      "item": "genesis:sterile_fabric"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "item": "genesis:bioseal_helmet",
+    "count": 1
+  }
+}

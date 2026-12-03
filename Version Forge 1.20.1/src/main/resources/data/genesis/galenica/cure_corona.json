@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "genesis:serum_base",
+      "count": 1
+    },
+    {
+      "item": "genesis:pathogen_profile",
+      "count": 1
+    },
+    {
+      "item": "genesis:pill_capsule",
+      "count": 1
+    }
+  ],
+  "result": "genesis:cure_corona",
+  "count": 1
+}

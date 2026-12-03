@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "genesis:sterile_fabric",
+      "count": 1
+    },
+    {
+      "item": "genesis:serum_base",
+      "count": 1
+    },
+    {
+      "item": "genesis:pill_capsule",
+      "count": 2
+    }
+  ],
+  "result": "genesis:medkit_normal",
+  "count": 1
+}

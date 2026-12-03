@@ -1,0 +1,20 @@
+{
+  "pages": [
+    {
+      "title": "Genesis Point Zero",
+      "text": "This book collects what is known about the pathogens. Use the arrows to turn pages."
+    },
+    {
+      "title": "Protection",
+      "text": "Mask, BioSeal suit, vaccine, soap and distance lower the risk. Clean contaminated weapons in the Desinfector or with soap."
+    },
+    {
+      "title": "Machines",
+      "text": "All machines need energy (RF).\n\nGalenica Table: makes medicine, 100 RF.\n\nDesinfector: weapon + soap, 2 min. Sneak-click with an empty hand: 5 min hand disinfection."
+    },
+    {
+      "title": "Galenica recipes",
+      "text": "1x Vaccine Syringe: 1x Base Serum + 1x Pathogen Profile + 1x Empty Syringe\n\n1x Medkit: 1x Sterile Fabric + 1x Base Serum + 2x Pill Capsule\n\n1x Corona Medication: 1x Base Serum + 1x Pathogen Profile + 1x Pill Capsule\n\n1x Special Cure: 1x Base Serum + 1x Plasma Concentrate + 1x Golden Apple\n\n4x Antipyretic: 4x Pill Capsule + 4x Snowball + 2x Sugar\n\n4x Pill Capsule: 1x Dried Kelp Shell\n\n2x Disinfectant Soap: 1x Honeycomb + 2x Bone Meal\n\n2x Sterile Fabric: 1x White Wool + 1x Disinfectant Soap\n\n2x Clean Cell Medium: 2x Sugar + 1x Slime Ball + 1x Glass Bottle\n\n1x Gene Purge Syringe: 1x Empty Plasmid Syringe + 1x Plasma Concentrate + 2x Fermented Spider Eye\n\n1x Genesis Codex: Pathogens: 1x Book + 1x Empty Syringe\n\n1x Genesis Codex: DNA: 1x Book + 1x Empty Plasmid Syringe"
+    }
+  ]
+}

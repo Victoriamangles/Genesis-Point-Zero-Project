@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GBG",
+    "PPP",
+    "IRI"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:brewing_stand",
+    "P": "minecraft:smooth_stone",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "genesis:galenica_table",
+    "count": 1
+  }
+}

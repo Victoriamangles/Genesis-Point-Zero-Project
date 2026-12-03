@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " F ",
+    "FCF",
+    " F "
+  ],
+  "key": {
+    "F": "genesis:sterile_fabric",
+    "C": "minecraft:charcoal"
+  },
+  "result": {
+    "id": "genesis:bioseal_filter",
+    "count": 1
+  }
+}

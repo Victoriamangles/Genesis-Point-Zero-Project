@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "genesis:syringe_empty",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "genesis:plasmid_syringe_empty",
+    "count": 1
+  }
+}

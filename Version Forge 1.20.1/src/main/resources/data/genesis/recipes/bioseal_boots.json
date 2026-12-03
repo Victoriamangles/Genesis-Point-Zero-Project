@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "I I"
+  ],
+  "key": {
+    "F": {
+      "item": "genesis:sterile_fabric"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "genesis:bioseal_boots",
+    "count": 1
+  }
+}

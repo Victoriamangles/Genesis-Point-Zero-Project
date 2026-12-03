@@ -53,6 +53,7 @@ public final class Bioagents {
     private Bioagents() {}
 
     private static final Random RANDOM = new Random();
+    private static final String RPG = "genesis_rpg";
     /** Aktive Wolken (beim Laden über EntityJoinLevelEvent wieder eingetragen). */
     private static final Set<AreaEffectCloud> CLOUDS = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -105,11 +106,44 @@ public final class Bioagents {
         }
     }
 
+    /** Launcher for RPG ammo: fast, flat shot with a larger cloud. */
+    public static class Launcher extends Item {
+        public Launcher(Properties props) { super(props); }
+
+        @Override
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack gun = player.getItemInHand(hand);
+            ItemStack ammo = ItemStack.EMPTY;
+            for (int i = 0; i < player.getInventory().getContainerSize() && ammo.isEmpty(); i++) {
+                String path = SampleData.path(player.getInventory().getItem(i));
+                if (path != null && path.startsWith("bioagent_rpg_")) ammo = player.getInventory().getItem(i);
+            }
+            if (ammo.isEmpty()) return InteractionResult.FAIL;
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1f, 0.7f);
+            if (!level.isClientSide()) {
+                BioagentRules.Bioagent b = BioagentRules.parse(SampleData.path(ammo));
+                Snowball s = new Snowball(level, player, ammo.copyWithCount(1));
+                s.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, 3.5f, 0.2f);
+                if (b != null) mark(s, b.pathogen());
+                s.getPersistentData().putBoolean(RPG, true);
+                level.addFreshEntity(s);
+                gun.hurtAndBreak(1, player, hand);
+            }
+            if (!player.getAbilities().instabuild) ammo.shrink(1);
+            player.getCooldowns().addCooldown(gun, 60);
+            return InteractionResult.SUCCESS;
+        }
+    }
+
     // ---------------------------------------------------------------- Wolke
 
     public static void spawnCloud(Level level, Vec3 pos, String pathogen, Entity owner) {
+        spawnCloud(level, pos, pathogen, owner, 1f);
+    }
+
+    public static void spawnCloud(Level level, Vec3 pos, String pathogen, Entity owner, float scale) {
         AreaEffectCloud c = new AreaEffectCloud(level, pos.x, pos.y, pos.z);
-        c.setRadius(GenesisConfig.BIOAGENT_CLOUD_RADIUS.get().floatValue());
+        c.setRadius(GenesisConfig.BIOAGENT_CLOUD_RADIUS.get().floatValue() * scale);
         c.setDuration(BioagentRules.cloudTicks(RANDOM));
         c.setWaitTime(0);
         c.setRadiusPerTick(0f);
@@ -151,7 +185,7 @@ public final class Bioagents {
             else if (hit instanceof BlockHitResult && BioagentRules.arrowCloudOnBlock(pathogen))
                 spawnCloud(pr.level(), hit.getLocation(), pathogen, pr.getOwner());
         } else {
-            spawnCloud(pr.level(), hit.getLocation(), pathogen, pr.getOwner());
+            spawnCloud(pr.level(), hit.getLocation(), pathogen, pr.getOwner(), pr.getPersistentData().getBooleanOr(RPG, false) ? 2.5f : 1f);
         }
     }
 

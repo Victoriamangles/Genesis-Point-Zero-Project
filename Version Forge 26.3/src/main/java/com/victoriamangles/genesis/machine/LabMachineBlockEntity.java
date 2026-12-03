@@ -8,6 +8,8 @@ import com.victoriamangles.genesis.core.GeneticsEnums.GeneRarity;
 import com.victoriamangles.genesis.core.LabMachineCore;
 import com.victoriamangles.genesis.core.LabRecipes;
 import com.victoriamangles.genesis.lab.SampleData;
+import com.victoriamangles.genesis.pathogen.Contamination;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -84,7 +86,11 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
     private final LabMachineCore.Io io = new LabMachineCore.Io() {
         @Override public LabRecipes.Stack input(int slot) {
             ItemStack s = items.getStackInSlot(slot);
-            return s.isEmpty() ? LabRecipes.Stack.EMPTY : new LabRecipes.Stack(SampleData.path(s), s.getCount(), SampleData.read(s));
+            if (s.isEmpty()) return LabRecipes.Stack.EMPTY;
+            String id = SampleData.path(s);
+            if (machine == LabRecipes.Machine.GALENICA) id = String.valueOf(ForgeRegistries.ITEMS.getKey(s.getItem()));
+            else if (machine == LabRecipes.Machine.DESINFECTOR && slot == 0 && Contamination.contaminated(s)) id = LabRecipes.CONTAMINATED;
+            return new LabRecipes.Stack(id, s.getCount(), SampleData.read(s));
         }
         @Override public boolean canOutput(List<CentrifugeRecipes.Output> outs) {
             for (CentrifugeRecipes.Output o : outs) if (!items.insertItem(out, stackFor(o), true).isEmpty()) return false;
@@ -95,9 +101,15 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
         }
         @Override public void consume(int slot, int count) { items.extractItem(slot, count, false); }
         @Override public float ambientTemp() {
-            return level == null ? 20f : level.getBiome(worldPosition).value().getBaseTemperature() * 25f;
+            return level == null ? 20f : level.getBiome(worldPosition).value().getBaseTemperature() * 25f
+                    + com.victoriamangles.genesis.core.SeasonRules.ambientOffset(com.victoriamangles.genesis.compat.Seasons.current(level));
         }
         @Override public Random random() { return random; }
+        @Override public boolean inputSpoiled() {
+            com.victoriamangles.genesis.core.LabRecipes.Stack in = input(0);
+            return level != null && in != null && com.victoriamangles.genesis.core.CentrifugeRecipes.spoiled(in.item(), in.info(), level.getGameTime(),
+                    com.victoriamangles.genesis.GenesisConfig.SAMPLE_SPOIL_MINUTES.get() * 1200L);
+        }
         @Override public double successRate(GeneRarity r) { return GenesisConfig.breedSuccess(r); }
     };
 
@@ -117,6 +129,11 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private ItemStack stackFor(CentrifugeRecipes.Output o) {
+        if (o.item().equals(LabRecipes.CLEANED)) { // gereinigte Kopie der Waffe (alle übrigen Daten bleiben)
+            ItemStack clean = items.getStackInSlot(0).copy();
+            Contamination.clean(clean);
+            return clean;
+        }
         ItemStack s = new ItemStack(GenesisMod.ITEM_MAP.get(o.item()).get(), o.count());
         SampleData.write(s, o.data());
         return s;

@@ -1,5 +1,6 @@
 package com.victoriamangles.genesis.lab;
 
+import com.victoriamangles.genesis.Consent;
 import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.GenesisMod;
 import com.victoriamangles.genesis.core.GeneSources;
@@ -61,10 +62,7 @@ public class SyringeItem extends Item {
         s.time = user.level().getGameTime();
         String result;
         if (target instanceof ServerPlayer tp) {
-            if (tp != user && GenesisConfig.BLOOD_CONSENT.get() && !tp.isShiftKeyDown()) {
-                user.sendSystemMessage(Component.translatable("message.genesis.medicine.consent", tp.getDisplayName()));
-                return false;
-            }
+            if (tp != user && GenesisConfig.BLOOD_CONSENT.get() && !Consent.check(user, tp, "blood")) return false;
             if (PlayerBloodSampleEvent.BUS.post(new PlayerBloodSampleEvent(tp, user))) return false;
             s.source = tp.getGameProfile().name();
             fillPathogen(tp, s);

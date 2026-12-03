@@ -87,7 +87,7 @@ public class LaunchPathogen implements IPathogen {
             com.victoriamangles.genesis.core.DiseaseRules.Damage dm = com.victoriamangles.genesis.core.DiseaseRules.infectedDamage(stage);
             if (dm != null && !ip.isCreative() && com.victoriamangles.genesis.core.DiseaseRules.due(ip.level().getGameTime(), dm.period(),
                     GenesisConfig.INFECTION_CHECK_INTERVAL.get()))
-                ip.hurt(ZombieManager.source(ip, ZombieManager.INFECTION), dm.amount());
+                ip.hurt(ZombieManager.source(ip, ZombieManager.INFECTION), dm.amount() * (com.victoriamangles.genesis.gene.GeneManager.has(ip, "gene_regeneration") ? 0.5f : 1f));
             return;
         }
         if (!def.path().equals(PathogenDefinitions.CORONA) || !(entity instanceof ServerPlayer p)) return;

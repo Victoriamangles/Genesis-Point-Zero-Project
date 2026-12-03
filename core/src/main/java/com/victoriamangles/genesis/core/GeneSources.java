@@ -30,7 +30,17 @@ public final class GeneSources {
         Map.entry("minecraft:polar_bear", List.of("gene_strength", "gene_temperature_adapt")),
         Map.entry("minecraft:chicken", List.of("gene_fall_damage")),
         Map.entry("minecraft:wolf", List.of("gene_pathogen_detect")),
-        Map.entry("minecraft:fox", List.of("gene_temperature_adapt"))
+        Map.entry("minecraft:fox", List.of("gene_temperature_adapt")),
+        Map.entry("minecraft:dolphin", List.of("gene_water_breath")),
+        Map.entry("minecraft:turtle", List.of("gene_water_breath")),
+        Map.entry("minecraft:frog", List.of("gene_jump_boost")),
+        Map.entry("minecraft:donkey", List.of("gene_speed_boost")),
+        Map.entry("minecraft:mule", List.of("gene_speed_boost")),
+        Map.entry("minecraft:panda", List.of("gene_strength")),
+        Map.entry("minecraft:llama", List.of("gene_fever_tolerance")),
+        Map.entry("minecraft:strider", List.of("gene_temperature_adapt")),
+        Map.entry("minecraft:parrot", List.of("gene_fall_damage")),
+        Map.entry("minecraft:glow_squid", List.of("gene_night_vision"))
     );
 
     /** Säugetiere (Zentrifuge 30 °C → Lymphflüssigkeit). */
@@ -46,9 +56,24 @@ public final class GeneSources {
         "minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager",
         "minecraft:zombified_piglin", "minecraft:zoglin", "minecraft:wither_skeleton");
 
+    private static volatile Map<String, List<String>> extra = Map.of();
+    private static volatile Set<String> extraMammals = Set.of();
+
+    /** Zusätzliche Quellen aus data/&lt;ns&gt;/gene_sources/ (Pack-Mods, Addons). */
+    public static void replaceExtra(Map<String, List<String>> sources, Set<String> mammals) {
+        extra = Map.copyOf(sources);
+        extraMammals = Set.copyOf(mammals);
+    }
+
+    public static boolean isMammal(String mob) {
+        return MAMMALS.contains(mob) || extraMammals.contains(mob);
+    }
+
     /** Gene eines Mobs (leer, wenn keine bekannt). */
     public static List<String> genesOf(String mob) {
-        return VANILLA.getOrDefault(mob, List.of());
+        List<String> base = VANILLA.getOrDefault(mob, List.of()), more = extra.get(mob);
+        if (more == null) return base;
+        return java.util.stream.Stream.concat(base.stream(), more.stream()).distinct().toList();
     }
 
     /** Seltenheit eines Launch-Gens oder null. */

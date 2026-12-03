@@ -1,0 +1,694 @@
+[
+ {
+  "id": "influenza",
+  "de": "Grippe",
+  "en": "Influenza",
+  "kind": "virus",
+  "stages": [
+   5,
+   10,
+   10
+  ],
+  "incubation": [
+   2,
+   4
+  ],
+  "spread": "droplet",
+  "contagion": 0.25,
+  "range": 8,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "cough": true
+   },
+   "2": {
+    "effects": [
+     "minecraft:slowness",
+     "minecraft:mining_fatigue"
+    ],
+    "cough": true
+   },
+   "3": {
+    "effects": [
+     "minecraft:slowness",
+     "minecraft:mining_fatigue",
+     "minecraft:weakness"
+    ],
+    "cough": true
+   }
+  },
+  "sources": [
+   {
+    "type": "mob",
+    "chance": 0.1,
+    "ids": [
+     "minecraft:chicken"
+    ]
+   },
+   {
+    "type": "biome",
+    "chance": 0.01,
+    "ids": [
+     "snowy",
+     "taiga"
+    ]
+   }
+  ],
+  "cure": "antiviral"
+ },
+ {
+  "id": "rabies",
+  "de": "Tollwut",
+  "en": "Rabies",
+  "kind": "virus",
+  "stages": [
+   5,
+   5,
+   5
+  ],
+  "incubation": [
+   8,
+   10
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "lethal",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:weakness"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:nausea",
+     "minecraft:slowness"
+    ],
+    "damage": 1
+   },
+   "3": {
+    "effects": [
+     "minecraft:nausea",
+     "minecraft:darkness"
+    ],
+    "damage": 2
+   }
+  },
+  "sources": [
+   {
+    "type": "mob",
+    "chance": 0.25,
+    "ids": [
+     "minecraft:wolf",
+     "minecraft:fox",
+     "minecraft:bat"
+    ]
+   }
+  ],
+  "cure": "antiviral"
+ },
+ {
+  "id": "norovirus",
+  "de": "Norovirus",
+  "en": "Norovirus",
+  "kind": "virus",
+  "stages": [
+   3,
+   5
+  ],
+  "incubation": [
+   1,
+   2
+  ],
+  "spread": "contact",
+  "contagion": 0.35,
+  "range": 2,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:hunger"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:hunger",
+     "minecraft:nausea",
+     "minecraft:weakness"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "type": "eat",
+    "chance": 0.08,
+    "ids": [
+     "rotten_flesh",
+     "spider_eye",
+     "minecraft:chicken"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hantavirus",
+  "de": "Hantavirus",
+  "en": "Hantavirus",
+  "kind": "virus",
+  "stages": [
+   10,
+   10,
+   10
+  ],
+  "incubation": [
+   4,
+   6
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "cough": true
+   },
+   "2": {
+    "effects": [
+     "minecraft:mining_fatigue"
+    ],
+    "cough": true
+   },
+   "3": {
+    "effects": [
+     "minecraft:slowness",
+     "minecraft:weakness"
+    ],
+    "damage": 1,
+    "cough": true
+   }
+  },
+  "sources": [
+   {
+    "type": "cave",
+    "chance": 0.006,
+    "ids": []
+   }
+  ],
+  "cure": "antiviral"
+ },
+ {
+  "id": "plague",
+  "de": "Pest",
+  "en": "Plague",
+  "kind": "bacterium",
+  "stages": [
+   5,
+   10,
+   10
+  ],
+  "incubation": [
+   2,
+   4
+  ],
+  "spread": "droplet",
+  "contagion": 0.15,
+  "range": 4,
+  "ending": "lethal",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:weakness"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:weakness",
+     "minecraft:slowness"
+    ],
+    "damage": 1
+   },
+   "3": {
+    "effects": [
+     "minecraft:weakness",
+     "minecraft:slowness",
+     "minecraft:nausea"
+    ],
+    "damage": 2,
+    "cough": true
+   }
+  },
+  "sources": [
+   {
+    "type": "mob",
+    "chance": 0.2,
+    "ids": [
+     "minecraft:silverfish",
+     "rat"
+    ]
+   }
+  ],
+  "cure": "antibiotic"
+ },
+ {
+  "id": "cholera",
+  "de": "Cholera",
+  "en": "Cholera",
+  "kind": "bacterium",
+  "stages": [
+   5,
+   10,
+   10
+  ],
+  "incubation": [
+   1,
+   3
+  ],
+  "spread": "contact",
+  "contagion": 0.05,
+  "range": 1.5,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:hunger"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:hunger",
+     "minecraft:nausea",
+     "minecraft:weakness"
+    ]
+   },
+   "3": {
+    "effects": [
+     "minecraft:hunger",
+     "minecraft:nausea",
+     "minecraft:weakness"
+    ],
+    "damage": 1
+   }
+  },
+  "sources": [
+   {
+    "type": "water",
+    "chance": 0.03,
+    "ids": [
+     "swamp"
+    ]
+   }
+  ],
+  "cure": "antibiotic"
+ },
+ {
+  "id": "salmonellosis",
+  "de": "Salmonellen",
+  "en": "Salmonella",
+  "kind": "bacterium",
+  "stages": [
+   4,
+   8
+  ],
+  "incubation": [
+   1,
+   2
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:hunger"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:hunger",
+     "minecraft:nausea"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "type": "eat",
+    "chance": 0.2,
+    "ids": [
+     "minecraft:chicken"
+    ]
+   }
+  ],
+  "cure": "antibiotic"
+ },
+ {
+  "id": "tetanus",
+  "de": "Wundstarrkrampf",
+  "en": "Tetanus",
+  "kind": "bacterium",
+  "stages": [
+   8,
+   8,
+   8
+  ],
+  "incubation": [
+   3,
+   5
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:slowness"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:slowness",
+     "minecraft:mining_fatigue"
+    ]
+   },
+   "3": {
+    "effects": [
+     "minecraft:slowness",
+     "minecraft:mining_fatigue"
+    ],
+    "damage": 2
+   }
+  },
+  "sources": [
+   {
+    "type": "wound",
+    "chance": 0.1,
+    "ids": [
+     "cactus",
+     "sweetBerryBush",
+     "stalagmite"
+    ]
+   }
+  ],
+  "cure": "antibiotic"
+ },
+ {
+  "id": "borreliosis",
+  "de": "Borreliose",
+  "en": "Lyme disease",
+  "kind": "bacterium",
+  "stages": [
+   15,
+   20,
+   0
+  ],
+  "incubation": [
+   5,
+   10
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "chronic",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:mining_fatigue"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:mining_fatigue",
+     "minecraft:weakness"
+    ]
+   },
+   "3": {
+    "effects": [
+     "minecraft:weakness"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "type": "biome",
+    "chance": 0.004,
+    "ids": [
+     "forest",
+     "taiga"
+    ]
+   }
+  ],
+  "cure": "antibiotic"
+ },
+ {
+  "id": "histoplasmosis",
+  "de": "Höhlenpilz-Lunge",
+  "en": "Histoplasmosis",
+  "kind": "fungus",
+  "stages": [
+   10,
+   15
+  ],
+  "incubation": [
+   3,
+   6
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "cough": true
+   },
+   "2": {
+    "effects": [
+     "minecraft:mining_fatigue",
+     "minecraft:weakness"
+    ],
+    "cough": true
+   }
+  },
+  "sources": [
+   {
+    "type": "mob",
+    "chance": 0.08,
+    "ids": [
+     "minecraft:bat"
+    ]
+   },
+   {
+    "type": "cave",
+    "chance": 0.004,
+    "ids": []
+   }
+  ],
+  "cure": "antimycotic"
+ },
+ {
+  "id": "malaria",
+  "de": "Malaria",
+  "en": "Malaria",
+  "kind": "parasite",
+  "stages": [
+   4,
+   6,
+   4,
+   6
+  ],
+  "incubation": [
+   4,
+   8
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "chronic",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:weakness"
+    ],
+    "damage": 1
+   },
+   "2": {},
+   "3": {
+    "effects": [
+     "minecraft:weakness",
+     "minecraft:slowness"
+    ],
+    "damage": 1
+   },
+   "4": {
+    "effects": [
+     "minecraft:mining_fatigue"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "type": "biome",
+    "chance": 0.006,
+    "ids": [
+     "jungle",
+     "mangrove"
+    ]
+   }
+  ],
+  "cure": "antiparasitic"
+ },
+ {
+  "id": "spore_fever",
+  "de": "Sporenfieber",
+  "en": "Spore Fever",
+  "kind": "fungus",
+  "stages": [
+   6,
+   8,
+   8
+  ],
+  "incubation": [
+   2,
+   4
+  ],
+  "spread": "droplet",
+  "contagion": 0.12,
+  "range": 4,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:nausea"
+    ],
+    "cough": true
+   },
+   "2": {
+    "effects": [
+     "minecraft:nausea",
+     "minecraft:darkness"
+    ],
+    "cough": true
+   },
+   "3": {
+    "effects": [
+     "minecraft:darkness",
+     "minecraft:weakness"
+    ],
+    "damage": 1,
+    "cough": true
+   }
+  },
+  "sources": [
+   {
+    "type": "biome",
+    "chance": 0.02,
+    "ids": [
+     "mushroom_fields",
+     "lush_caves",
+     "dark_forest"
+    ]
+   }
+  ],
+  "cure": "antimycotic"
+ },
+ {
+  "id": "frost_blight",
+  "de": "Frostbrand",
+  "en": "Frost Blight",
+  "kind": "virus",
+  "stages": [
+   5,
+   8,
+   8
+  ],
+  "incubation": [
+   1,
+   3
+  ],
+  "spread": "contact",
+  "contagion": 0.1,
+  "range": 1.5,
+  "ending": "recover",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:slowness"
+    ]
+   },
+   "2": {
+    "effects": [
+     "minecraft:slowness",
+     "minecraft:mining_fatigue"
+    ]
+   },
+   "3": {
+    "effects": [
+     "minecraft:slowness",
+     "minecraft:mining_fatigue"
+    ],
+    "damage": 1
+   }
+  },
+  "sources": [
+   {
+    "type": "mob",
+    "chance": 0.2,
+    "ids": [
+     "minecraft:stray",
+     "minecraft:polar_bear"
+    ]
+   },
+   {
+    "type": "biome",
+    "chance": 0.003,
+    "ids": [
+     "frozen",
+     "ice_spikes"
+    ]
+   }
+  ],
+  "cure": "antiviral",
+  "freeze": true
+ },
+ {
+  "id": "ender_resonance",
+  "de": "Ender-Resonanz",
+  "en": "Ender Resonance",
+  "kind": "virus",
+  "stages": [
+   6,
+   10,
+   0
+  ],
+  "incubation": [
+   2,
+   4
+  ],
+  "spread": "contact",
+  "contagion": 0,
+  "range": 1,
+  "ending": "chronic",
+  "symptoms": {
+   "1": {
+    "effects": [
+     "minecraft:nausea"
+    ]
+   },
+   "2": {},
+   "3": {}
+  },
+  "sources": [
+   {
+    "type": "mob",
+    "chance": 0.15,
+    "ids": [
+     "minecraft:enderman",
+     "minecraft:endermite"
+    ]
+   }
+  ],
+  "cure": "antiviral",
+  "teleport": true
+ }
+]

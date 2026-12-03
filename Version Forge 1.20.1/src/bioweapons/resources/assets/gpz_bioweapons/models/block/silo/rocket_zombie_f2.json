@@ -1,0 +1,1 @@
+{"loader": "forge:obj", "model": "gpz_bioweapons:models/obj/rocket_block_f2.obj", "flip_v": true, "automatic_culling": false, "shade_quads": false, "textures": {"skin": "gpz_bioweapons:block/rocket_zombie", "fin": "gpz_bioweapons:block/rocket_fin_zombie", "particle": "gpz_bioweapons:block/rocket_zombie"}, "parent": "minecraft:block/block"}

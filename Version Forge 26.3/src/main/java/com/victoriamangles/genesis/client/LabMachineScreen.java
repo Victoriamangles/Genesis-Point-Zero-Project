@@ -23,7 +23,7 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMachineMenu> {
     public LabMachineScreen(LabMachineMenu menu, Inventory inv, Component title) {
         super(menu, inv, title, 256, 222);
         inventoryLabelX = LabMachineMenu.INV_X;
-        inventoryLabelY = LabMachineMenu.INV_Y - 11;
+        inventoryLabelY = -1000; // collided with the status line
     }
 
     @Override
@@ -36,12 +36,12 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMachineMenu> {
             addRenderableWidget(btn(x + 160, y + 94, 16, "+", 3));
             addRenderableWidget(btn(x + 178, y + 94, 20, "+5", 5));
         }
-        addRenderableWidget(Button.builder(Component.translatable("gui.genesis.start"), b -> click(0)).bounds(x + 58, y + 112, 68, 14).build());
-        addRenderableWidget(Button.builder(Component.translatable("gui.genesis.stop"), b -> click(1)).bounds(x + 130, y + 112, 68, 14).build());
+        addRenderableWidget(LabGui.button(x + 58, y + 112, 68, Component.translatable("gui.genesis.start"), LabGui.accent(menu.machine.id), b -> click(0)));
+        addRenderableWidget(LabGui.button(x + 130, y + 112, 68, Component.translatable("gui.genesis.stop"), LabGui.accent(menu.machine.id), b -> click(1)));
     }
 
     private Button btn(int x, int y, int w, String label, int id) {
-        return Button.builder(Component.literal(label), b -> click(id)).bounds(x, y, w, 14).build();
+        return LabGui.button(x, y, w, Component.literal(label), LabGui.accent(menu.machine.id), b -> click(id));
     }
 
     private void click(int id) {
@@ -52,30 +52,14 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMachineMenu> {
     public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
         super.extractBackground(g, mx, my, partial);
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, BG);
-        g.outline(x, y, imageWidth, imageHeight, LINE);
-        g.fill(x + 4, y + 4, x + imageWidth - 4, y + 16, PANEL);
-        for (int i = 0; i < menu.machine.inputs; i++) slotBox(g, x + LabMachineMenu.IN_X, y + LabMachineMenu.IN_Y + i * 28, NEON);
-        slotBox(g, x + LabMachineMenu.OUT_X, y + LabMachineMenu.OUT_Y, AMBER);
-        for (int r = 0; r < 4; r++)
-            for (int c = 0; c < 9; c++)
-                slotBox(g, x + LabMachineMenu.INV_X + c * 18, y + LabMachineMenu.INV_Y + (r == 3 ? 58 : r * 18), LINE);
-        g.fill(x + 56, y + 20, x + 200, y + 90, PANEL);
-        g.outline(x + 56, y + 20, 144, 70, LINE);
+        LabGui.texture(g, menu.machine.id, x, y, imageWidth, imageHeight);
         boolean running = menu.status() == CentrifugeCore.Status.PROCESSING;
+        LabGui.animate(g, menu.machine.id, x, y, running);
         drawCenter(g, x + 128, y + 50, running);
         int pw = Math.round(140 * menu.progress() / (float) menu.machine.duration);
-        g.fill(x + 58, y + 82, x + 198, y + 87, SLOT);
-        g.fill(x + 58, y + 82, x + 58 + pw, y + 87, NEON);
+        g.fill(x + 58, y + 82, x + 58 + pw, y + 87, LabGui.accent(menu.machine.id));
         int eh = Math.round(60 * menu.energy() / (float) CentrifugeCore.CAPACITY);
-        g.fill(x + 8, y + 24, x + 16, y + 84, SLOT);
         g.fill(x + 8, y + 84 - eh, x + 16, y + 84, 0xFFE03030);
-        g.outline(x + 7, y + 23, 10, 62, LINE);
-    }
-
-    private static void slotBox(GuiGraphicsExtractor g, int sx, int sy, int color) {
-        g.fill(sx - 1, sy - 1, sx + 17, sy + 17, SLOT);
-        g.outline(sx - 2, sy - 2, 20, 20, color);
     }
 
     /** Animiertes Mittelfeld je Maschine (ohne Textur-Datei). */
@@ -83,14 +67,31 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMachineMenu> {
         long t = running ? System.currentTimeMillis() : 0;
         int col = running ? NEON : LINE;
         switch (menu.machine) {
-            case INCUBATOR -> { // Heizspirale, pulsiert beim Lauf
-                int glow = running ? (int) (t / 120 % 6) : 0;
-                for (int i = 0; i < 5; i++) g.fill(cx - 30, cy - 12 + i * 6, cx + 30, cy - 10 + i * 6, i == glow ? AMBER : col);
+            case INCUBATOR -> { // live graph of the pathogen concentration (logistic growth)
+                g.outline(cx - 62, cy - 16, 124, 30, LINE);
+                float done = menu.progress() / (float) menu.machine.duration;
+                for (int i = 0; i <= 120 && i <= done * 120; i += 2) {
+                    double v = 1 / (1 + Math.exp(-(i / 120.0 - 0.5) * 9));
+                    int py = cy + 11 - (int) Math.round(v * 24);
+                    g.fill(cx - 60 + i, py, cx - 58 + i, py + 2, i + 2 > done * 120 ? AMBER : col);
+                }
             }
             case ANALYSER -> { // Scan-Linie über ein Probenfeld
                 g.outline(cx - 32, cy - 16, 64, 32, col);
                 int sx = running ? (int) (t / 20 % 60) : 0;
                 g.fill(cx - 30 + sx, cy - 15, cx - 29 + sx, cy + 15, AMBER);
+            }
+            case DESINFECTOR -> { // aufsteigende Sprühtropfen
+                for (int i = 0; i < 12; i++) {
+                    int dy = running ? (int) ((t / 40 + i * 7) % 30) : i * 7 % 30;
+                    g.fill(cx - 30 + i * 5, cy + 14 - dy, cx - 28 + i * 5, cy + 16 - dy, col);
+                }
+            }
+            case GALENICA -> { // Mörser, Stößel rührt
+                int sx = running ? (int) Math.round(Math.sin(t / 150.0) * 12) : 0;
+                g.fill(cx - 24, cy + 2, cx + 24, cy + 6, col);
+                g.fill(cx - 18, cy + 6, cx + 18, cy + 16, col);
+                g.fill(cx + sx - 2, cy - 16, cx + sx + 2, cy + 2, AMBER);
             }
             case BREEDER -> { // Doppelhelix
                 for (int i = -32; i <= 32; i += 2) {
@@ -115,7 +116,9 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMachineMenu> {
             g.text(font, Component.translatable("gui.genesis.temp_now", String.format(Locale.ROOT, "%.1f °C", t)), 60, 24, blink ? WARN : off ? AMBER : TEXT, false);
         }
         int p = menu.purity();
-        if (menu.machine != LabRecipes.Machine.BREEDER)
+        if (menu.machine == LabRecipes.Machine.DESINFECTOR || menu.machine == LabRecipes.Machine.GALENICA) {
+            // keine Reinheit
+        } else if (menu.machine != LabRecipes.Machine.BREEDER)
             g.text(font, Component.translatable("gui.genesis.purity", p < 0 ? "--" : String.valueOf(p)), 60, 70, p >= 90 ? AMBER : TEXT, false);
         else if (menu.missingDna() > 0)
             g.text(font, Component.translatable("gui.genesis.missing_dna", menu.missingDna()), 60, 70, WARN, false);

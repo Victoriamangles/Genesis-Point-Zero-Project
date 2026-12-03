@@ -44,6 +44,15 @@ public interface IPathogen {
     /** true = schon während der Inkubation ansteckend. */
     boolean isContagiousDuringIncubation();
 
+    /**
+     * Ansteckung durch einen Sprengkopf oder eine Granate. Erreger aus anderen Mods überschreiben das und
+     * infizieren das Ziel selbst; die Genesis-Erreger werden von der Hauptmod behandelt.
+     *
+     * @param source Verursacher oder null
+     * @param chance 0.0–1.0
+     */
+    default void exposeByBioagent(LivingEntity target, net.minecraft.world.entity.Entity source, float chance) { }
+
     default Component getDisplayName() {
         return Component.translatable("pathogen." + getId().getNamespace() + "." + getId().getPath());
     }

@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:book",
+      "count": 1
+    },
+    {
+      "item": "genesis:syringe_empty",
+      "count": 1
+    }
+  ],
+  "result": "genesis:genesis_kodex_pathogen",
+  "count": 1
+}

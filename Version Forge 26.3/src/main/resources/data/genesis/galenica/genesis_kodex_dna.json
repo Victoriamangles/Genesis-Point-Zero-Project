@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:book",
+      "count": 1
+    },
+    {
+      "item": "genesis:plasmid_syringe_empty",
+      "count": 1
+    }
+  ],
+  "result": "genesis:genesis_kodex_dna",
+  "count": 1
+}

@@ -1,0 +1,5 @@
+newmtl skin
+map_Kd #skin
+
+newmtl fin
+map_Kd #fin

@@ -13,7 +13,7 @@ import java.util.Locale;
 /**
  * Terminal-GUI der Zentrifuge (3.1): schwarz/industriell mit Neon-Akzenten, drehendes Rad, Temperatur-Regler,
  * Ist-Temperatur (blinkt rot außerhalb der Toleranz), Reinheit, RF, Fortschritt, Status-Laufband.
- * Vorerst ohne Textur-Datei gezeichnet; textures/gui/centrifuge.png ersetzt den Hintergrund später.
+ * Hintergrund aus textures/gui, Animationen in LabGui.
  */
 public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
 
@@ -25,7 +25,7 @@ public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
     public CentrifugeScreen(CentrifugeMenu menu, Inventory inv, Component title) {
         super(menu, inv, title, 256, 222);
         inventoryLabelX = CentrifugeMenu.INV_X;
-        inventoryLabelY = CentrifugeMenu.INV_Y - 11;
+        inventoryLabelY = -1000; // collided with the status line
     }
 
     @Override
@@ -36,12 +36,12 @@ public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
         addRenderableWidget(btn(x + 80, y + 94, 16, "-", 2));
         addRenderableWidget(btn(x + 160, y + 94, 16, "+", 3));
         addRenderableWidget(btn(x + 178, y + 94, 20, "+5", 5));
-        addRenderableWidget(Button.builder(Component.translatable("gui.genesis.start"), b -> click(0)).bounds(x + 58, y + 112, 68, 14).build());
-        addRenderableWidget(Button.builder(Component.translatable("gui.genesis.stop"), b -> click(1)).bounds(x + 130, y + 112, 68, 14).build());
+        addRenderableWidget(LabGui.button(x + 58, y + 112, 68, Component.translatable("gui.genesis.start"), LabGui.accent("centrifuge"), b -> click(0)));
+        addRenderableWidget(LabGui.button(x + 130, y + 112, 68, Component.translatable("gui.genesis.stop"), LabGui.accent("centrifuge"), b -> click(1)));
     }
 
     private Button btn(int x, int y, int w, String label, int id) {
-        return Button.builder(Component.literal(label), b -> click(id)).bounds(x, y, w, 14).build();
+        return LabGui.button(x, y, w, Component.literal(label), LabGui.accent("centrifuge"), b -> click(id));
     }
 
     private void click(int id) {
@@ -52,35 +52,17 @@ public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
     public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
         super.extractBackground(g, mx, my, partial);
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, BG);
-        g.outline(x, y, imageWidth, imageHeight, LINE);
-        g.fill(x + 4, y + 4, x + imageWidth - 4, y + 16, PANEL);
-        // Slot-Rahmen
-        slotBox(g, x + CentrifugeMenu.IN_X, y + CentrifugeMenu.IN_Y, NEON);
-        for (int i = 0; i < 3; i++) slotBox(g, x + CentrifugeMenu.OUT_X, y + CentrifugeMenu.OUT_Y + i * 28, AMBER);
-        for (int r = 0; r < 4; r++)
-            for (int c = 0; c < 9; c++)
-                slotBox(g, x + CentrifugeMenu.INV_X + c * 18, y + CentrifugeMenu.INV_Y + (r == 3 ? 58 : r * 18), LINE);
-        // Mittelfeld mit Rad
-        g.fill(x + 56, y + 20, x + 200, y + 90, PANEL);
-        g.outline(x + 56, y + 20, 144, 70, LINE);
+        LabGui.texture(g, "centrifuge", x, y, imageWidth, imageHeight);
         boolean running = menu.status() == CentrifugeCore.Status.PROCESSING;
+        LabGui.animate(g, "centrifuge", x, y, running);
         if (running) wheel = (wheel + 3f * partial) % 360f;
         drawWheel(g, x + 128, y + 55, running);
         // Fortschritt
         int pw = Math.round(140 * menu.progress() / (float) CentrifugeCore.DURATION);
-        g.fill(x + 58, y + 82, x + 198, y + 87, SLOT);
-        g.fill(x + 58, y + 82, x + 58 + pw, y + 87, NEON);
+        g.fill(x + 58, y + 82, x + 58 + pw, y + 87, LabGui.accent("centrifuge"));
         // Energie-Balken links
         int eh = Math.round(60 * menu.energy() / (float) CentrifugeCore.CAPACITY);
-        g.fill(x + 8, y + 24, x + 16, y + 84, SLOT);
         g.fill(x + 8, y + 84 - eh, x + 16, y + 84, 0xFFE03030);
-        g.outline(x + 7, y + 23, 10, 62, LINE);
-    }
-
-    private static void slotBox(GuiGraphicsExtractor g, int sx, int sy, int color) {
-        g.fill(sx - 1, sy - 1, sx + 17, sy + 17, SLOT);
-        g.outline(sx - 2, sy - 2, 20, 20, color);
     }
 
     /** Rad mit 6 Speichen, per Matrix gedreht (3°/Frame beim Lauf). */

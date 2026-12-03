@@ -12,6 +12,8 @@ coding:      Victoriamangles
 description: Ressourcen-Generator für Forge 1.20.1 und 26.3
 """
 import json, re, struct, zlib
+
+import kodex_texts as kodex
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -117,9 +119,120 @@ EXTRA = {
 }
 
 # Maschinen mit Richtung + Zustand active (fertig umgesetzt)
-ORIENTED = {"centrifuge", "incubator", "dna_analyser", "dna_breeder", "military_warheads_table"}
+ORIENTED = {"centrifuge", "incubator", "dna_analyser", "dna_breeder", "military_warheads_table", "desinfector", "galenica_table"}
 
 ENTRY = re.compile(r'new Entry\("([a-z0-9_]+)", Group\.([A-Z]+), (\d+), "([^"]*)", "([^"]*)"\)')
+
+
+# Galenica-Rezepte (3.6): Ergebnis, Anzahl, Zutaten (Item, Anzahl)
+GALENICA = {
+    "vaccine": (1, [("genesis:serum_base", 1), ("genesis:pathogen_profile", 1), ("genesis:syringe_empty", 1)]),
+    "medkit_normal": (1, [("genesis:sterile_fabric", 1), ("genesis:serum_base", 1), ("genesis:pill_capsule", 2)]),
+    "cure_corona": (1, [("genesis:serum_base", 1), ("genesis:pathogen_profile", 1), ("genesis:pill_capsule", 1)]),
+    "cure_special": (1, [("genesis:serum_base", 1), ("genesis:plasma_concentrate", 1), ("minecraft:golden_apple", 1)]),
+    "antipyretic": (4, [("genesis:pill_capsule", 4), ("minecraft:snowball", 4), ("minecraft:sugar", 2)]),
+    "pill_capsule": (4, [("genesis:kelp_shell_dried", 1)]),
+    "soap": (2, [("minecraft:honeycomb", 1), ("minecraft:bone_meal", 2)]),
+    "sterile_fabric": (2, [("minecraft:white_wool", 1), ("genesis:soap", 1)]),
+    "cell_medium_clean": (2, [("minecraft:sugar", 2), ("minecraft:slime_ball", 1), ("minecraft:glass_bottle", 1)]),
+    "plasmid_syringe_purge": (1, [("genesis:plasmid_syringe_empty", 1), ("genesis:plasma_concentrate", 1), ("minecraft:fermented_spider_eye", 2)]),
+    "genesis_kodex_pathogen": (1, [("minecraft:book", 1), ("genesis:syringe_empty", 1)]),
+    "genesis_kodex_dna": (1, [("minecraft:book", 1), ("genesis:plasmid_syringe_empty", 1)]),
+}
+
+
+VANILLA_DE = {"golden_apple": "Goldener Apfel", "snowball": "Schneeball", "sugar": "Zucker", "honeycomb": "Honigwabe",
+              "bone_meal": "Knochenmehl", "white_wool": "Weiße Wolle", "slime_ball": "Schleimball", "glass_bottle": "Glasflasche",
+              "fermented_spider_eye": "Fermentiertes Spinnenauge", "book": "Buch"}
+
+
+# Tier-Quellen der Pack-Mods (Spezifikation 5.4, geprüfte IDs)
+PACK_SOURCES = {mob: [f"gene_{g}"] for g, mobs in {
+    "zombie_resistance": ["naturalist:boar"],
+    "broad_immunity": ["naturalist:great_white_shark", "alexsmobs:frilled_shark", "alexsmobs:hammerhead_shark", "naturalist:capybara"],
+    "night_vision": ["alexsmobs:potoo"],
+    "speed_boost": ["alexsmobs:tiger", "alexsmobs:snow_leopard", "naturalist:tiger"],
+    "jump_boost": ["alexsmobs:kangaroo", "naturalist:giraffe"],
+    "mining_speed": ["naturalist:mole"],
+    "strength": ["alexsmobs:grizzly_bear", "naturalist:bear", "naturalist:black_bear", "alexsmobs:gorilla", "naturalist:lion"],
+    "fall_damage": ["alexsmobs:sugar_glider"],
+}.items() for mob in mobs}
+PACK_MAMMALS = ["naturalist:boar", "naturalist:capybara", "alexsmobs:tiger", "alexsmobs:snow_leopard", "naturalist:tiger",
+                "alexsmobs:kangaroo", "naturalist:giraffe", "naturalist:mole", "alexsmobs:grizzly_bear", "naturalist:bear",
+                "naturalist:black_bear", "alexsmobs:gorilla", "naturalist:lion", "alexsmobs:sugar_glider"]
+
+
+# Werkbank-Rezepte (Roadmap 13): Ergebnis -> (Anzahl, Muster, Schlüssel). Muster None = formlos (Schlüssel = Zutatenliste)
+_I, _R, _G, _P = "iron_ingot", "redstone", "glass", "glass_pane"
+CRAFTING = {
+    "syringe_empty": (4, [" I ", " G ", " G "], {"I": "iron_nugget", "G": _P}),
+    "thermometer": (1, [" G ", " R ", " I "], {"G": _P, "R": _R, "I": _I}),
+    "mask": (1, ["S S", "WWW"], {"S": "string", "W": "white_wool"}),
+    "kelp_shell_raw": (2, None, ["kelp", "kelp", "kelp", "bone_meal"]),
+    "bioseal_helmet": (1, ["FFF", "FGF"], {"F": "genesis:sterile_fabric", "G": _P}),
+    "bioseal_chest": (1, ["F F", "FIF", "FFF"], {"F": "genesis:sterile_fabric", "I": _I}),
+    "bioseal_legs": (1, ["FFF", "F F", "F F"], {"F": "genesis:sterile_fabric"}),
+    "bioseal_boots": (1, ["F F", "I I"], {"F": "genesis:sterile_fabric", "I": _I}),
+    "bioseal_gloves": (1, ["F F", "L L"], {"F": "genesis:sterile_fabric", "L": "leather"}),
+    "bioseal_filter": (1, [" F ", "FCF", " F "], {"F": "genesis:sterile_fabric", "C": "charcoal"}),
+    "plasmid_carrier": (2, None, ["slime_ball", "bone_meal", "gold_nugget"]),
+    "plasmid_syringe_empty": (1, None, ["genesis:syringe_empty", "gold_ingot"]),
+    "bioagent_casing_arrow": (4, [" G ", " S ", " F "], {"G": _P, "S": "stick", "F": "feather"}),
+    "bioagent_casing_grenade": (2, [" I ", "IGI", " I "], {"I": _I, "G": _P}),
+    "bioagent_launcher": (1, ["III", "GRI", "  I"], {"I": _I, "G": _P, "R": _R}),
+    "bioagent_casing_rpg": (1, ["III", "TGT", "III"], {"I": _I, "T": "gunpowder", "G": _P}),
+    "centrifuge": (1, ["IGI", "RCR", "III"], {"I": _I, "G": _P, "R": _R, "C": "compass"}),
+    "incubator": (1, ["IGI", "GFG", "IRI"], {"I": _I, "G": _G, "F": "furnace", "R": _R}),
+    "dna_analyser": (1, ["IGI", "RDR", "IQI"], {"I": _I, "G": _P, "R": _R, "D": "diamond", "Q": "quartz"}),
+    "dna_breeder": (1, ["IGI", "DCD", "IRI"], {"I": _I, "G": _G, "D": "diamond", "C": "cauldron", "R": _R}),
+    "desinfector": (1, ["IBI", "GCG", "IRI"], {"I": _I, "B": "bucket", "G": _P, "C": "cauldron", "R": _R}),
+    "galenica_table": (1, ["GBG", "PPP", "IRI"], {"G": _P, "B": "brewing_stand", "P": "smooth_stone", "I": _I, "R": _R}),
+    "military_warheads_table": (1, ["ITI", "OCO", "IRI"], {"I": _I, "T": "tnt", "O": "obsidian", "C": "crafting_table", "R": _R}),
+    "bioagent_dispenser": (1, ["III", "ODO", "IRI"], {"I": _I, "O": "obsidian", "D": "dispenser", "R": _R}),
+}
+
+
+# Machine recipes for the JEI display: (machine, inputs, output, temperature or None)
+def jei_rows():
+    G = lambda n: f"genesis:{n}"
+    rows = []
+    for inp, out, t in [("blood_sample_player", "plasma_clean", 20), ("plasma_clean", "plasma_concentrate", 4),
+                        ("blood_sample_player", "plasma_infected", 37), ("blood_sample_mob", "lymph_fluid", 30),
+                        ("blood_sample_player", "plasma_viral_high", 39), ("blood_sample_mob", "cerebrospinal_fluid", 39),
+                        ("blood_sample_mob", "gene_material_raw", 45), ("gene_material_raw", "gene_material_raw", 55)]:
+        rows.append(("centrifuge", [(G(inp), 1)], (G(out), 1), t))
+    for a, b, out, t in [("cell_medium_clean", "plasma_clean", "serum_base", 37), ("cell_medium_clean", "plasma_infected", "pathogen_sample_viral", 37),
+                         ("pathogen_sample_viral", "plasma_viral_high", "pathogen_concentrate", 39)]:
+        rows.append(("incubator", [(G(a), 1), (G(b), 1)], (G(out), 1), t))
+    rows.append(("dna_analyser", [(G("plasma_infected"), 1)], (G("pathogen_profile"), 1), None))
+    rows.append(("dna_analyser", [(G("blood_sample_mob"), 1)], (G("gene_material_raw"), 1), None))
+    rows.append(("dna_breeder", [(G("gene_material_raw"), 1), (G("plasmid_carrier"), 1), (G("plasmid_syringe_empty"), 1)], (G("plasmid_syringe_filled"), 1), None))
+    rows.append(("dna_breeder", [(G("pathogen_profile"), 1), (G("plasmid_carrier"), 1), (G("plasmid_syringe_empty"), 1)], (G("gene_dna_cleanse_herpes"), 1), None))
+    for form, n in [("arrow", 4), ("grenade", 1), ("rpg", 1)]:
+        rows.append(("military_warheads_table", [(G("pathogen_concentrate"), 1), (G("bioagent_casing_" + form), 1)], (G(f"bioagent_{form}_zombie"), n), None))
+    for result, (count, parts) in GALENICA.items():
+        rows.append(("galenica_table", list(parts), (G(result), count), None))
+    return [{"machine": m, "inputs": [{"item": i, "count": n} for i, n in p], "result": o[0], "count": o[1],
+             **({} if t is None else {"temp": t})} for m, p, o, t in rows]
+
+
+def recipes(res, ver):
+    new = ver == "26.3"
+    folder = res / f"data/{NS}/{'recipe' if new else 'recipes'}"
+    full = lambda i: i if ":" in i else f"minecraft:{i}"
+    ing = lambda i: full(i) if new else {"item": full(i)}
+    out = lambda i, n: {("id" if new else "item"): f"{NS}:{i}", "count": n}
+    for result, (count, pattern, key) in CRAFTING.items():
+        if pattern is None:
+            r = {"type": "minecraft:crafting_shapeless", "ingredients": [ing(i) for i in key], "result": out(result, count)}
+        else:
+            r = {"type": "minecraft:crafting_shaped", "pattern": pattern,
+                 "key": {k: ing(v) for k, v in key.items()}, "result": out(result, count)}
+        write_json(folder / f"{result}.json", r)
+    write_json(folder / "kelp_shell_dried.json", {
+        "type": "minecraft:smelting", "ingredient": ing(f"{NS}:kelp_shell_raw"),
+        "result": {"id": f"{NS}:kelp_shell_dried"} if new else f"{NS}:kelp_shell_dried",
+        "experience": 0.1, "cookingtime": 200})
 
 
 def read_entries():
@@ -181,6 +294,9 @@ def main():
     for k, (t_de, t_en) in EXTRA.items():
         de[k], en[k] = t_de, t_en
 
+    for k, (t_de, t_en) in kodex.LANG.items():
+        de[k], en[k] = t_de, t_en
+
     for ver, res in VERSIONS.items():
         a = res / "assets" / NS
         write_json(a / "lang/de_de.json", de)
@@ -228,6 +344,25 @@ def main():
             write_json(res / f"data/{NS}/{loot_dir}/blocks/{id_}.json", {"type": "minecraft:block", "pools": [{
                 "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{id_}"}],
                 "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        if ver == "1.20.1":  # Pack-Tiere (nur wirksam, wenn die Mod installiert ist)
+            write_json(res / f"data/{NS}/gene_sources/pack.json", {"sources": PACK_SOURCES, "mammals": PACK_MAMMALS})
+        recipes(res, ver)
+        write_json(a / "jei_recipes.json", {"recipes": jei_rows()})
+        for result, (count, parts) in GALENICA.items():
+            write_json(res / f"data/{NS}/galenica/{result}.json", {
+                "ingredients": [{"item": i, "count": n} for i, n in parts], "result": f"{NS}:{result}", "count": count})
+        for li, lang in enumerate(("de_de", "en_us")):
+            for book, pages in kodex.CHAPTERS.items():
+                text = [{"title": p[li][0], "text": p[li][1]} for p in pages]
+                names = de if lang == "de_de" else en
+                if book == "pathogen":  # Rezepte (ersetzt JEI in 26.3)
+                    lines = []
+                    for result, (count, parts) in GALENICA.items():
+                        src = " + ".join(f"{n}x " + (names.get("item." + i.replace(":", ".")) or (VANILLA_DE[i.split(":")[1]] if li == 0 else i.split(":")[1].replace("_", " ").title()))
+                                         for i, n in parts)
+                        lines.append(f"{count}x {names['item.' + NS + '.' + result]}: {src}")
+                    text.append({"title": ("Galenica-Rezepte", "Galenica recipes")[li], "text": "\n\n".join(lines)})
+                write_json(a / f"kodex/{lang}/{book}.json", {"pages": text})
         # Husten-Sound: Platzhalter aus Vanilla, eigene Datei später als assets/genesis/sounds/corona_cough.ogg
         write_json(a / "sounds.json", {"corona_cough": {"subtitle": "subtitles.genesis.corona_cough", "sounds": [
             {"name": "minecraft:mob/panda/sneeze1", "pitch": 0.6}, {"name": "minecraft:mob/panda/sneeze2", "pitch": 0.6},

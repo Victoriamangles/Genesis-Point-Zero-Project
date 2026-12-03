@@ -1,0 +1,26 @@
+newmtl amber
+Ka 1.0 1.0 1.0
+map_Kd #amber
+
+newmtl black
+map_Kd #black
+
+newmtl copper
+map_Kd #copper
+
+newmtl dark
+map_Kd #dark
+
+newmtl grey
+map_Kd #grey
+
+newmtl red
+Ka 1.0 1.0 1.0
+map_Kd #red
+
+newmtl steel
+map_Kd #steel
+
+newmtl white
+map_Kd #white
+
