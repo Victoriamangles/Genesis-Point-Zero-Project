@@ -81,6 +81,8 @@ public final class GenesisIds {
         new Entry("pcr_kit", Group.COMPONENT, 64, "PCR-Reagenzien", "PCR Reagents"),
         new Entry("elisa_kit", Group.COMPONENT, 64, "ELISA-Testplatte", "ELISA Plate"),
         new Entry("patient_file", Group.MEDICAL, 1, "Patientenakte", "Patient File"),
+        new Entry("sequencing_kit", Group.COMPONENT, 64, "Sequenzier-Reagenzien", "Sequencing Reagents"),
+        new Entry("isolation_sign", Group.MEDICAL, 1, "Isolationsschild", "Isolation Sign"),
         // --- Schutzausrüstung (Rüstungsverhalten folgt in Phase 2, jetzt als Platzhalter-Items) ---
         new Entry("mask", Group.PROTECTION, 1, "Schutzmaske", "Face Mask"),
         new Entry("bioseal_helmet", Group.PROTECTION, 1, "BioSeal Helm", "BioSeal Helmet"),
@@ -162,6 +164,8 @@ public final class GenesisIds {
         new Entry("electron_microscope", Group.MACHINE, 64, "Elektronenmikroskop", "Electron Microscope"),
         new Entry("pcr_cycler", Group.MACHINE, 64, "PCR-Gerät", "PCR Cycler"),
         new Entry("elisa_reader", Group.MACHINE, 64, "ELISA-Lesegerät", "ELISA Reader"),
+        new Entry("sequencer", Group.MACHINE, 64, "DNA-Sequenzierer", "DNA Sequencer"),
+        new Entry("health_office", Group.MACHINE, 64, "Meldestelle", "Health Office Terminal"),
         new Entry("military_warheads_table", Group.MACHINE, 64, "Military Warheads Table", "Military Warheads Table"),
         new Entry("bioagent_dispenser", Group.MACHINE, 64, "Bioagent Dispenser", "Bioagent Dispenser")
     );

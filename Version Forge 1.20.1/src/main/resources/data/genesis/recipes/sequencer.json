@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "CMC",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "genesis:lab_steel_plate"
+    },
+    "S": {
+      "item": "genesis:sensor_module"
+    },
+    "C": {
+      "item": "genesis:circuit_board"
+    },
+    "M": {
+      "item": "genesis:pcr_cycler"
+    }
+  },
+  "result": {
+    "item": "genesis:sequencer",
+    "count": 1
+  }
+}

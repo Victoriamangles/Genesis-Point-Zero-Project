@@ -9,18 +9,18 @@ public final class Assays {
     private Assays() {}
 
     public static boolean handles(String device) {
-        return device.equals("pcr_cycler") || device.equals("elisa_reader");
+        return device.equals("pcr_cycler") || device.equals("elisa_reader") || device.equals("sequencer");
     }
 
     public static String kit(String device) {
-        return device.equals("pcr_cycler") ? "pcr_kit" : "elisa_kit";
+        return device.equals("pcr_cycler") ? "pcr_kit" : device.equals("sequencer") ? "sequencing_kit" : "elisa_kit";
     }
 
     /** blood, swab, stool oder null (für das Gerät ungeeignet). */
     public static String material(String device, String item) {
         if (item == null) return null;
         if (item.startsWith("blood_sample")) return "blood";
-        if (!device.equals("pcr_cycler")) return null;
+        if (device.equals("elisa_reader")) return null;
         return item.equals("swab_sample") ? "swab" : item.equals("stool_sample") ? "stool" : null;
     }
 

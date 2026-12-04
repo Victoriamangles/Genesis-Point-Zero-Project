@@ -41,6 +41,11 @@ public final class Diagnostics {
     private static final Set<String> NO_ANTIBODIES = Set.of("tetanus", "botulism", "cholera", "athletes_foot", "ringworm", "candidiasis", "head_lice",
             "common_cold", "wound_infection", "mrsa", "trachoma", "sporotrichosis");
 
+    /** An das Gesundheitsamt meldepflichtig (vereinfacht nach dem deutschen Infektionsschutzgesetz). */
+    public static final Set<String> NOTIFIABLE = Set.of("measles", "mumps", "rubella", "chickenpox", "pertussis", "diphtheria", "polio", "tuberculosis",
+            "cholera", "typhoid", "plague", "rabies", "botulism", "meningococcal", "hepatitis_a", "hepatitis_b", "hepatitis_c", "hemorrhagic_fever",
+            "salmonellosis", "ehec", "shigellosis", "campylobacter", "influenza", "corona", "norovirus", "rotavirus", "legionellosis", "leptospirosis", "brucellosis");
+
     public static String bare(String id) {
         return id == null ? "" : id.substring(id.indexOf(':') + 1);
     }

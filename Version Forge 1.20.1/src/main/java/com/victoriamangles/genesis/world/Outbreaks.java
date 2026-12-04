@@ -72,7 +72,8 @@ public final class Outbreaks {
     public static void examine(PlayerInteractEvent.EntityInteract event) {
         ItemStack stack = event.getItemStack();
         if (!(event.getTarget() instanceof LivingEntity target) || !(stack.getItem() instanceof ThermometerItem || stack.getItem() instanceof DiagnosticItem
-                || stack.getItem() instanceof com.victoriamangles.genesis.lab.SwabItem || stack.getItem() instanceof com.victoriamangles.genesis.pathogen.PatientFileItem)) return;
+                || stack.getItem() instanceof com.victoriamangles.genesis.lab.SwabItem || stack.getItem() instanceof com.victoriamangles.genesis.pathogen.PatientFileItem
+                || stack.getItem() instanceof com.victoriamangles.genesis.pathogen.IsolationItem)) return;
         stack.getItem().interactLivingEntity(stack, event.getEntity(), target, event.getHand());
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         event.setCanceled(true);

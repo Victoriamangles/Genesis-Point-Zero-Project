@@ -13,6 +13,8 @@
     "genesis:prep_table",
     "genesis:electron_microscope",
     "genesis:pcr_cycler",
-    "genesis:elisa_reader"
+    "genesis:elisa_reader",
+    "genesis:sequencer",
+    "genesis:health_office"
   ]
 }

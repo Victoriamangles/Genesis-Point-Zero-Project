@@ -96,7 +96,7 @@ public final class GenesisMod {
                         .mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion() /* eigene Modelle, keine vollen Würfel */;
                 if (e.id().equals("centrifuge")) return new CentrifugeBlock(p);
                 if (e.id().equals("vaccine_fridge")) return new com.victoriamangles.genesis.machine.VaccineFridgeBlock(p);
-                if (java.util.Set.of("microscope", "hospital_bed", "prep_table", "electron_microscope", "pcr_cycler", "elisa_reader").contains(e.id())) return new com.victoriamangles.genesis.machine.WardBlock(p, e.id());
+                if (java.util.Set.of("microscope", "hospital_bed", "prep_table", "electron_microscope", "pcr_cycler", "elisa_reader", "sequencer", "health_office").contains(e.id())) return new com.victoriamangles.genesis.machine.WardBlock(p, e.id());
                 LabRecipes.Machine m = LabRecipes.Machine.byId(e.id());
                 return m != null ? new LabMachineBlock(p, m) : new Block(p);
             });
@@ -161,6 +161,7 @@ public final class GenesisMod {
             case "swab" -> new com.victoriamangles.genesis.lab.SwabItem(props.stacksTo(e.maxStack()), "swab_sample");
             case "stool_cup" -> new com.victoriamangles.genesis.lab.SwabItem(props.stacksTo(e.maxStack()), "stool_sample");
             case "patient_file" -> new com.victoriamangles.genesis.pathogen.PatientFileItem(props.stacksTo(1));
+            case "isolation_sign" -> new com.victoriamangles.genesis.pathogen.IsolationItem(props.stacksTo(1));
             case "thermometer" -> new ThermometerItem(props.stacksTo(e.maxStack()));
             case "insect_repellent", "vaccine_viral", "vaccine_bacterial", "oral_rehydration", "wound_antiseptic", "water_filter" -> new com.victoriamangles.genesis.pathogen.PreventionItem(props.stacksTo(e.maxStack()), e.id());
             case "rapid_test" -> new com.victoriamangles.genesis.pathogen.DiagnosticItem(props.stacksTo(e.maxStack()), false);

@@ -39,6 +39,7 @@ public class MicroscopeScreen extends Screen {
     private final String kind;      // virus, bacterium, fungus, parasite
     private final long seed;
     private final int stage;
+    private String strain = "";
     private final List<Component> report = new ArrayList<>();
 
     private MicroscopeScreen(String mode, SampleInfo s) {
@@ -49,6 +50,7 @@ public class MicroscopeScreen extends Screen {
         this.seed = (s.source + "|" + s.time).hashCode();
         this.stage = s.stage;
         this.history = s.history;
+        this.strain = s.strain;
         describe();
     }
 
@@ -81,7 +83,7 @@ public class MicroscopeScreen extends Screen {
     /** PCR-Kurve bzw. ELISA-Mikrotiterplatte. */
     public static void openAssay(ItemStack stack, String device) {
         material = com.victoriamangles.genesis.machine.Assays.material(device, SampleData.path(stack));
-        Minecraft.getInstance().setScreen(new MicroscopeScreen(device.equals("pcr_cycler") ? "pcr" : "elisa", SampleData.read(stack)));
+        Minecraft.getInstance().setScreen(new MicroscopeScreen(device.equals("pcr_cycler") ? "pcr" : device.equals("sequencer") ? "sequence" : "elisa", SampleData.read(stack)));
     }
 
     private boolean pcrHit() {
@@ -108,6 +110,21 @@ public class MicroscopeScreen extends Screen {
 
     private void describe() {
         switch (mode) {
+            case "sequence" -> {
+                if (!pcrHit()) {
+                    line("sequence.none");
+                    return;
+                }
+                line("sequence.species", name());
+                List<int[]> muts = mutations();
+                if (muts.isEmpty()) line("sequence.wild");
+                else {
+                    StringBuilder list = new StringBuilder();
+                    for (int[] m : muts) list.append(' ').append(reference()[m[0]]).append(m[0] + 1).append(BASES[m[1]]);
+                    line("sequence.mutations", list.toString().trim());
+                }
+                line("sequence.hint");
+            }
             case "stool" -> {
                 if (Diagnostics.STOOL_MICRO.contains(path)) {
                     line("stool.found");
@@ -190,7 +207,7 @@ public class MicroscopeScreen extends Screen {
         renderBackground(g);
         int cx = width / 2, cy = Math.max(RADIUS + 22, height / 2 - 34);
         g.drawCenteredString(font, title, cx, cy - RADIUS - 16, 0xFFFFFF);
-        if (!mode.equals("pcr") && !mode.equals("elisa")) disc(g, cx, cy, RADIUS + 5, 0xFF101418);
+        if (!mode.equals("pcr") && !mode.equals("elisa") && !mode.equals("sequence")) disc(g, cx, cy, RADIUS + 5, 0xFF101418);
         Random r = new Random(seed);
         switch (mode) {
             case "culture" -> culture(g, cx, cy, r);
@@ -198,6 +215,7 @@ public class MicroscopeScreen extends Screen {
             case "stool" -> stool(g, cx, cy, r);
             case "pcr" -> curve(g, cx, cy);
             case "elisa" -> wells(g, cx, cy, r);
+            case "sequence" -> sequence(g, cx, cy);
             case "antibiogram" -> antibiogram(g, cx, cy, r);
             case "electron" -> electron(g, cx, cy, r);
             default -> smear(g, cx, cy, r);
@@ -375,6 +393,52 @@ public class MicroscopeScreen extends Screen {
             if (z != 'R') disc(g, x, y, z == 'S' ? 20 : 12, 0xFF8E6A45);
             disc(g, x, y, 6, 0xFFFFFFFF);
             g.drawString(font, String.valueOf(i + 1), x - 2, y - 3, 0xFF202020, false);
+        }
+    }
+
+    private static final char[] BASES = {'A', 'C', 'G', 'T'};
+    private static final int LENGTH = 120;
+
+    /** Vergleichssequenz: je Erreger immer dieselbe (frei erfunden, kein echtes Genom). */
+    private char[] reference() {
+        Random r = new Random(path.hashCode() * 31L);
+        char[] out = new char[LENGTH];
+        for (int i = 0; i < LENGTH; i++) out[i] = BASES[r.nextInt(4)];
+        return out;
+    }
+
+    /** Gleicher Stamm = gleiche Abweichungen; so lassen sich Ansteckungsketten erkennen. */
+    private List<int[]> mutations() {
+        List<int[]> out = new ArrayList<>();
+        var number = java.util.regex.Pattern.compile("G(\\d+)").matcher(strain);
+        if (!number.find()) return out;
+        Random r = new Random((path + strain).hashCode());
+        char[] ref = reference();
+        for (int i = 0; i < Math.min(8, Integer.parseInt(number.group(1))); i++) {
+            int at = r.nextInt(LENGTH), base = r.nextInt(4);
+            if (BASES[base] == ref[at]) base = (base + 1) % 4;
+            out.add(new int[]{at, base});
+        }
+        return out;
+    }
+
+    private void sequence(GuiGraphics g, int cx, int cy) {
+        int x = cx - 100, y = cy - 52;
+        g.fill(x - 6, y - 6, x + 206, y + 106, 0xFF101418);
+        if (!pcrHit()) return;
+        char[] ref = reference();
+        List<int[]> muts = mutations();
+        int[] colors = {0xFF50D070, 0xFF5090D0, 0xFFE0C040, 0xFFE06060};
+        for (int i = 0; i < LENGTH; i++) {
+            char c = ref[i];
+            boolean changed = false;
+            for (int[] m : muts) if (m[0] == i) {
+                c = BASES[m[1]];
+                changed = true;
+            }
+            int px = x + (i % 20) * 10, py = y + (i / 20) * 17;
+            if (changed) g.fill(px - 1, py - 2, px + 8, py + 10, 0xFFFFFFFF);
+            g.drawString(font, String.valueOf(c), px + 1, py, colors[new String(BASES).indexOf(c)], false);
         }
     }
 

@@ -121,6 +121,7 @@ public final class MobInfection {
 
     /** Dorfbewohner stecken einander über die Luft an; Spieler holen sich die Krankheit ebenfalls. */
     private static void cough(LivingEntity sick, DataPathogen disease) {
+        if (sick.getPersistentData().getBoolean(IsolationItem.KEY)) return;
         for (LivingEntity other : sick.level().getEntitiesOfClass(LivingEntity.class, sick.getBoundingBox().inflate(4), o -> o != sick)) {
             float chance = disease.getInfectionChance(Math.sqrt(sick.distanceToSqr(other)), java.util.List.of()) * 0.1f;
             if (chance <= 0) continue;

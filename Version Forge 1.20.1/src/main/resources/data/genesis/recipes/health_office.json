@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "PCP",
+    "P P"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "P": {
+      "item": "genesis:lab_steel_plate"
+    },
+    "C": {
+      "item": "genesis:circuit_board"
+    }
+  },
+  "result": {
+    "item": "genesis:health_office",
+    "count": 1
+  }
+}

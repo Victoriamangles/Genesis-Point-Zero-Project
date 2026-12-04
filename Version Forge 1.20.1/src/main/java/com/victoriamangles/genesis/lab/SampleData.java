@@ -37,6 +37,7 @@ public final class SampleData {
         s.cryo = t.getBoolean(SampleInfo.K_CRYO);
         s.time = t.getLong(SampleInfo.K_TIME);
         s.history = t.getString(SampleInfo.K_HISTORY);
+        s.strain = t.getString(SampleInfo.K_STRAIN);
         return s;
     }
 

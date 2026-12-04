@@ -19,6 +19,7 @@ public final class SampleInfo {
     public static final String K_CRYO = "cryo";
     public static final String K_TIME = "time";
     public static final String K_HISTORY = "history";
+    public static final String K_STRAIN = "strain";
 
     /** Erreger-Pfad ohne Namespace ("corona", "herpes", "infected") oder leer = gesund. */
     public String pathogen = "";
@@ -38,6 +39,8 @@ public final class SampleInfo {
     public long time;
     /** Durchgemachte Erreger (Kommaliste), bleibt als Antikörper nachweisbar. */
     public String history = "";
+    /** Beschreibung des Stamms (leer = Wildtyp). */
+    public String strain = "";
 
     public boolean healthy() {
         return pathogen.isEmpty();
@@ -46,7 +49,7 @@ public final class SampleInfo {
     public SampleInfo copy() {
         SampleInfo s = new SampleInfo();
         s.pathogen = pathogen; s.stage = stage; s.source = source; s.mob = mob;
-        s.gene = gene; s.purity = purity; s.cryo = cryo; s.time = time; s.history = history;
+        s.gene = gene; s.purity = purity; s.cryo = cryo; s.time = time; s.history = history; s.strain = strain;
         return s;
     }
 
@@ -62,6 +65,7 @@ public final class SampleInfo {
         if (cryo) m.put(K_CRYO, true);
         if (time > 0) m.put(K_TIME, time);
         if (!history.isEmpty()) m.put(K_HISTORY, history);
+        if (!strain.isEmpty()) m.put(K_STRAIN, strain);
         return m;
     }
 }

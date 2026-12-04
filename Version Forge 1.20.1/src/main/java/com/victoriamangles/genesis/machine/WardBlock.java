@@ -73,12 +73,20 @@ public class WardBlock extends HorizontalDirectionalBlock {
                 ItemStack stack = player.getMainHandItem().copy();
                 String device = id;
                 DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.victoriamangles.genesis.client.MicroscopeScreen.openAssay(stack, device));
-            } else if (!player.isCreative()) player.getOffhandItem().shrink(1);
+            } else {
+                // Erbgut-Nachweise gehen an die Meldestelle
+                var sample = com.victoriamangles.genesis.lab.SampleData.read(player.getMainHandItem());
+                String material = Assays.material(id, com.victoriamangles.genesis.lab.SampleData.path(player.getMainHandItem()));
+                if (!id.equals("elisa_reader") && !sample.pathogen.isEmpty() && com.victoriamangles.genesis.core.Diagnostics.pcr(material, sample.pathogen))
+                    com.victoriamangles.genesis.world.Surveillance.report((net.minecraft.server.level.ServerLevel) level, sample.pathogen, sample.source, pos);
+                if (!player.isCreative()) player.getOffhandItem().shrink(1);
+            }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         if (id.equals("hospital_bed")) rest(level, p);
         else if (id.equals("prep_table")) PrepTable.prepare(p);
+        else if (id.equals("health_office")) com.victoriamangles.genesis.world.Surveillance.show(p);
         return InteractionResult.CONSUME;
     }
 

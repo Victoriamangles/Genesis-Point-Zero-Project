@@ -105,6 +105,14 @@ public class SyringeItem extends Item {
 
     /** Erreger mit Vorrang Infiziert > Corona > Herpes (auch latent). */
     static void fillPathogen(ServerPlayer p, SampleInfo s) {
+        fillFound(p, s);
+        GenesisPlayerData data = PlayerDataEvents.get(p);
+        if (data == null || s.pathogen == null || s.pathogen.isEmpty()) return;
+        var tag = data.activePathogens.get(GenesisIds.MODID + ":" + s.pathogen);
+        if (tag != null) s.strain = com.victoriamangles.genesis.pathogen.Strains.describe(com.victoriamangles.genesis.pathogen.Strains.read(tag)).trim();
+    }
+
+    private static void fillFound(ServerPlayer p, SampleInfo s) {
         for (String path : new String[]{PathogenDefinitions.INFECTED, PathogenDefinitions.CORONA}) {
             int st = PathogenManager.stage(p, path);
             if (st >= 0) {

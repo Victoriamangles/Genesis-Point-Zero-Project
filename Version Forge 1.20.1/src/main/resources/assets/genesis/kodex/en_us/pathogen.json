@@ -174,6 +174,28 @@
         "rapid_test",
         "patient_file"
       ]
+    },
+    {
+      "title": "Sequencing",
+      "text": "It reads the order of A, C, G, T (RNA viruses are first copied into DNA). Comparison shows mutations and relatedness of strains.\n\nIn game: like PCR, with sequencing reagents. The sequence is invented.",
+      "chapter": "lab",
+      "icon": "sequencer",
+      "flow": [
+        "swab_sample",
+        "sequencing_kit",
+        "sequencer"
+      ]
+    },
+    {
+      "title": "Notification and isolation",
+      "text": "Certain diseases must be reported so clusters are noticed early. Isolation breaks chains of transmission.\n\nIn game: PCR and sequencing results appear at the health office. Click a creature with the isolation sign.",
+      "chapter": "lab",
+      "icon": "health_office",
+      "flow": [
+        "pcr_cycler",
+        "health_office",
+        "isolation_sign"
+      ]
     }
   ]
 }
