@@ -17,6 +17,10 @@ final class PrepTable {
     static void prepare(ServerPlayer p) {
         ItemStack blood = p.getMainHandItem(), carrier = p.getOffhandItem();
         String b = SampleData.path(blood), c = SampleData.path(carrier);
+        if ("culture_grown".equals(b) && ("gram_stain".equals(c) || "antibiotic_discs".equals(c))) {
+            fromColonies(p, blood, carrier, c);
+            return;
+        }
         String result = "glass_slide".equals(c) ? "blood_smear" : "petri_dish".equals(c) ? "blood_culture" : null;
         if (b == null || !b.startsWith("blood_sample") || result == null) {
             p.sendSystemMessage(Component.translatable("message.genesis.prep.need"));
@@ -30,6 +34,28 @@ final class PrepTable {
             blood.shrink(1);   // Einwegmaterial
             carrier.shrink(1);
         }
+        if (!p.getInventory().add(out)) p.drop(out, false);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.7f, 1.5f);
+        p.sendSystemMessage(Component.translatable("message.genesis.prep." + result));
+    }
+
+    /** Von der bewachsenen Platte werden nur ein paar Kolonien entnommen; die Platte bleibt erhalten. */
+    private static void fromColonies(ServerPlayer p, ItemStack plate, ItemStack carrier, String c) {
+        SampleInfo s = SampleData.read(plate).copy();
+        var culture = com.victoriamangles.genesis.core.Diagnostics.culture(s.pathogen);
+        boolean gram = c.equals("gram_stain");
+        if (culture == null) {
+            p.sendSystemMessage(Component.translatable("message.genesis.prep.no_colonies"));
+            return;
+        }
+        if (!gram && culture.zones().isEmpty()) {
+            p.sendSystemMessage(Component.translatable("message.genesis.prep.fungus"));
+            return;
+        }
+        String result = gram ? "gram_slide" : "antibiogram_plate";
+        ItemStack out = new ItemStack(GenesisMod.ITEM_MAP.get(result).get());
+        SampleData.write(out, s);
+        if (!p.isCreative()) carrier.shrink(1);
         if (!p.getInventory().add(out)) p.drop(out, false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.7f, 1.5f);
         p.sendSystemMessage(Component.translatable("message.genesis.prep." + result));

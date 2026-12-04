@@ -2,43 +2,131 @@
   "pages": [
     {
       "title": "Genesis Point Zero",
-      "text": "This book collects what is known about the pathogens. Use the arrows to turn pages."
+      "text": "This book collects what is known about the pathogens. Use the arrows to turn pages.",
+      "chapter": "basics",
+      "icon": "genesis_kodex_pathogen",
+      "flow": []
     },
     {
       "title": "Protection",
-      "text": "Mask, BioSeal suit, vaccine, soap and distance lower the risk. Clean contaminated weapons in the Desinfector or with soap."
+      "text": "Mask, BioSeal suit, vaccine, soap and distance lower the risk. Clean contaminated weapons in the Desinfector or with soap.",
+      "chapter": "basics",
+      "icon": "mask",
+      "flow": [
+        "soap",
+        "mask",
+        "bioseal_gloves",
+        "bioseal_chest"
+      ]
     },
     {
       "title": "Machines",
-      "text": "All machines need energy (RF).\n\nGalenica Table: makes medicine, 100 RF.\n\nDesinfector: weapon + soap, 2 min. Sneak-click with an empty hand: 5 min hand disinfection."
+      "text": "All machines need energy (RF).\n\nGalenica Table: makes medicine, 100 RF.\n\nDesinfector: weapon + soap, 2 min. Sneak-click with an empty hand: 5 min hand disinfection.",
+      "chapter": "lab",
+      "icon": "centrifuge",
+      "flow": [
+        "centrifuge",
+        "incubator",
+        "dna_analyser",
+        "dna_breeder"
+      ]
     },
     {
       "title": "Galenica recipes",
-      "text": "1x Vaccine Syringe: 1x Base Serum + 1x Pathogen Profile + 1x Empty Syringe\n\n1x Medkit: 1x Sterile Fabric + 1x Base Serum + 2x Pill Capsule\n\n1x Corona Medication: 1x Base Serum + 1x Pathogen Profile + 1x Pill Capsule\n\n1x Special Cure: 1x Base Serum + 1x Plasma Concentrate + 1x Golden Apple\n\n4x Antipyretic: 4x Pill Capsule + 4x Snowball + 2x Sugar\n\n4x Pill Capsule: 1x Dried Kelp Shell\n\n2x Disinfectant Soap: 1x Honeycomb + 2x Bone Meal\n\n2x Sterile Fabric: 1x White Wool + 1x Disinfectant Soap\n\n2x Clean Cell Medium: 2x Sugar + 1x Slime Ball + 1x Glass Bottle\n\n1x Gene Purge Syringe: 1x Empty Plasmid Syringe + 1x Plasma Concentrate + 2x Fermented Spider Eye\n\n1x Genesis Codex: Pathogens: 1x Book + 1x Empty Syringe\n\n1x Genesis Codex: DNA: 1x Book + 1x Empty Plasmid Syringe"
+      "text": "1x Vaccine Syringe: 1x Base Serum + 1x Pathogen Profile + 1x Empty Syringe\n\n1x Medkit: 1x Sterile Fabric + 1x Base Serum + 2x Pill Capsule\n\n1x Corona Medication: 1x Base Serum + 1x Pathogen Profile + 1x Pill Capsule\n\n1x Special Cure: 1x Base Serum + 1x Plasma Concentrate + 1x Golden Apple\n\n4x Antipyretic: 4x Pill Capsule + 4x Snowball + 2x Sugar\n\n4x Pill Capsule: 1x Dried Kelp Shell\n\n2x Disinfectant Soap: 1x Honeycomb + 2x Bone Meal\n\n2x Sterile Fabric: 1x White Wool + 1x Disinfectant Soap\n\n2x Clean Cell Medium: 2x Sugar + 1x Slime Ball + 1x Glass Bottle\n\n1x Gene Purge Syringe: 1x Empty Plasmid Syringe + 1x Plasma Concentrate + 2x Fermented Spider Eye\n\n1x Genesis Codex: Pathogens: 1x Book + 1x Empty Syringe\n\n1x Genesis Codex: DNA: 1x Book + 1x Empty Plasmid Syringe",
+      "chapter": "lab",
+      "icon": "galenica_table",
+      "flow": []
     },
     {
       "title": "The immune system",
-      "text": "Innate defence (skin, mucosa, phagocytes) acts at once. Adaptive defence builds antibodies and memory cells, so some diseases strike only once.\n\nIn game: measles, mumps, chickenpox and a few others leave you immune."
+      "text": "Innate defence (skin, mucosa, phagocytes) acts at once. Adaptive defence builds antibodies and memory cells, so some diseases strike only once.\n\nIn game: measles, mumps, chickenpox and a few others leave you immune.",
+      "chapter": "basics",
+      "icon": "vaccine_viral",
+      "flow": []
     },
     {
       "title": "Antibiotics and resistance",
-      "text": "Antibiotics work against bacteria only, never viruses. Needless use breeds resistant germs, a major global problem.\n\nIn game: a needless antibiotic weakens later ones for you. It fades over time."
+      "text": "Antibiotics work against bacteria only, never viruses. Needless use breeds resistant germs, a major global problem.\n\nIn game: a needless antibiotic weakens later ones for you. It fades over time.",
+      "chapter": "basics",
+      "icon": "antibiotic",
+      "flow": []
     },
     {
       "title": "Vaccination",
-      "text": "A vaccine shows the immune system a harmless part or weakened form. For rabies and tetanus it still helps shortly after the injury.\n\nIn game: vaccinating during incubation prevents both."
+      "text": "A vaccine shows the immune system a harmless part or weakened form. For rabies and tetanus it still helps shortly after the injury.\n\nIn game: vaccinating during incubation prevents both.",
+      "chapter": "basics",
+      "icon": "vaccine_bacterial",
+      "flow": [
+        "vaccine_viral",
+        "vaccine_bacterial"
+      ]
     },
     {
       "title": "Hygiene and water",
-      "text": "Hand washing, cooked food and clean water prevent many infections. In diarrhoeal disease, replacing water and salts saves lives.\n\nIn game: purification tablets, antiseptic, rehydration salts."
+      "text": "Hand washing, cooked food and clean water prevent many infections. In diarrhoeal disease, replacing water and salts saves lives.\n\nIn game: purification tablets, antiseptic, rehydration salts.",
+      "chapter": "basics",
+      "icon": "soap",
+      "flow": [
+        "water_filter",
+        "wound_antiseptic",
+        "oral_rehydration"
+      ]
     },
     {
       "title": "Blood analysis",
-      "text": "1. Draw blood with a single-use syringe.\n2. Preparation table: syringe in main hand, glass slide (smear) or agar plate (culture) in off hand.\n3. Put smear or culture into the light microscope.\n4. Viruses: electron microscope.\n\nNot every disease shows in blood, just like in reality."
+      "text": "1. Draw blood with a single-use syringe.\n2. Preparation table: syringe in main hand, glass slide (smear) or agar plate (culture) in off hand.\n3. Put smear or culture into the light microscope.\n4. Viruses: electron microscope.\n\nNot every disease shows in blood, just like in reality.",
+      "chapter": "lab",
+      "icon": "microscope",
+      "flow": [
+        "blood_sample_mob",
+        "prep_table",
+        "blood_smear",
+        "microscope"
+      ]
     },
     {
       "title": "Note",
-      "text": "This book simplifies basic knowledge and is no substitute for medical advice."
+      "text": "This book simplifies basic knowledge and is no substitute for medical advice.",
+      "chapter": "basics",
+      "icon": "minecraft:paper",
+      "flow": []
+    },
+    {
+      "title": "Blood culture",
+      "text": "Bacteria and fungi multiply on media into visible colonies.\n\n1. Preparation table: blood syringe + agar plate.\n2. Incubator: plate in first slot, second empty, 37 °C.\n3. View the plate in the microscope.\n\nViruses and many organisms do not grow this way.",
+      "chapter": "lab",
+      "icon": "culture_grown",
+      "flow": [
+        "blood_sample_mob",
+        "blood_culture",
+        "incubator",
+        "culture_grown"
+      ]
+    },
+    {
+      "title": "Gram stain",
+      "text": "Gram staining (1884) sorts bacteria by cell wall: positive stays violet, negative turns pink.\n\nPreparation table: grown culture in main hand, stain kit in off hand.",
+      "chapter": "lab",
+      "icon": "gram_slide",
+      "flow": [
+        "culture_grown",
+        "gram_stain",
+        "gram_slide",
+        "microscope"
+      ]
+    },
+    {
+      "title": "Antibiogram",
+      "text": "It shows which antibiotics inhibit the organism; a clear zone forms around effective discs.\n\nCulture + discs at the preparation table, incubate at 37 °C, then right-click with it.\n\nReal labs measure zones in millimetres; simplified here.",
+      "chapter": "lab",
+      "icon": "antibiogram_result",
+      "flow": [
+        "culture_grown",
+        "antibiotic_discs",
+        "incubator",
+        "antibiogram_result"
+      ]
     }
   ]
 }

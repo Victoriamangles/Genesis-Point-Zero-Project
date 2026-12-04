@@ -122,6 +122,10 @@ public final class LabRecipes {
 
     private static String incubator(Stack[] in, int t) {
         Stack a = in[0], b = in[1];
+        if (b.item() == null && t == 37) {
+            if (a.is("blood_culture")) return "culture";
+            if (a.is("antibiogram_plate")) return "antibiogram";
+        }
         if (a.is("cell_medium_clean") && b.is("plasma_clean") && t == 37) return "serum";
         if (a.is("cell_medium_clean") && b.is("plasma_infected") && t == 37) return "viral";
         if (a.is("pathogen_sample_viral") && b.is("plasma_viral_high") && t == 39) return "concentrate";
@@ -185,8 +189,10 @@ public final class LabRecipes {
     }
 
     private static Result incubatorResult(String program, Stack[] in, int purity) {
-        int[] use = {1, 1};
+        boolean plate = program.equals("culture") || program.equals("antibiogram");
+        int[] use = plate ? new int[]{1, 0} : new int[]{1, 1};
         if (purity < CentrifugeRecipes.MIN_PURITY) return new Result(use, List.of(), true);
+        if (plate) return new Result(use, List.of(new CentrifugeRecipes.Output(program.equals("culture") ? "culture_grown" : "antibiogram_result", 1, in[0].info().copy())), false);
         SampleInfo d = new SampleInfo();
         d.purity = purity;
         d.source = in[1].info().source;

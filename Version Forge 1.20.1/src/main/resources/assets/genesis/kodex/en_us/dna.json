@@ -2,11 +2,22 @@
   "pages": [
     {
       "title": "DNA and genes",
-      "text": "Animal blood samples provide genes. The following pages list every gene with its source and effect. The gene limit caps how many you can carry."
+      "text": "Animal blood samples provide genes. The following pages list every gene with its source and effect. The gene limit caps how many you can carry.",
+      "chapter": "basics",
+      "icon": "genesis_kodex_dna",
+      "flow": []
     },
     {
       "title": "Machines",
-      "text": "Centrifuge: separates samples at the right temperature.\n\nIncubator: sera and concentrates.\n\nDNA Analyser: extracts gene material.\n\nDNA Breeder: breeds gene syringes.\n\nDNA Cleanse: herpes pathogen profile + plasmid carrier + empty plasmid syringe."
+      "text": "Centrifuge: separates samples at the right temperature.\n\nIncubator: sera and concentrates.\n\nDNA Analyser: extracts gene material.\n\nDNA Breeder: breeds gene syringes.\n\nDNA Cleanse: herpes pathogen profile + plasmid carrier + empty plasmid syringe.",
+      "chapter": "lab",
+      "icon": "centrifuge",
+      "flow": [
+        "centrifuge",
+        "incubator",
+        "dna_analyser",
+        "dna_breeder"
+      ]
     }
   ]
 }

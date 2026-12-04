@@ -19,6 +19,19 @@ public class LabItem extends Item {
         super(props);
     }
 
+    /** Ein Antibiogramm liest man mit bloßem Auge ab. */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!"antibiogram_result".equals(SampleData.path(stack))) return super.use(level, player, hand);
+        if (level.isClientSide) {
+            ItemStack copy = stack.copy();
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> com.victoriamangles.genesis.client.MicroscopeScreen.openPlate(copy));
+        }
+        return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.addAll(lines(stack));
@@ -30,7 +43,7 @@ public class LabItem extends Item {
         List<Component> out = new ArrayList<>();
         ChatFormatting g = ChatFormatting.GRAY;
         String path = SampleData.path(stack);
-        boolean raw = path != null && (path.startsWith("blood_sample") || path.equals("blood_smear") || path.equals("blood_culture"));
+        boolean raw = path != null && (path.startsWith("blood_sample") || java.util.Set.of("blood_smear", "blood_culture", "culture_grown", "gram_slide", "antibiogram_plate", "antibiogram_result").contains(path));
         if (raw) {
             // erst die Untersuchung zeigt, was in der Probe steckt
         } else if (!s.pathogen.isEmpty()) {

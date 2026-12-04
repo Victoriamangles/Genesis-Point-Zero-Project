@@ -1,6 +1,8 @@
 package com.victoriamangles.genesis.client;
 
+import com.victoriamangles.genesis.core.Diagnostics;
 import com.victoriamangles.genesis.core.SampleInfo;
+import net.minecraft.client.resources.language.I18n;
 import com.victoriamangles.genesis.lab.SampleData;
 import com.victoriamangles.genesis.pathogen.DataPathogen;
 import com.victoriamangles.genesislib.GenesisRegistries;
@@ -30,10 +32,6 @@ public class MicroscopeScreen extends Screen {
     private static final Set<String> FEW_PLATELETS = Set.of("dengue", "hemorrhagic_fever", "hantavirus", "malaria", "yellow_fever");
     /** Im Ausstrich selbst zu sehen (bei Parasiten im Blut bzw. schwerer Blutvergiftung). */
     private static final Set<String> IN_SMEAR = Set.of("malaria", "sleeping_sickness", "plague", "meningococcal", "pneumococcal", "mrsa", "histoplasmosis");
-    /** Wachsen aus Blut auf gewöhnlichen Nährböden. */
-    private static final Set<String> GROWS = Set.of("plague", "meningococcal", "pneumococcal", "mrsa", "wound_infection", "salmonellosis",
-            "typhoid", "brucellosis", "cryptococcosis", "histoplasmosis");
-
     private static final int RADIUS = 72;
 
     private final String mode;      // smear, culture, electron
@@ -54,21 +52,24 @@ public class MicroscopeScreen extends Screen {
     /** Öffnet die passende Ansicht oder erklärt, was für dieses Gerät fehlt. */
     public static void open(ItemStack stack, boolean electron) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null) return;
+        if (mc.player == null) return;
         String item = SampleData.path(stack);
-        SampleInfo s = SampleData.read(stack);
-        boolean smear = "blood_smear".equals(item), culture = "blood_culture".equals(item);
+        boolean smear = "blood_smear".equals(item), culture = "culture_grown".equals(item), gram = "gram_slide".equals(item);
         boolean syringe = item != null && item.startsWith("blood_sample");
-        if (electron ? !(smear || syringe) : !(smear || culture)) {
+        if (!electron && "blood_culture".equals(item)) {
+            mc.player.displayClientMessage(Component.translatable("message.genesis.micro.incubate"), false);
+            return;
+        }
+        if (electron ? !(smear || syringe) : !(smear || culture || gram)) {
             mc.player.displayClientMessage(Component.translatable(electron ? "message.genesis.micro.need_blood" : "message.genesis.micro.need_slide"), false);
             return;
         }
-        if (culture && mc.level.getGameTime() - s.time < 2400) {
-            long left = (2400 - (mc.level.getGameTime() - s.time)) / 20;
-            mc.player.displayClientMessage(Component.translatable("message.genesis.micro.growing", left), false);
-            return;
-        }
-        mc.setScreen(new MicroscopeScreen(electron ? "electron" : smear ? "smear" : "culture", s));
+        mc.setScreen(new MicroscopeScreen(electron ? "electron" : smear ? "smear" : gram ? "gram" : "culture", SampleData.read(stack)));
+    }
+
+    /** Antibiogramm: Hemmhöfe rund um die Testplättchen. */
+    public static void openPlate(ItemStack stack) {
+        Minecraft.getInstance().setScreen(new MicroscopeScreen("antibiogram", SampleData.read(stack)));
     }
 
     private Component name() {
@@ -81,8 +82,27 @@ public class MicroscopeScreen extends Screen {
 
     private void describe() {
         switch (mode) {
+            case "gram" -> {
+                var c = Diagnostics.culture(path);
+                if (c == null) return;
+                line(c.gram().equals("+") ? "gram.positive" : c.gram().equals("-") ? "gram.negative" : "gram.fungus");
+                line("gram.shape." + c.shape());
+                line("gram.hint");
+            }
+            case "antibiogram" -> {
+                var c = Diagnostics.culture(path);
+                if (c == null || c.zones().isEmpty()) return;
+                for (int i = 0; i < Diagnostics.DRUGS.length; i += 3) {
+                    String row = "";
+                    for (int k = i; k < i + 3; k++)
+                        row += (k == i ? "" : "    ") + (k + 1) + " " + I18n.get("gui.genesis.micro.drug." + Diagnostics.DRUGS[k]) + ": " + c.zones().charAt(k);
+                    report.add(Component.literal(row));
+                }
+                line("antibiogram.legend");
+                if (path.equals("mrsa")) line("antibiogram.mrsa");
+            }
             case "culture" -> {
-                if (!path.isEmpty() && GROWS.contains(path)) {
+                if (Diagnostics.culture(path) != null) {
                     line("culture.growth");
                     line("fits", name());
                 } else {
@@ -121,12 +141,14 @@ public class MicroscopeScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         renderBackground(g);
-        int cx = width / 2, cy = Math.max(RADIUS + 22, height / 2 - 30);
+        int cx = width / 2, cy = Math.max(RADIUS + 22, height / 2 - 34);
         g.drawCenteredString(font, title, cx, cy - RADIUS - 16, 0xFFFFFF);
         disc(g, cx, cy, RADIUS + 5, 0xFF101418);
         Random r = new Random(seed);
         switch (mode) {
             case "culture" -> culture(g, cx, cy, r);
+            case "gram" -> gram(g, cx, cy, r);
+            case "antibiogram" -> antibiogram(g, cx, cy, r);
             case "electron" -> electron(g, cx, cy, r);
             default -> smear(g, cx, cy, r);
         }
@@ -244,7 +266,7 @@ public class MicroscopeScreen extends Screen {
     private void culture(GuiGraphics g, int cx, int cy, Random r) {
         disc(g, cx, cy, RADIUS, 0xFFB9C4C8);
         disc(g, cx, cy, RADIUS - 3, 0xFF8E1F22);
-        if (!GROWS.contains(path)) return;
+        if (Diagnostics.culture(path) == null) return;
         boolean fungus = kind.equals("fungus");
         int color = path.equals("mrsa") ? 0xFFE8D27A : path.equals("pneumococcal") ? 0xFFB7B9A8 : fungus ? 0xFFEDE6D6 : 0xFFD8D8D0;
         for (int i = 0; i < (fungus ? 14 : 45); i++) {
@@ -252,6 +274,57 @@ public class MicroscopeScreen extends Screen {
             int size = fungus ? 3 + r.nextInt(5) : 1 + r.nextInt(3);
             if (path.equals("pneumococcal")) disc(g, p[0], p[1], size + 2, 0xFF5E5A2A); // grünlicher Hof
             disc(g, p[0], p[1], size, color);
+        }
+    }
+
+    /** Gram-Präparat: grampositiv violett, gramnegativ rosarot. */
+    private void gram(GuiGraphics g, int cx, int cy, Random r) {
+        disc(g, cx, cy, RADIUS, 0xFFF4EEE8);
+        var c = Diagnostics.culture(path);
+        if (c == null) return;
+        int color = c.gram().equals("-") ? 0xFFD9486F : 0xFF3B2478;
+        for (int i = 0; i < 38; i++) {
+            int[] p = spot(cx, cy, 9, r);
+            switch (c.shape()) {
+                case "diplococci" -> {
+                    disc(g, p[0] - 2, p[1], 2, color);
+                    disc(g, p[0] + 2, p[1], 2, color);
+                }
+                case "clusters" -> {
+                    if (i < 14) for (int k = 0; k < 7; k++) disc(g, p[0] + r.nextInt(9) - 4, p[1] + r.nextInt(9) - 4, 2, color);
+                }
+                case "coccobacilli" -> g.fill(p[0] - 2, p[1] - 1, p[0] + 2, p[1] + 2, color);
+                case "yeast" -> {
+                    if (i < 14) {
+                        disc(g, p[0], p[1], 6, color);
+                        disc(g, p[0] + 6, p[1] - 4, 3, color); // Sprossung
+                    }
+                }
+                default -> {
+                    if (r.nextBoolean()) g.fill(p[0] - 4, p[1] - 1, p[0] + 4, p[1] + 1, color);
+                    else g.fill(p[0] - 1, p[1] - 4, p[0] + 1, p[1] + 4, color);
+                }
+            }
+        }
+    }
+
+    /** Bakterienrasen mit sechs Testplättchen; je empfindlicher, desto größer der freie Hof. */
+    private void antibiogram(GuiGraphics g, int cx, int cy, Random r) {
+        disc(g, cx, cy, RADIUS, 0xFFB9C4C8);
+        disc(g, cx, cy, RADIUS - 3, 0xFFC9B37A);
+        for (int i = 0; i < 700; i++) {
+            int[] p = spot(cx, cy, 4, r);
+            g.fill(p[0], p[1], p[0] + 2, p[1] + 2, 0xFFE4D49C);
+        }
+        var c = Diagnostics.culture(path);
+        if (c == null || c.zones().isEmpty()) return;
+        for (int i = 0; i < Diagnostics.DRUGS.length; i++) {
+            double a = i * Math.PI / 3 - Math.PI / 2;
+            int x = cx + (int) Math.round(Math.cos(a) * 44), y = cy + (int) Math.round(Math.sin(a) * 44);
+            char z = c.zones().charAt(i);
+            if (z != 'R') disc(g, x, y, z == 'S' ? 20 : 12, 0xFF8E6A45);
+            disc(g, x, y, 6, 0xFFFFFFFF);
+            g.drawString(font, String.valueOf(i + 1), x - 2, y - 3, 0xFF202020, false);
         }
     }
 

@@ -67,6 +67,12 @@ public final class GenesisIds {
         new Entry("petri_dish", Group.COMPONENT, 64, "Agarplatte", "Agar Plate"),
         new Entry("blood_smear", Group.MEDICAL, 16, "Blutausstrich", "Blood Smear"),
         new Entry("blood_culture", Group.MEDICAL, 16, "Blutkultur", "Blood Culture"),
+        new Entry("gram_stain", Group.COMPONENT, 64, "Gramfärbe-Set", "Gram Stain Kit"),
+        new Entry("antibiotic_discs", Group.COMPONENT, 64, "Antibiotika-Testplättchen", "Antibiotic Test Discs"),
+        new Entry("culture_grown", Group.MEDICAL, 16, "Bewachsene Blutkultur", "Grown Blood Culture"),
+        new Entry("gram_slide", Group.MEDICAL, 16, "Gram-Präparat", "Gram Slide"),
+        new Entry("antibiogram_plate", Group.MEDICAL, 16, "Angesetztes Antibiogramm", "Prepared Antibiogram"),
+        new Entry("antibiogram_result", Group.MEDICAL, 16, "Antibiogramm", "Antibiogram"),
         // --- Schutzausrüstung (Rüstungsverhalten folgt in Phase 2, jetzt als Platzhalter-Items) ---
         new Entry("mask", Group.PROTECTION, 1, "Schutzmaske", "Face Mask"),
         new Entry("bioseal_helmet", Group.PROTECTION, 1, "BioSeal Helm", "BioSeal Helmet"),

@@ -126,7 +126,7 @@ public final class GenesisMod {
     private static final java.util.Set<String> LAB_ITEMS = java.util.Set.of("blood_sample_player", "blood_sample_mob",
             "plasma_clean", "plasma_infected", "plasma_viral_high", "plasma_concentrate", "lymph_fluid", "cerebrospinal_fluid",
             "gene_material_raw", "pathogen_sample_viral", "pathogen_sample_bacterial", "pathogen_concentrate", "serum_base",
-            "pathogen_profile", "blood_smear", "blood_culture");
+            "pathogen_profile", "blood_smear", "blood_culture", "culture_grown", "gram_slide", "antibiogram_plate", "antibiogram_result");
 
     /** Creative Tab „Genesis Point Zero“ mit allen Inhalten in Gruppen-Reihenfolge. */
     /** Medikamente der Daten-Erreger (vorerst nur 1.20.1). */
