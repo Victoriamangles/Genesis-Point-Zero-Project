@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:vaccine"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.vaccine.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.vaccine.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:vaccine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/serum"
+}

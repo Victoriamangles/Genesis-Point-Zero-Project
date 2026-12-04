@@ -43,6 +43,9 @@ public class DataPathogen extends LaunchPathogen {
     /** recover = heilt von selbst, lethal = tötet, chronic = bleibt */
     private final String ending;
     private final boolean teleport, freeze;
+    /** virus, bacterium, fungus, parasite */
+    private final String kind;
+    private final boolean vaccinable;
     private final JsonObject symptoms;
 
     private DataPathogen(PathogenDefinitions.Def def, JsonObject o) {
@@ -51,6 +54,8 @@ public class DataPathogen extends LaunchPathogen {
         contagion = number(o, "contagion", 0f);
         range = number(o, "range", 2f);
         ending = text(o, "ending", "recover");
+        kind = text(o, "kind", "virus");
+        vaccinable = o.has("vaccine") && o.get("vaccine").getAsBoolean();
         teleport = o.has("teleport") && o.get("teleport").getAsBoolean();
         freeze = o.has("freeze") && o.get("freeze").getAsBoolean();
         symptoms = o.has("symptoms") ? o.getAsJsonObject("symptoms") : new JsonObject();
@@ -86,6 +91,11 @@ public class DataPathogen extends LaunchPathogen {
 
     public String ending() { return ending; }
 
+    /** Durch einen Mehrfach-Impfstoff geschützt? */
+    boolean immune(net.minecraft.world.entity.player.Player p) {
+        return vaccinable && PreventionItem.immune(p, kind);
+    }
+
     @Override
     public Component getDisplayName() {
         return Component.translatableWithFallback("pathogen." + GenesisIds.MODID + "." + def().path(), nameEn);
@@ -101,6 +111,19 @@ public class DataPathogen extends LaunchPathogen {
         if (p.isCreative() || p.isSpectator() || PathogenManager.stage(p, getId().toString()) >= 0) return;
         chance *= geneMultiplier(GeneManager.genes(p)) * BioSeal.factor(p, false);
         if (p.getRandom().nextFloat() < chance) PathogenManager.infect(p, this, source);
+    }
+
+    /** Mobs tragen keinen Verlauf: ein Kampfstoff wirkt eine Minute lang mit den Zeichen der schwersten Stufe. */
+    public void afflict(LivingEntity mob) {
+        JsonObject worst = null;
+        for (int s = 1; s <= 10; s++) if (symptoms.has(Integer.toString(s))) worst = symptoms.getAsJsonObject(Integer.toString(s));
+        if (worst == null) return;
+        if (worst.has("effects")) for (JsonElement e : worst.getAsJsonArray("effects")) {
+            MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(ResourceLocation.tryParse(e.getAsString()));
+            if (effect != null) mob.addEffect(new MobEffectInstance(effect, MIN, 1));
+        }
+        mob.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200, 0));
+        if (freeze) mob.setTicksFrozen(mob.getTicksRequiredToFreeze() + MIN);
     }
 
     @Override

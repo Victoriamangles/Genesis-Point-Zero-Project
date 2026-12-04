@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:centrifuge"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.centrifuge.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.centrifuge.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:centrifuge"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/galenica"
+}

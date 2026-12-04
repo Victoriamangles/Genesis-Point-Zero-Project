@@ -6,6 +6,10 @@ package com.victoriamangles.genesis.core;
  */
 public final class BioagentRules {
 
+    /** Fiktive Daten-Erreger mit eigenem Kampfstoff: Namensteil im Item und Erreger-ID. */
+    private static final java.util.Map<String, String> EXTRA = java.util.Map.of(
+            "spore", "spore_fever", "frost", "frost_blight", "ender", "ender_resonance");
+
     private BioagentRules() {}
 
     public enum Form { ARROW, GRENADE, RPG }
@@ -23,11 +27,13 @@ public final class BioagentRules {
 
     /** Item-Namensteil je Erreger: Infiziert heißt beim Kampfstoff „zombie“. */
     public static String agentName(String pathogen) {
-        return PathogenDefinitions.INFECTED.equals(pathogen) ? "zombie" : pathogen;
+        if (PathogenDefinitions.INFECTED.equals(pathogen)) return "zombie";
+        for (var e : EXTRA.entrySet()) if (e.getValue().equals(pathogen)) return e.getKey();
+        return pathogen;
     }
 
     public static String pathogenOf(String agentName) {
-        return "zombie".equals(agentName) ? PathogenDefinitions.INFECTED : agentName;
+        return "zombie".equals(agentName) ? PathogenDefinitions.INFECTED : EXTRA.getOrDefault(agentName, agentName);
     }
 
     /** Kampfstoff zur Item-ID oder null (Hüllen und andere Items). */
@@ -42,7 +48,7 @@ public final class BioagentRules {
             default -> null;
         };
         String path = pathogenOf(p[2]);
-        return f == null || PathogenDefinitions.byPath(path) == null ? null : new Bioagent(f, path);
+        return f == null || PathogenDefinitions.byPath(path) == null && !EXTRA.containsValue(path) ? null : new Bioagent(f, path);
     }
 
     public static String itemId(Form form, String pathogen) {
@@ -54,6 +60,9 @@ public final class BioagentRules {
         return switch (pathogen) {
             case PathogenDefinitions.HERPES -> 0x9B4DCA;
             case PathogenDefinitions.INFECTED -> 0x4CAF50;
+            case "spore_fever" -> 0xB5A642;
+            case "frost_blight" -> 0x4FC3F7;
+            case "ender_resonance" -> 0xD5379E;
             default -> 0xFF8C1A;
         };
     }

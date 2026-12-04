@@ -3,7 +3,7 @@
   "pattern": [
     "GBG",
     "PPP",
-    "IRI"
+    "S S"
   ],
   "key": {
     "G": {
@@ -15,11 +15,8 @@
     "P": {
       "item": "minecraft:smooth_stone"
     },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "R": {
-      "item": "minecraft:redstone"
+    "S": {
+      "item": "genesis:lab_steel_plate"
     }
   },
   "result": {

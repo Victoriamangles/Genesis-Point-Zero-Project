@@ -12,6 +12,11 @@ public final class GenesisClient {
 
     public static void register(IEventBus modBus) {
         modBus.addListener(GenesisClient::setup);
+        modBus.addListener((net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerBlockEntityRenderer(com.victoriamangles.genesis.GenesisMod.CENTRIFUGE_BE.get(), c -> new LabAnimRenderer<>());
+            e.registerBlockEntityRenderer(com.victoriamangles.genesis.GenesisMod.LAB_MACHINE_BE.get(), c -> new LabAnimRenderer<>());
+        });
+        modBus.addListener((net.minecraftforge.client.event.ModelEvent.RegisterAdditional e) -> LabAnimRenderer.registerModels(e));
     }
 
     private static void setup(FMLClientSetupEvent event) {

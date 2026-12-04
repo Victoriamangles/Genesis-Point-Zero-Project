@@ -31,12 +31,13 @@ public class BioRocket extends Entity {
     private static final EntityDataAccessor<Boolean> FALLING = SynchedEntityData.defineId(BioRocket.class, EntityDataSerializers.BOOLEAN);
 
     private static final EntityDataAccessor<Integer> AGENT = SynchedEntityData.defineId(BioRocket.class, EntityDataSerializers.INT);
-    /** Sorten der Rakete; Nummer 1 bis 3, passend zur Anzeige in der Startanlage. */
-    public static final String[] AGENTS = {"herpes", "zombie", "corona"};
+    /** Sorten der Rakete; Nummer 1 bis 6, passend zur Anzeige in der Startanlage. */
+    public static final String[] AGENTS = {"herpes", "zombie", "corona", "spore", "frost", "ender"};
 
     public static int agentOf(String pathogen) {
-        if (PathogenDefinitions.HERPES.equals(pathogen)) return 1;
-        return PathogenDefinitions.INFECTED.equals(pathogen) ? 2 : 3;
+        String name = com.victoriamangles.genesis.core.BioagentRules.agentName(pathogen);
+        for (int i = 0; i < AGENTS.length; i++) if (AGENTS[i].equals(name)) return i + 1;
+        return 3;
     }
 
     /** Bogenflug: Bahn (leer = senkrechter Flug) und Flugalter. */
@@ -89,6 +90,55 @@ public class BioRocket extends Entity {
         return r;
     }
 
+    /** So viele Ticks steht die Rakete noch im Silo, bevor sie zündet. */
+    public BioRocket wait(int ticks) {
+        age = -Math.max(0, ticks);
+        entityData.set(AGE, age);
+        return this;
+    }
+
+    public int age() { return age; }
+
+    /** Nach dem Verlassen des Silos wächst die Rakete. */
+    public float grow(float partial) {
+        if (isFalling()) return GROWN;
+        return 1f + (GROWN - 1f) * net.minecraft.util.Mth.clamp((age + partial - FlightPath.LIFT_TICKS) / 10f, 0f, 1f);
+    }
+
+    private static final float GROWN = 1.6f;
+
+    /** Alter weiterzählen; der Client zählt selbst (flüssig) und gleicht nur bei Abweichung an. */
+    private void advanceAge() {
+        age++;
+        if (!level().isClientSide) {
+            entityData.set(AGE, age);
+            if (age == 1) RocketSounds.play((ServerLevel) level(), position(), RocketSounds.IGNITE, 5f, 10);
+        } else if (Math.abs(entityData.get(AGE) - age) > 2) age = entityData.get(AGE);
+        if (age == FlightPath.LIFT_TICKS) boost();
+    }
+
+    /** Der Stoß am Ende des Aufstiegs: Knall, Rauchring und Flammenstoß. */
+    private void boost() {
+        if (!level().isClientSide) {
+            RocketSounds.play((ServerLevel) level(), position(), RocketSounds.BOOST, 6f, 6);
+            return;
+        }
+        for (int i = 0; i < 48; i++) {
+            double a = i * Math.PI / 24, v = 0.5 + random.nextDouble() * 0.25;
+            particle(i % 3 == 0 ? ParticleTypes.FLAME : ParticleTypes.CLOUD, getX(), getY() + HALF * 0.3, getZ(),
+                    Math.cos(a) * v, -0.05, Math.sin(a) * v);
+        }
+        particle(ParticleTypes.FLASH, getX(), getY(), getZ(), 0, 0, 0);
+    }
+
+    /** Dampfstöße aus den Seiten der Anlage kurz vor der Zündung. */
+    private void vent(double x, double y, double z) {
+        for (int i = 0; i < 4; i++) {
+            double dx = i < 2 ? (i * 2 - 1) : 0, dz = i < 2 ? 0 : (i * 2 - 5);
+            particle(ParticleTypes.CLOUD, x + dx * 0.8, y + 0.3, z + dz * 0.8, dx * 0.25, 0.04, dz * 0.25);
+        }
+    }
+
     public BioRocket fat(int level) {
         entityData.set(FAT, level);
         return this;
@@ -138,13 +188,25 @@ public class BioRocket extends Entity {
             return;
         }
         boolean down = isFalling();
-        double speed = down ? -1.2 : Math.min(1.6, 0.03 + tickCount * 0.018);
+        if (!down) {
+            advanceAge();
+            if (age <= 0) {
+                if (level().isClientSide && age > -20) {
+                    groundSmoke(getX(), getY(), getZ());
+                    vent(getX(), getY(), getZ());
+                }
+                return;
+            }
+        }
+        double speed = down ? -1.2 : age <= FlightPath.LIFT_TICKS
+                ? FlightPath.LIFT_SPEED * age / FlightPath.LIFT_TICKS
+                : Math.min(6.0, FlightPath.LIFT_SPEED + (age - FlightPath.LIFT_TICKS) * 1.5);
         Vec3 next = position().add(0, speed, 0);
         if (level().isClientSide) {
             Vec3 heading = heading(0);
             if (!down && startY == null) startY = getY();
             exhaust(position().add(0, HALF, 0), heading, Math.abs(speed), down ? 8 : 40);
-            if (!down && tickCount < 60) groundSmoke(getX(), startY, getZ());
+            if (!down && age < 60) groundSmoke(getX(), startY, getZ());
         } else if (down) {
             BlockPos below = BlockPos.containing(next);
             if (!level().getBlockState(below).getCollisionShape(level(), below).isEmpty()
@@ -152,7 +214,7 @@ public class BioRocket extends Entity {
                 impact((ServerLevel) level(), position());
                 return;
             }
-        } else if (tickCount > 130) {
+        } else if (age > FlightPath.LIFT_TICKS + 110) {
             discard();
             return;
         }
@@ -171,13 +233,13 @@ public class BioRocket extends Entity {
 
     private void flyArc() {
         boolean client = level().isClientSide;
-        if (client) {
-            // selbst weiterzählen (flüssig) und nur bei Abweichung an den Server angleichen
-            age++;
-            if (Math.abs(entityData.get(AGE) - age) > 2) age = entityData.get(AGE);
-        } else {
-            age++;
-            entityData.set(AGE, age);
+        advanceAge();
+        if (age <= 0) {
+            if (client && age > -20) {
+                groundSmoke(path.start().x, path.start().y - HALF, path.start().z);
+                vent(path.start().x, path.start().y - HALF, path.start().z);
+            }
+            return;
         }
         Vec3 before = path.position(age - 1);
         Vec3 centre = path.position(age);
@@ -189,9 +251,8 @@ public class BioRocket extends Entity {
             return;
         }
         ServerLevel level = (ServerLevel) level();
-        if (age % 10 == 1) {
-            keepLoaded(level, path.position(age));
-            keepLoaded(level, path.position(age + 30));
+        if (age % 5 == 1) {
+            for (int ahead = 0; ahead <= 18; ahead += 6) keepLoaded(level, path.position(age + ahead));
             keepLoaded(level, path.end());
         }
         // erst weg von der eigenen Anlage auf Hindernisse achten
@@ -221,7 +282,7 @@ public class BioRocket extends Entity {
 
     /** Feuerstrahl, Funken und Rauchfahne, entgegen der Flugrichtung. */
     private void exhaust(Vec3 centre, Vec3 heading, double speed, int amount) {
-        Vec3 tail = centre.subtract(heading.scale(HALF));
+        Vec3 tail = centre.subtract(heading.scale(HALF * grow(0)));
         Vec3 back = heading.scale(-1);
         for (int i = 0; i < amount; i++) {
             Vec3 at = tail.add(back.scale(random.nextDouble() * (speed + 1.5)));

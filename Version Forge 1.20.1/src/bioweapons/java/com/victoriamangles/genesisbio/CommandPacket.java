@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 
 public record CommandPacket(int action, int a, int b) {
 
-    public static final int REFRESH = 0, TOGGLE = 1, ROW = 2, ALL = 3, NONE = 4, LAUNCH = 5, UNLOAD = 6, TARGET = 7, MODE = 8, FUEL = 9;
+    public static final int REFRESH = 0, TOGGLE = 1, ROW = 2, ALL = 3, NONE = 4, LAUNCH = 5, UNLOAD = 6, TARGET = 7, MODE = 8, FUEL = 9, ORDER = 10;
 
     void write(FriendlyByteBuf buf) {
         buf.writeVarInt(action);
@@ -39,6 +39,7 @@ public record CommandPacket(int action, int a, int b) {
                 case UNLOAD -> terminal.unload(player);
                 case MODE -> terminal.toggleMode();
                 case FUEL -> terminal.toggleFuel();
+                case ORDER -> terminal.toggleOrder();
                 default -> { }
             }
             terminal.send(player);

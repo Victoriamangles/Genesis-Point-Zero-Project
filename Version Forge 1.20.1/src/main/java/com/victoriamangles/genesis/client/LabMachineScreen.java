@@ -107,7 +107,7 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMachineMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(font, menu.machine.id.toUpperCase(Locale.ROOT) + " CONTROL v0.1 | GENESIS POINT ZERO SYSTEMS", 8, 6, NEON, false);
+        LabGui.header(g, font, menu.machine.id, menu.progress(), menu.machine.duration);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
         if (menu.machine.temperature) {
             float t = menu.temp();
@@ -144,6 +144,8 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMachineMenu> {
         renderBackground(g);
         super.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
+        LabGui.tooltips(g, font, menu.machine.id, mx - leftPos, my - topPos, mx, my,
+                menu.energy(), CentrifugeCore.CAPACITY, menu.progress(), menu.machine.duration, menu.machine.temperature);
     }
 }
 

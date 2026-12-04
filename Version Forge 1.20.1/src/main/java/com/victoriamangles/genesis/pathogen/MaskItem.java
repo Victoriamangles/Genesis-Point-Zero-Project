@@ -42,7 +42,8 @@ public class MaskItem extends Item implements Equipable {
     }
 
     public static boolean wearsMask(Player player) {
-        return isMask(player.getItemBySlot(EquipmentSlot.HEAD));
+        ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
+        return isMask(head) || head.is(com.victoriamangles.genesislib.GenesisTags.MASKS);
     }
 }
 

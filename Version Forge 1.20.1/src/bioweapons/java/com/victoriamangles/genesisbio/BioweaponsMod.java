@@ -62,13 +62,16 @@ public final class BioweaponsMod {
 
     private record Card(String name, String pathogen, int colour, RegistryObject<Item> item) {}
 
-    /** Die Karten der drei eingebauten Erreger. */
+    /** Die Sprengkopf-Spitzen der eingebauten Erreger. */
     private static final java.util.List<Card> CARDS = new java.util.ArrayList<>();
 
     static {
         card("herpes", com.victoriamangles.genesis.core.PathogenDefinitions.HERPES, 0x783E9C);
         card("zombie", com.victoriamangles.genesis.core.PathogenDefinitions.INFECTED, 0x427A3E);
         card("corona", com.victoriamangles.genesis.core.PathogenDefinitions.CORONA, 0xD06A18);
+        card("spore", "spore_fever", 0xB5A642);
+        card("frost", "frost_blight", 0x4FC3F7);
+        card("ender", "ender_resonance", 0xD5379E);
     }
 
     /** Meldet die eingebauten Nutzlasten bei GLibs an; andere Mods machen es genauso. */
@@ -181,6 +184,8 @@ public final class BioweaponsMod {
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
         ENTITIES.register(bus);
+        MushroomParticles.register(bus);
+        RocketSounds.register(bus);
         TABS.register(bus);
         bus.addListener((FMLCommonSetupEvent e) -> {
             e.enqueueWork(BioweaponsMod::registerPayloads);
@@ -196,8 +201,14 @@ public final class BioweaponsMod {
             bus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> MenuScreens.register(TERMINAL_MENU.get(), TerminalScreen::new)));
             bus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> MenuScreens.register(WARHEAD_MENU.get(), WarheadScreen::new)));
             bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> BioRocketRenderer.register(e));
+            bus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) -> MushroomCloudParticle.register(e));
             bus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                     e.registerBlockEntityRenderer(TABLE_BE.get(), context2 -> new WarheadTableRenderer()));
+            bus.addListener((net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                    e.registerBlockEntityRenderer(STATION_BE.get(), context3 -> new SiloRocketRenderer()));
+            bus.addListener((net.minecraftforge.client.event.ModelEvent.RegisterAdditional e) -> {
+                for (var model : SiloRocketRenderer.models()) e.register(model);
+            });
             bus.addListener((net.minecraftforge.client.event.ModelEvent.RegisterAdditional e) -> {
                 for (ResourceLocation model : WarheadTableRenderer.MODELS) e.register(model);
             });

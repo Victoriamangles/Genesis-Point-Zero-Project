@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:dna_analyser"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.analyser.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.analyser.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:dna_analyser"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/serum"
+}

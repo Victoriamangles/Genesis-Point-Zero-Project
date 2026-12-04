@@ -28,6 +28,50 @@ public class WarheadTableBlockEntity extends BlockEntity implements MenuProvider
     public static final int PLATES = 4, CLOSING_TICKS = 60, DOSES = 10, PRESS_TICKS = 50;
 
     public final SimpleContainer items = new SimpleContainer(SLOTS);
+
+    /** Stahlbarren anderer Mods (Mekanism, Thermal, Create-Zusätze) gelten wie Eisen. */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> STEEL_TAG = net.minecraft.tags.ItemTags.create(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("forge", "ingots/steel"));
+
+    /** Rohre, Kabel und AE2: einfüllen nach Slot-Regel, herausholen nur das fertige Stück. */
+    private final class Automation extends net.minecraftforge.items.wrapper.InvWrapper {
+        Automation() { super(items); }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) { return slot != CARD && accepts(slot, stack); }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return isItemValid(slot, stack) ? super.insertItem(slot, stack, simulate) : stack;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return slot == OUTPUT ? super.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+        }
+    }
+
+    private net.minecraftforge.common.util.LazyOptional<net.minecraftforge.items.IItemHandler> automation =
+            net.minecraftforge.common.util.LazyOptional.of(Automation::new);
+
+    @Override
+    public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(
+            net.minecraftforge.common.capabilities.Capability<T> capability, net.minecraft.core.Direction side) {
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER && !isRemoved()) return automation.cast();
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        automation.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        automation = net.minecraftforge.common.util.LazyOptional.of(Automation::new);
+    }
     private int powder, closing, doses, pressing;
     /** Erreger des gesammelten Konzentrats ("" = leer) */
     private String doseKey = "";
@@ -52,15 +96,14 @@ public class WarheadTableBlockEntity extends BlockEntity implements MenuProvider
             case CASING -> is(s, "bioagent_casing_rpg") || is(s, "bioagent_casing_grenade");
             case TNT -> s.is(Items.TNT);
             case POWDER -> Powder.value(s) > 0;
-            case STEEL -> s.is(Items.IRON_INGOT);
-            case AGENT -> is(s, "pathogen_concentrate") || is(s, "plasma_viral_high");
+            case STEEL -> s.is(Items.IRON_INGOT) || s.is(STEEL_TAG);
+            case AGENT -> is(s, "pathogen_concentrate");
             default -> false;
         };
     }
 
     /** Erreger eines Konzentrats oder "". */
     private static String keyOf(ItemStack s) {
-        if (is(s, "plasma_viral_high")) return com.victoriamangles.genesis.core.PathogenDefinitions.INFECTED;
         if (!is(s, "pathogen_concentrate")) return "";
         String key = SampleData.read(s).pathogen;
         return key == null ? "" : key;

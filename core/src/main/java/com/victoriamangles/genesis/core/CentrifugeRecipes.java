@@ -53,7 +53,7 @@ public final class CentrifugeRecipes {
             case 20: return item.equals("blood_sample_player") && in.healthy() ? Recipe.PLASMA_CLEAN : null;
             case 30: return item.equals("blood_sample_mob") && GeneSources.isMammal(in.mob) ? Recipe.LYMPH : null;
             case 37: return item.equals("blood_sample_player")
-                    && (in.pathogen.equals(PathogenDefinitions.CORONA) || in.pathogen.equals(PathogenDefinitions.HERPES))
+                    && !in.pathogen.isEmpty() && !in.pathogen.equals(PathogenDefinitions.INFECTED)
                     ? Recipe.PLASMA_INFECTED : null;
             case 39:
                 if (item.equals("blood_sample_player") && in.pathogen.equals(PathogenDefinitions.INFECTED)) return Recipe.PLASMA_VIRAL_HIGH;

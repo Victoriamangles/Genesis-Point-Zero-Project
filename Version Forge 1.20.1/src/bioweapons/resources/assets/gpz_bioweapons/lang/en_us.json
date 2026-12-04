@@ -84,5 +84,14 @@
   "gui.gpz_bioweapons.autofuel_off": "Autofuel: Off",
   "gui.gpz_bioweapons.autofuel": "Autofuel: %s",
   "gui.gpz_bioweapons.make_tip": "Build tip",
-  "gui.gpz_bioweapons.doses": "Concentrate %s/%s"
+  "gui.gpz_bioweapons.doses": "Concentrate %s/%s",
+  "item.gpz_bioweapons.pathogen_card_spore": "Warhead: Spore Fever",
+  "item.gpz_bioweapons.pathogen_card_frost": "Warhead: Frost Blight",
+  "item.gpz_bioweapons.pathogen_card_ender": "Warhead: Ender Resonance",
+  "gui.gpz_bioweapons.order_together": "All at once",
+  "gui.gpz_bioweapons.order_sequence": "In sequence",
+  "subtitles.gpz_bioweapons.rocket_ignite": "Rocket ignites",
+  "subtitles.gpz_bioweapons.rocket_boost": "Rocket boosts",
+  "subtitles.gpz_bioweapons.blast": "Large explosion",
+  "subtitles.gpz_bioweapons.blast_rumble": "Distant rumble"
 }

@@ -35,14 +35,22 @@ public class BioRocketRenderer extends EntityRenderer<BioRocket> {
         // Rakete (im Modell: Spitze nach oben) um ihre Mitte in die Flugrichtung drehen
         Quaternionf turn = new Quaternionf().rotationTo(0, 1, 0, (float) heading.x, (float) heading.y, (float) heading.z);
         float width = Yield.width(rocket.fat());
-        flame(rocket, partial, pose, buffer, turn);
+        float grow = rocket.grow(partial);
+        if (rocket.isFalling() || rocket.age() > 0) {
+            pose.pushPose();
+            pose.translate(0, BioRocket.HALF, 0);
+            pose.scale(grow, grow, grow);
+            pose.translate(0, -BioRocket.HALF, 0);
+            flame(rocket, partial, pose, buffer, turn);
+            pose.popPose();
+        }
         pose.pushPose();
         // so groß wie die Rakete in der Anlage (4,5 Blöcke)
         pose.translate(0, 2.25, 0);
         pose.mulPose(turn);
-        pose.scale(4.5f, 4.5f, 4.5f);
+        pose.scale(4.5f * grow, 4.5f * grow, 4.5f * grow);
         pose.scale(0.69f * width, 1f, 0.69f * width); // der Gegenstand ist etwas dicker als die Rakete in der Anlage
-        String name = BioRocket.AGENTS[Math.max(0, Math.min(2, rocket.agent() - 1))];
+        String name = BioRocket.AGENTS[Math.max(0, Math.min(BioRocket.AGENTS.length - 1, rocket.agent() - 1))];
         Minecraft.getInstance().getItemRenderer().renderStatic(new ItemStack(GenesisMod.ITEM_MAP.get("bioagent_rpg_" + name).get()), ItemDisplayContext.NONE,
                 light, OverlayTexture.NO_OVERLAY, pose, buffer, rocket.level(), rocket.getId());
         pose.popPose();

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "SCS",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "item": "genesis:lab_steel_plate"
+    },
+    "F": {
+      "item": "genesis:sterile_fabric"
+    },
+    "C": {
+      "item": "minecraft:charcoal"
+    }
+  },
+  "result": {
+    "item": "genesis:hepa_filter",
+    "count": 2
+  }
+}

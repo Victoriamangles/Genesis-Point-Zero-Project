@@ -84,5 +84,14 @@
   "gui.gpz_bioweapons.autofuel_off": "Autofuel: Aus",
   "gui.gpz_bioweapons.autofuel": "Autofuel: %s",
   "gui.gpz_bioweapons.make_tip": "Spitze bauen",
-  "gui.gpz_bioweapons.doses": "Konzentrat %s/%s"
+  "gui.gpz_bioweapons.doses": "Konzentrat %s/%s",
+  "item.gpz_bioweapons.pathogen_card_spore": "Sprengkopf: Sporenfieber",
+  "item.gpz_bioweapons.pathogen_card_frost": "Sprengkopf: Frostfäule",
+  "item.gpz_bioweapons.pathogen_card_ender": "Sprengkopf: Ender-Resonanz",
+  "gui.gpz_bioweapons.order_together": "Gleichzeitig",
+  "gui.gpz_bioweapons.order_sequence": "Nacheinander",
+  "subtitles.gpz_bioweapons.rocket_ignite": "Rakete zündet",
+  "subtitles.gpz_bioweapons.rocket_boost": "Rakete schießt los",
+  "subtitles.gpz_bioweapons.blast": "Große Explosion",
+  "subtitles.gpz_bioweapons.blast_rumble": "Fernes Grollen"
 }

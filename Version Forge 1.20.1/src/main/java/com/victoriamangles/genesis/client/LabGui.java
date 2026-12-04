@@ -60,6 +60,38 @@ final class LabGui {
         g.fill(x + 57, scan - 3, x + 199, scan, alpha(col, running ? 0.12 : 0.05));
     }
 
+    /** Titelzeile mit Fragezeichen und Fortschritt in Prozent neben der Statuszeile. */
+    static void header(GuiGraphics g, net.minecraft.client.gui.Font font, String machine, int progress, int duration) {
+        g.drawString(font, Component.translatable("block.genesis." + machine), 8, 6, accent(machine), false);
+        g.drawString(font, "[?]", 232, 6, 0xFFFFFFFF, false);
+        if (progress > 0 && duration > 0) {
+            String percent = Math.min(100, progress * 100 / duration) + " %";
+            g.drawString(font, percent, 203, 81, 0xFFFFFFFF, false);
+        }
+    }
+
+    /** Erklärungen beim Überfahren: Hilfe, Energie, Fortschritt, Temperatur. Koordinaten relativ zum Fenster. */
+    static void tooltips(GuiGraphics g, net.minecraft.client.gui.Font font, String machine, int rx, int ry, int mx, int my,
+                         int energy, int capacity, int progress, int duration, boolean temperature) {
+        java.util.List<Component> lines = new java.util.ArrayList<>();
+        if (inside(rx, ry, 230, 3, 20, 14)) {
+            for (String part : net.minecraft.client.resources.language.I18n.get("gui.genesis.help." + machine).split("\n"))
+                lines.add(Component.literal(part));
+        } else if (inside(rx, ry, 6, 22, 14, 64)) {
+            lines.add(Component.translatable("gui.genesis.tip.energy", energy, capacity));
+        } else if (inside(rx, ry, 58, 79, 142, 11)) {
+            lines.add(progress > 0 ? Component.translatable("gui.genesis.tip.remaining", Math.max(0, duration - progress + 19) / 20)
+                    : Component.translatable("gui.genesis.tip.idle"));
+        } else if (temperature && inside(rx, ry, 98, 94, 60, 14)) {
+            lines.add(Component.translatable("gui.genesis.tip.temperature"));
+        }
+        if (!lines.isEmpty()) g.renderComponentTooltip(font, lines, mx, my);
+    }
+
+    private static boolean inside(int px, int py, int x, int y, int w, int h) {
+        return px >= x && px < x + w && py >= y && py < y + h;
+    }
+
     static Button button(int x, int y, int w, Component label, int color, Button.OnPress press) {
         return new Colored(x, y, w, label, color, press);
     }

@@ -79,7 +79,9 @@ public final class PathogenManager {
     public static boolean infect(ServerPlayer target, IPathogen pathogen, Entity source) {
         GenesisPlayerData d = PlayerDataEvents.get(target);
         String id = pathogen.getId().toString();
+        if (target instanceof net.minecraftforge.common.util.FakePlayer) return false; // Automaten anderer Mods
         if (d == null || d.activePathogens.containsKey(id)) return false;
+        if (pathogen instanceof DataPathogen data && data.immune(target)) return false;
         if (MinecraftForge.EVENT_BUS.post(new PathogenInfectEvent(target, pathogen, source))) return false;
         PathogenState s = PathogenState.infect(pathogen.rollIncubationTicks(target.getRandom()));
         d.activePathogens.put(id, write(s));

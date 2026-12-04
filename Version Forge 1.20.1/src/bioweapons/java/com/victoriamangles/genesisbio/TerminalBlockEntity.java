@@ -39,6 +39,13 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
     private int targetX, targetZ, ticks;
     private boolean hasTarget, powered;
     private int mode, autofuel;
+    /** true = alle Raketen zünden im selben Augenblick, sonst nacheinander. */
+    private boolean together;
+
+    public void toggleOrder() {
+        together = !together;
+        setChanged();
+    }
     /** Zielladung je Rakete beim Autofuel (0 = aus). */
     public static final int[] FUEL_STEPS = {0, 1_000, 10_000, 100_000, 1_000_000};
     private UUID owner;
@@ -129,7 +136,7 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
         }
         BioweaponsMod.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new StatusPacket(worldPosition, cols, rows,
                 energy, list.size() * LaunchStationBlockEntity.ENERGY_PER_LAUNCH, mode, Salvo.reach(mode, ready),
-                autofuel, tanks(list).stream().mapToInt(t -> t.tank.getFluidAmount()).sum(), cells));
+                autofuel, tanks(list).stream().mapToInt(t -> t.tank.getFluidAmount()).sum(), together, cells));
     }
 
     public void setTarget(int x, int z, UUID by) {
@@ -161,7 +168,7 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
         for (SiloGroup.Member m : members()) set(m, on);
     }
 
-    /** Startet alle angewählten, bereiten Plätze im selben Augenblick auf dasselbe Ziel und nennt Hindernisse. */
+    /** Startet alle angewählten, bereiten Plätze kurz nacheinander auf dasselbe Ziel und nennt Hindernisse. */
     public Component launch() {
         if (!hasTarget) return Component.translatable("msg.gpz_bioweapons.no_target");
         Map<LaunchStationBlockEntity.Result, Integer> results = new EnumMap<>(LaunchStationBlockEntity.Result.class);
@@ -171,7 +178,7 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
         boolean spread = mode == Salvo.SPREAD, skull = mode == Salvo.SKULL;
         if (skull && ready < Salvo.SKULL_COUNT) return Component.translatable("msg.gpz_bioweapons.skull_needs", Salvo.SKULL_COUNT, ready);
         float power = skull ? Salvo.skullPower(ready) : Salvo.power(spread, ready);
-        // Raketen bis 1000 Ladung addieren sich beim Modus Punkt; stärkere wirken nur für sich, ohne Salvenbonus
+        // Nur Standardraketen (bis 90 Ladung) addieren sich beim Modus Punkt; stärkere wirken nur für sich, ohne Salvenbonus
         int heaviest = 0;
         long sum = 0;
         for (SiloGroup.Member m : salvo) {
@@ -204,6 +211,8 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
         if (mode == Salvo.POINT && ready >= Salvo.MUSHROOM_COUNT && level instanceof net.minecraft.server.level.ServerLevel server) {
             Strikes.get(server).expectMushroom(targetX, targetZ);
         }
+        // ohne Gleichzeitig-Schalter nacheinander zünden; auch große Salven sind nach gut zehn Sekunden draußen
+        int step = together ? 0 : Math.max(1, Math.min(8, 200 / Math.max(1, ready)));
         int index = 0;
         for (SiloGroup.Member m : salvo) {
             int[] off = spread && ready > 0 ? Salvo.offset(index % ready, ready) : new int[2];
@@ -211,7 +220,7 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
                 double u = shape.get(index)[0] * half, v = shape.get(index)[1] * half;
                 off = new int[] {(int) Math.round(-fz * u + fx * v), (int) Math.round(fx * u + fz * v)};
             }
-            var result = m.silo().launch(targetX, targetZ, targetX + off[0], targetZ + off[1], owner, power, combined);
+            var result = m.silo().launch(targetX, targetZ, targetX + off[0], targetZ + off[1], owner, power, combined, index * step);
             if (result == LaunchStationBlockEntity.Result.LAUNCHED) index++;
             results.merge(result, 1, Integer::sum);
         }
@@ -284,6 +293,7 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
         tag.putBoolean("hasTarget", hasTarget);
         tag.putBoolean("powered", powered);
         tag.putInt("mode", mode);
+        tag.putBoolean("together", together);
         tag.putInt("autofuel", autofuel);
         tag.putLongArray("excluded", excluded.stream().mapToLong(Long::longValue).toArray());
         if (owner != null) tag.putUUID("owner", owner);
@@ -298,6 +308,7 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
         hasTarget = tag.getBoolean("hasTarget");
         powered = tag.getBoolean("powered");
         mode = tag.getInt("mode");
+        together = tag.getBoolean("together");
         autofuel = Math.floorMod(tag.getInt("autofuel"), FUEL_STEPS.length);
         excluded.clear();
         for (long l : tag.getLongArray("excluded")) excluded.add(l);

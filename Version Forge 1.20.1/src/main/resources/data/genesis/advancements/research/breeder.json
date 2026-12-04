@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:dna_breeder"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.breeder.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.breeder.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:dna_breeder"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/profile"
+}

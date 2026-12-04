@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS",
+    "SNS",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "genesis:lab_steel_plate"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "N": {
+      "item": "genesis:sensor_module"
+    },
+    "C": {
+      "item": "genesis:circuit_board"
+    }
+  },
+  "result": {
+    "item": "genesis:diagnostic_scanner",
+    "count": 1
+  }
+}

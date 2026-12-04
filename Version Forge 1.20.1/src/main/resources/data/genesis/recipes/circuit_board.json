@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "PPP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "genesis:lab_steel_plate"
+    }
+  },
+  "result": {
+    "item": "genesis:circuit_board",
+    "count": 2
+  }
+}

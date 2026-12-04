@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:genesis_kodex_pathogen"
+    },
+    "title": {
+      "translate": "advancements.genesis.world.root.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.world.root.desc"
+    },
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/mossy_stone_bricks.png"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:syringe_empty"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

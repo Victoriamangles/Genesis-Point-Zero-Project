@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "IGI",
+    "SGS",
     "RCR",
-    "III"
+    "SSS"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
+    "S": {
+      "item": "genesis:lab_steel_plate"
     },
     "G": {
       "item": "minecraft:glass_pane"

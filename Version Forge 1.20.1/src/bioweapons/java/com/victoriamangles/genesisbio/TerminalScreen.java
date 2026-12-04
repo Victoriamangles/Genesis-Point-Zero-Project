@@ -24,7 +24,7 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
 
     private StatusPacket state;
     private EditBox boxX, boxZ;
-    private Button locate, mode, fuel;
+    private Button locate, mode, fuel, order;
     private int ticks;
 
     public TerminalScreen(TerminalMenu menu, Inventory inventory, Component title) {
@@ -49,7 +49,8 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         button("select_none", 216, 110, 78, () -> command(CommandPacket.NONE, 0, 0));
         button("unload", 136, 130, 62, () -> command(CommandPacket.UNLOAD, 0, 0));
         button("launch", 200, 130, 94, () -> coordinates(CommandPacket.LAUNCH));
-        mode = button("mode_point", 6, 220, 94, () -> command(CommandPacket.MODE, 0, 0));
+        order = button("order_sequence", 6, 201, 94, () -> command(CommandPacket.ORDER, 0, 0));
+        mode = button("mode_point", 6, 221, 94, () -> command(CommandPacket.MODE, 0, 0));
         fuel = addRenderableWidget(Button.builder(Component.literal("Autofuel"), b -> command(CommandPacket.FUEL, 0, 0))
                 .bounds(leftPos + 190, topPos + 2, 106, 13).build());
         command(CommandPacket.REFRESH, 0, 0);
@@ -111,6 +112,7 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         if (state != null) fuel.setMessage(state.autofuel() == 0 ? Component.translatable("gui.gpz_bioweapons.autofuel_off")
                 : Component.translatable("gui.gpz_bioweapons.autofuel", number(TerminalBlockEntity.FUEL_STEPS[state.autofuel()])));
         if (state != null) mode.setMessage(Component.translatable("gui.gpz_bioweapons." + new String[] {"mode_point", "mode_spread", "mode_skull"}[state.mode()]));
+        if (state != null) order.setMessage(Component.translatable("gui.gpz_bioweapons." + (state.together() ? "order_together" : "order_sequence")));
         if (++ticks % 10 == 0) command(CommandPacket.REFRESH, 0, 0);
     }
 
@@ -198,10 +200,10 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             if ((v & 7) - 1 == LaunchStationBlockEntity.READY) ready++;
         }
         g.drawCenteredString(font, number(state.energy()) + " / " + number(state.capacity()) + " RF", 150, 150, 0xFFFFFF);
-        g.drawString(font, Component.translatable("gui.gpz_bioweapons.online", total), 8, 168, 0xE6EAF0, false);
-        g.drawString(font, Component.translatable("gui.gpz_bioweapons.chosen", chosen), 8, 180, 0xE6EAF0, false);
-        g.drawString(font, Component.translatable("gui.gpz_bioweapons.ready_count", ready), 8, 192, 0x6EF0A0, false);
-        g.drawString(font, Component.translatable("gui.gpz_bioweapons.reach", state.reach()), 8, 208, 0xFFD24A, false);
+        g.drawString(font, Component.translatable("gui.gpz_bioweapons.online", total), 8, 164, 0xE6EAF0, false);
+        g.drawString(font, Component.translatable("gui.gpz_bioweapons.chosen", chosen), 8, 173, 0xE6EAF0, false);
+        g.drawString(font, Component.translatable("gui.gpz_bioweapons.ready_count", ready), 8, 182, 0x6EF0A0, false);
+        g.drawString(font, Component.translatable("gui.gpz_bioweapons.reach", state.reach()), 8, 191, 0xFFD24A, false);
     }
 
     @Override

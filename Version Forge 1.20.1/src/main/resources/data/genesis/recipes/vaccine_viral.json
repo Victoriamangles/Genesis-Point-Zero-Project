@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "genesis:serum_base"
+    },
+    {
+      "item": "genesis:syringe_empty"
+    },
+    {
+      "item": "genesis:pathogen_sample_viral"
+    }
+  ],
+  "result": {
+    "item": "genesis:vaccine_viral",
+    "count": 2
+  }
+}

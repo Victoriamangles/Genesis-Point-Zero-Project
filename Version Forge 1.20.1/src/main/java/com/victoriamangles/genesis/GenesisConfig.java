@@ -121,6 +121,8 @@ public final class GenesisConfig {
             .define("horror_events", true);
     static { B.pop(); }
 
+    public static final ForgeConfigSpec.DoubleValue OUTBREAK_CHANCE = B.comment("Chance je 5 Minuten, dass in einem Dorf in Spielernaehe eine Krankheit ausbricht (0 = aus)").defineInRange("village_outbreak_chance", 0.08, 0.0, 1.0);
+
     public static final ForgeConfigSpec SPEC = B.build();
 
     private GenesisConfig() {}

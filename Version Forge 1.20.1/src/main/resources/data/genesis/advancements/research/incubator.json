@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:incubator"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.incubator.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.incubator.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:incubator"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/plasma"
+}

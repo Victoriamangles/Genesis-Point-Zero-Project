@@ -93,7 +93,14 @@ public final class DataPathogens {
         if (item != null) expose(p, "eat", item.toString(), null);
     }
 
-    /** Wasser, Biome und Höhlen; Chancen gelten je Minute. */
+    private static boolean inUndergrowth(ServerPlayer p) {
+        var state = p.level().getBlockState(p.blockPosition());
+        var block = state.getBlock();
+        return block instanceof net.minecraft.world.level.block.TallGrassBlock || block instanceof net.minecraft.world.level.block.DoublePlantBlock
+                || block instanceof net.minecraft.world.level.block.SweetBerryBushBlock;
+    }
+
+    /** Wasser, Biome, Höhlen und Überträger; Chancen gelten je Minute. */
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % 200 != 0) return;
@@ -106,9 +113,21 @@ public final class DataPathogens {
                     case "water" -> p.isInWater() && s.ids().stream().anyMatch(biome::contains);
                     case "biome" -> s.ids().stream().anyMatch(biome::contains);
                     case "cave" -> cave;
+                    // Mücken: feuchte Gebiete unter freiem Himmel, vor allem nachts oder bei Regen
+                    case "mosquito" -> s.ids().stream().anyMatch(biome::contains) && !PreventionItem.repelled(p)
+                            && p.level().canSeeSky(p.blockPosition()) && (p.level().isNight() || p.level().isRaining() || p.isInWater());
+                    // Zecken: nur wer durch Gras, Farn oder Büsche läuft
+                    case "tick" -> s.ids().stream().anyMatch(biome::contains) && !PreventionItem.repelled(p) && inUndergrowth(p);
                     default -> false;
                 };
-                if (here) d.expose(p, s.chance() * 200f / 1200f, null);
+                if (!here) continue;
+                float chance = s.chance() * 200f / 1200f;
+                // lange Hosen und Stiefel halten Zecken weitgehend ab
+                if (s.type().equals("tick")) {
+                    if (!p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS).isEmpty()) chance *= 0.5f;
+                    if (!p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET).isEmpty()) chance *= 0.5f;
+                }
+                d.expose(p, chance, null);
             }
         }
     }

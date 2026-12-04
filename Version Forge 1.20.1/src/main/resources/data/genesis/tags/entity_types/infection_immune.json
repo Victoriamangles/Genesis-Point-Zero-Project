@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:armor_stand",
+    {
+      "id": "customnpcs:customnpc",
+      "required": false
+    },
+    {
+      "id": "dummmmmmy:target_dummy",
+      "required": false
+    }
+  ]
+}

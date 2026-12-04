@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:desinfector"
+    },
+    "title": {
+      "translate": "advancements.genesis.world.lab.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.world.lab.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "genesis:abandoned_lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:world/root"
+}

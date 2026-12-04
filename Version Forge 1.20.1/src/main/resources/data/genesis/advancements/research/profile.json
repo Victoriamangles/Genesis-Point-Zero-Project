@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:pathogen_profile"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.profile.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.profile.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:pathogen_profile"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/analyser"
+}

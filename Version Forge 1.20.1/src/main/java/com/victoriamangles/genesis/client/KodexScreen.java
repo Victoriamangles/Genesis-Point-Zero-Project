@@ -53,6 +53,7 @@ public class KodexScreen extends Screen {
     protected void init() {
         pages.clear();
         chapters();
+        add(Component.translatable("kodex.genesis.research.title"), ResearchPage.text());
         if (book.equals("dna")) for (IGene g : GenesisRegistries.GENES.values()) gene(g.getId());
         else for (IPathogen p : GenesisRegistries.PATHOGENS.values()) pathogen(p.getId());
         index = Math.max(0, Math.min(index, pages.size() - 1));

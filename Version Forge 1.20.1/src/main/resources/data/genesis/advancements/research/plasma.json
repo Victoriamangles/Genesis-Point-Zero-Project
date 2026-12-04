@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:plasma_clean"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.plasma.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.plasma.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:plasma_clean"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/centrifuge"
+}

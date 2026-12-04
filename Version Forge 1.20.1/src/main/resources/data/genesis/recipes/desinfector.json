@@ -1,25 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "IBI",
-    "GCG",
-    "IRI"
+    "SHS",
+    "GPG",
+    "SCS"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
+    "S": {
+      "item": "genesis:lab_steel_plate"
     },
-    "B": {
-      "item": "minecraft:bucket"
+    "H": {
+      "item": "genesis:hepa_filter"
     },
     "G": {
       "item": "minecraft:glass_pane"
     },
-    "C": {
-      "item": "minecraft:cauldron"
+    "P": {
+      "item": "genesis:micro_pump"
     },
-    "R": {
-      "item": "minecraft:redstone"
+    "C": {
+      "item": "genesis:circuit_board"
     }
   },
   "result": {

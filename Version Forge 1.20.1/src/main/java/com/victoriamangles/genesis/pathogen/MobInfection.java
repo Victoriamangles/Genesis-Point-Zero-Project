@@ -37,7 +37,8 @@ public final class MobInfection {
 
     /** Untote und Golems sind nicht infizierbar. */
     public static boolean infectable(LivingEntity e) {
-        return !(e instanceof Player) && e.isAlive() && e.getMobType() != MobType.UNDEAD && !(e instanceof AbstractGolem);
+        return !(e instanceof Player) && e.isAlive() && e.getMobType() != MobType.UNDEAD && !(e instanceof AbstractGolem)
+                && !e.getType().is(com.victoriamangles.genesislib.GenesisTags.INFECTION_IMMUNE);
     }
 
     private static CompoundTag root(LivingEntity e) {
@@ -91,9 +92,34 @@ public final class MobInfection {
                     return;
                 }
                 if (s.stage >= 3) e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 0, true, false));
+            } else if (lp instanceof DataPathogen data) {
+                if (c == PathogenState.Change.FINAL_EXPIRED && "recover".equals(data.ending())) {
+                    r.remove(id);
+                    continue;
+                }
+                if (c == PathogenState.Change.FINAL_EXPIRED && "lethal".equals(data.ending())) {
+                    e.hurt(ZombieManager.source(e, ZombieManager.INFECTION), Float.MAX_VALUE);
+                    return;
+                }
+                if (s.stage >= 1) {
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 0, true, false));
+                    if (e instanceof Villager) cough(e, data);
+                }
             }
         }
         e.getPersistentData().put(ROOT, r);
+    }
+
+    /** Dorfbewohner stecken einander über die Luft an; Spieler holen sich die Krankheit ebenfalls. */
+    private static void cough(LivingEntity sick, DataPathogen disease) {
+        for (LivingEntity other : sick.level().getEntitiesOfClass(LivingEntity.class, sick.getBoundingBox().inflate(4), o -> o != sick)) {
+            float chance = disease.getInfectionChance(Math.sqrt(sick.distanceToSqr(other)), java.util.List.of()) * 0.1f;
+            if (chance <= 0) continue;
+            if (other instanceof ServerPlayer p) {
+                if (MaskItem.wearsMask(p)) chance *= 1f - GenesisConfig.MASK_REDUCTION.get().floatValue();
+                disease.expose(p, chance, sick);
+            } else if (other instanceof Villager && sick.getRandom().nextFloat() < chance) infect(other, disease, sick);
+        }
     }
 
     /** AI extension (4.5): infected mobs hunt and bite healthy beings. Custom NPCs never infect on their own. */

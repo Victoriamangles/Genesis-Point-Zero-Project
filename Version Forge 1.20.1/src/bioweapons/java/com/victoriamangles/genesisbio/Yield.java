@@ -9,11 +9,11 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class Yield {
 
-    public static final int STEP = 8, CLASSIC = 512, MAX = 1_000_000, NUCLEAR = 256;
-    /** Radius-Faktor bei voller Ladung: 25,6 x 20 = 512 Blöcke. */
-    private static final double MONSTER = 25.6;
+    public static final int STEP = 8, STANDARD = 90, MAX = 1_000_000, NUCLEAR = 256;
+    /** Volle Ladung sprengt so viel mal weiter als die Standardladung. */
+    private static final double MONSTER_TIMES = 2.5;
     /** Bis zu dieser Ladung je Rakete addieren sich die Raketen einer Punktsalve. */
-    public static final int COMBINE_LIMIT = 1_000;
+    public static final int COMBINE_LIMIT = STANDARD;
     private static final String KEY = "gpz_powder";
 
     private Yield() {}
@@ -23,12 +23,12 @@ public final class Yield {
         return steps <= 1 ? 1 : 1 + (steps - 1) * 9.0 / 7.0;
     }
 
-    /** Bis 512 mit der dritten Wurzel; darüber gleichmäßig (logarithmisch) bis zum Monsterradius. */
+    /** Bis zur Standardladung mit der dritten Wurzel; darüber logarithmisch bis zum Zweieinhalbfachen davon. */
     public static float radiusFactor(int powder) {
-        if (powder <= CLASSIC) return (float) Math.cbrt(strength(powder));
-        double base = Math.cbrt(strength(CLASSIC));
-        double t = Math.log((double) Math.min(powder, MAX) / CLASSIC) / Math.log((double) MAX / CLASSIC);
-        return (float) (base + (MONSTER - base) * t);
+        if (powder <= STANDARD) return (float) Math.cbrt(strength(powder));
+        double base = Math.cbrt(strength(STANDARD));
+        double t = Math.log((double) Math.min(powder, MAX) / STANDARD) / Math.log((double) MAX / STANDARD);
+        return (float) (base * (1 + (MONSTER_TIMES - 1) * t));
     }
 
     /** Dicke der Rakete: 0 normal, 1 ab 64, 2 ab 4096, 3 ab 100.000 Pulver. */

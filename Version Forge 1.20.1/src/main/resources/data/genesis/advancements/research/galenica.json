@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:galenica_table"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.galenica.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.galenica.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:galenica_table"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/steel"
+}

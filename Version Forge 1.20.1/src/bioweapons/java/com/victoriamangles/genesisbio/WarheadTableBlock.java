@@ -34,7 +34,7 @@ public class WarheadTableBlock extends HorizontalDirectionalBlock implements Ent
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 20);
     /** 0 leer, 1 Hülle, 2 TNT, 3 Pulver, 4 Stahl, 5 Kampfstoff, 6 fertig, 7 Granatenhülle. */
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 7);
-    public static final IntegerProperty AGENT = IntegerProperty.create("agent", 0, 3);
+    public static final IntegerProperty AGENT = IntegerProperty.create("agent", 0, 6);
     /** Montage läuft: die Arme arbeiten schnell. */
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty WORKING =
             net.minecraft.world.level.block.state.properties.BooleanProperty.create("working");

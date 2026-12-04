@@ -41,21 +41,18 @@ public class LaunchStationBlock extends BaseEntityBlock {
     public static final IntegerProperty CELL = IntegerProperty.create("cell", 0,
             SiloLayout.WIDTH * SiloLayout.DEPTH * SiloLayout.HEIGHT - 1);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    /** Rakete in der Anlage: 0 keine, sonst die Sorte (siehe {@link BioRocket#agentOf}). */
-    public static final IntegerProperty AGENT = IntegerProperty.create("agent", 0, 12);
-
     /** 0 = Einzelanlage, sonst Teil eines Großsilos: 1 + Seitenwand + 2 * Stirnwand + 4 * Tor. */
     public static final IntegerProperty MERGE = IntegerProperty.create("merge", 0, 8);
 
     public LaunchStationBlock(Properties p) {
         super(p);
         registerDefaultState(stateDefinition.any().setValue(CELL, SiloLayout.TERMINAL)
-                .setValue(FACING, Direction.NORTH).setValue(AGENT, 0).setValue(MERGE, 0));
+                .setValue(FACING, Direction.NORTH).setValue(MERGE, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(CELL, FACING, AGENT, MERGE);
+        builder.add(CELL, FACING, MERGE);
     }
 
     private static Rotation rotation(Direction facing) {

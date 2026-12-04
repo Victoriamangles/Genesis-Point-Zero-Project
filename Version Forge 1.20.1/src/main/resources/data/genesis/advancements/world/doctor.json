@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:medkit_normal"
+    },
+    "title": {
+      "translate": "advancements.genesis.world.doctor.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.world.doctor.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "genesis:world/root"
+}

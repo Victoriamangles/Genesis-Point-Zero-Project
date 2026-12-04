@@ -17,7 +17,7 @@ public final class GenesisIds {
     private GenesisIds() {}
 
     /** Thematische Gruppe im Creative Tab (Reihenfolge = Anzeige-Reihenfolge). */
-    public enum Group { MEDICAL, PROTECTION, PLASMA, DNA, GENE, BIOAGENT, MACHINE }
+    public enum Group { MEDICAL, PROTECTION, PLASMA, DNA, GENE, BIOAGENT, COMPONENT, MACHINE }
 
     /**
      * Ein Eintrag der Registry.
@@ -49,6 +49,17 @@ public final class GenesisIds {
         new Entry("sterile_fabric", Group.MEDICAL, 64, "Sterile Fabric", "Sterile Fabric"),
         new Entry("genesis_kodex_pathogen", Group.MEDICAL, 1, "Genesis Kodex: Erreger", "Genesis Codex: Pathogens"),
         new Entry("genesis_kodex_dna", Group.DNA, 1, "Genesis Kodex: DNA", "Genesis Codex: DNA"),
+        new Entry("lab_steel_plate", Group.COMPONENT, 64, "Laborstahlplatte", "Lab Steel Plate"),
+        new Entry("sterile_glass", Group.COMPONENT, 64, "Sterilglas", "Sterile Glass"),
+        new Entry("circuit_board", Group.COMPONENT, 64, "Steuerplatine", "Control Board"),
+        new Entry("micro_pump", Group.COMPONENT, 64, "Mikropumpe", "Micro Pump"),
+        new Entry("hepa_filter", Group.COMPONENT, 64, "HEPA-Filter", "HEPA Filter"),
+        new Entry("sensor_module", Group.COMPONENT, 64, "Sensormodul", "Sensor Module"),
+        new Entry("rapid_test", Group.MEDICAL, 16, "Schnelltest", "Rapid Test"),
+        new Entry("diagnostic_scanner", Group.MEDICAL, 1, "Diagnose-Scanner", "Diagnostic Scanner"),
+        new Entry("insect_repellent", Group.MEDICAL, 16, "Insektenschutzmittel", "Insect Repellent"),
+        new Entry("vaccine_viral", Group.MEDICAL, 16, "Virus-Impfstoff (Mehrfach)", "Combined Viral Vaccine"),
+        new Entry("vaccine_bacterial", Group.MEDICAL, 16, "Bakterien-Impfstoff (Mehrfach)", "Combined Bacterial Vaccine"),
         // --- Schutzausrüstung (Rüstungsverhalten folgt in Phase 2, jetzt als Platzhalter-Items) ---
         new Entry("mask", Group.PROTECTION, 1, "Schutzmaske", "Face Mask"),
         new Entry("bioseal_helmet", Group.PROTECTION, 1, "BioSeal Helm", "BioSeal Helmet"),
@@ -103,6 +114,12 @@ public final class GenesisIds {
         new Entry("bioagent_arrow_corona", Group.BIOAGENT, 16, "Kampfstoff-Pfeil (Corona)", "Bioagent Arrow (Corona)"),
         new Entry("bioagent_grenade_corona", Group.BIOAGENT, 16, "Kampfstoff-Granate (Corona)", "Bioagent Grenade (Corona)"),
         new Entry("bioagent_rpg_corona", Group.BIOAGENT, 16, "Kampfstoff-RPG (Corona)", "Bioagent RPG (Corona)"),
+        new Entry("bioagent_grenade_spore", Group.BIOAGENT, 16, "Kampfstoff-Granate (Sporenfieber)", "Bioagent Grenade (Spore Fever)"),
+        new Entry("bioagent_rpg_spore", Group.BIOAGENT, 16, "Kampfstoff-RPG (Sporenfieber)", "Bioagent RPG (Spore Fever)"),
+        new Entry("bioagent_grenade_frost", Group.BIOAGENT, 16, "Kampfstoff-Granate (Frostfäule)", "Bioagent Grenade (Frost Blight)"),
+        new Entry("bioagent_rpg_frost", Group.BIOAGENT, 16, "Kampfstoff-RPG (Frostfäule)", "Bioagent RPG (Frost Blight)"),
+        new Entry("bioagent_grenade_ender", Group.BIOAGENT, 16, "Kampfstoff-Granate (Ender-Resonanz)", "Bioagent Grenade (Ender Resonance)"),
+        new Entry("bioagent_rpg_ender", Group.BIOAGENT, 16, "Kampfstoff-RPG (Ender-Resonanz)", "Bioagent RPG (Ender Resonance)"),
         new Entry("bioagent_casing_arrow", Group.BIOAGENT, 64, "Pfeil-Hülle (leer)", "Empty Arrow Casing"),
         new Entry("bioagent_casing_grenade", Group.BIOAGENT, 64, "Granaten-Hülle (leer)", "Empty Grenade Casing"),
         new Entry("bioagent_casing_rpg", Group.BIOAGENT, 16, "RPG-Munition (leer)", "Empty RPG Casing"),

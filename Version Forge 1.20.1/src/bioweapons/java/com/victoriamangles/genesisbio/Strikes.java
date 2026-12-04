@@ -38,7 +38,7 @@ public class Strikes extends SavedData {
 
     private static final int BLOCKS_PER_TICK = 12000;
     /** Ab diesem Radius: flache Mulde statt Kugel, sonst wären es Milliarden Blöcke. */
-    private static final int BOWL = 96;
+    private static final int BOWL = 64;
     private static final int MIN_ZONE_TICKS = 20 * 60;
     /** Härtere Blöcke (Obsidian, Grundgestein ...) halten stand. */
     private static final float RESIST_LIMIT = 600f;
@@ -76,14 +76,19 @@ public class Strikes extends SavedData {
         return level.getDataStorage().computeIfAbsent(Strikes::load, Strikes::new, "gpz_bioweapons_strikes");
     }
 
+    /** Härtester Deckel, auch für Salven: größer als die volle Einzelladung wird nichts. */
+    private static int maxRadius() {
+        return (int) Math.min(BioweaponsConfig.MAX_BLAST.get(), Math.round(Salvo.baseRadius() * Yield.radiusFactor(Yield.MAX)));
+    }
+
     public static void impact(ServerLevel level, Vec3 pos, String pathogen, @Nullable UUID owner, @Nullable Entity rocket, float power) {
         double strength = BioweaponsConfig.STRENGTH.get();
-        int radius = (int) Math.min(BioweaponsConfig.MAX_BLAST.get(), Math.round(Salvo.baseRadius() * power));
+        int radius = (int) Math.min(maxRadius(), Math.round(Salvo.baseRadius() * power));
         Strikes data = get(level);
 
         BlockPos hit = BlockPos.containing(pos);
         if (data.expected.removeIf(e -> Math.abs(e[0] - hit.getX()) <= 4 && Math.abs(e[1] - hit.getZ()) <= 4)) {
-            if (data.mushrooms.size() < 3) data.mushrooms.add(new Mushroom(pos, Math.max(1, Math.min(6, radius / 60.0))));
+            if (data.mushrooms.size() < 3) data.mushrooms.add(new Mushroom(pos, Math.max(1.5, Math.min(2.7, radius / 45.0))));
         }
         // dicht beieinander liegende Einschläge einer Salve: ein Krater und eine Zone je Erreger genügen
         double near = Math.max(9, radius * radius * 0.16);
@@ -116,6 +121,8 @@ public class Strikes extends SavedData {
             data.lastBlast = now;
             // Monsterladungen schleudern zehnmal so weit, wie sie Schaden anrichten
             hurt(level, pos, radius * 1.5, radius * (radius > BOWL ? 15.0 : 1.5), (float) (strength * 14 * power), rocket);
+        } else {
+            data.lastBlast = now; // Nachzügler derselben Salve verlängern das Fenster
         }
         // viele Einschläge kurz nacheinander: Effekte nur für die ersten
         if (level.getGameTime() - data.lastEffects >= 3) {
@@ -149,8 +156,7 @@ public class Strikes extends SavedData {
         burst(level, ParticleTypes.FLAME, pos, 900, radius * 0.35, 0.35);
         burst(level, ParticleTypes.LAVA, pos, 150, radius * 0.3, 0);
         burst(level, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, pos.add(0, radius * 0.3, 0), 350, radius * 0.4, 0.06);
-        level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 12f, 0.5f);
-        level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.BLOCKS, 10f, 0.6f);
+        RocketSounds.play(level, pos, RocketSounds.BLAST, 12f, 14);
     }
 
     /** Partikel auch für weit entfernte Spieler. */
@@ -288,13 +294,14 @@ public class Strikes extends SavedData {
             c.centre = BlockPos.of(n.getLong("pos"));
             c.radius = n.getInt("radius");
             c.layer = n.getInt("layer");
-            data.craters.add(c);
+            // übergroße Krater aus älteren Versionen werden nicht weiter abgetragen
+            if (c.radius <= maxRadius()) data.craters.add(c);
         }
         for (Tag t : tag.getList("zones", Tag.TAG_COMPOUND)) {
             CompoundTag n = (CompoundTag) t;
             Zone z = new Zone();
             z.centre = new Vec3(n.getDouble("x"), n.getDouble("y"), n.getDouble("z"));
-            z.radius = n.getDouble("radius");
+            z.radius = Math.min(n.getDouble("radius"), maxRadius() * 1.25);
             z.pathogen = n.getString("pathogen");
             z.owner = n.hasUUID("owner") ? n.getUUID("owner") : null;
             z.ticks = n.getInt("ticks");

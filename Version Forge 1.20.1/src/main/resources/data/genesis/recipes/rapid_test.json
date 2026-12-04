@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "F": {
+      "item": "genesis:sterile_fabric"
+    }
+  },
+  "result": {
+    "item": "genesis:rapid_test",
+    "count": 4
+  }
+}

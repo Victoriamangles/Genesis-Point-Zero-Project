@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:diagnostic_scanner"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.scanner.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.scanner.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:diagnostic_scanner"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/diagnosis"
+}

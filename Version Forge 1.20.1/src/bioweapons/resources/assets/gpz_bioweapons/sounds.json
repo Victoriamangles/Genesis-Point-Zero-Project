@@ -1,0 +1,26 @@
+{
+ "rocket_ignite": {
+  "subtitle": "subtitles.gpz_bioweapons.rocket_ignite",
+  "sounds": [
+   "gpz_bioweapons:rocket_ignite"
+  ]
+ },
+ "rocket_boost": {
+  "subtitle": "subtitles.gpz_bioweapons.rocket_boost",
+  "sounds": [
+   "gpz_bioweapons:rocket_boost"
+  ]
+ },
+ "blast": {
+  "subtitle": "subtitles.gpz_bioweapons.blast",
+  "sounds": [
+   "gpz_bioweapons:blast"
+  ]
+ },
+ "blast_rumble": {
+  "subtitle": "subtitles.gpz_bioweapons.blast_rumble",
+  "sounds": [
+   "gpz_bioweapons:blast_rumble"
+  ]
+ }
+}

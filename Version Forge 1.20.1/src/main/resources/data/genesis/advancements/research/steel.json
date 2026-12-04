@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:lab_steel_plate"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.steel.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.steel.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:lab_steel_plate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/root"
+}

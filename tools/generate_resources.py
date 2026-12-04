@@ -19,11 +19,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "core/src/main/java/com/victoriamangles/genesis/core/GenesisIds.java"
 NS = "genesis"
-VERSIONS = {"1.20.1": ROOT / "Version Forge 1.20.1/src/main/resources",
-            "26.3": ROOT / "Version Forge 26.3/src/main/resources"}
+VERSIONS = {"1.20.1": ROOT / "forge-1.20.1/src/main/resources",
+            "26.3": ROOT / "forge-26.3/src/main/resources"}
 
 # Platzhalterfarben je Gruppe (Erreger-Farben laut Design: Herpes lila, Zombie grün, Corona orange)
-COLORS = {"MEDICAL": (220, 220, 230), "PROTECTION": (240, 240, 240), "PLASMA": (245, 230, 163),
+COLORS = {"COMPONENT": (150, 160, 175), "MEDICAL": (220, 220, 230), "PROTECTION": (240, 240, 240), "PLASMA": (245, 230, 163),
           "DNA": (212, 160, 0), "GENE": (90, 200, 220), "BIOAGENT": (200, 60, 60), "MACHINE": (60, 64, 70)}
 SPECIAL = {"herpes": (150, 70, 200), "zombie": (70, 170, 60), "corona": (240, 140, 30),
            "plasma_infected": (200, 160, 80), "plasma_viral_high": (61, 10, 10),
@@ -192,6 +192,10 @@ CRAFTING = {
 }
 
 
+# 0.3: Bauteile und Labor-Reihenfolge (ersetzt die Rezepte oben)
+CRAFTING.update({'lab_steel_plate': (4, ['III', 'ICI', 'III'], {'I': 'iron_ingot', 'C': 'charcoal'}), 'sterile_glass': (4, [' G ', 'GSG', ' G '], {'G': 'glass', 'S': 'genesis:soap'}), 'circuit_board': (2, ['GRG', 'PPP'], {'G': 'gold_nugget', 'R': 'redstone', 'P': 'genesis:lab_steel_plate'}), 'micro_pump': (1, [' P ', 'ICI', ' R '], {'P': 'piston', 'I': 'genesis:lab_steel_plate', 'C': 'copper_ingot', 'R': 'redstone'}), 'hepa_filter': (2, ['SFS', 'SCS', 'SFS'], {'S': 'genesis:lab_steel_plate', 'F': 'genesis:sterile_fabric', 'C': 'charcoal'}), 'sensor_module': (1, [' G ', 'QCQ', ' R '], {'G': 'glass_pane', 'Q': 'quartz', 'C': 'genesis:circuit_board', 'R': 'redstone'}), 'rapid_test': (4, ['PFP'], {'P': 'paper', 'F': 'genesis:sterile_fabric'}), 'diagnostic_scanner': (1, ['SGS', 'SNS', 'SCS'], {'S': 'genesis:lab_steel_plate', 'G': 'glass_pane', 'N': 'genesis:sensor_module', 'C': 'genesis:circuit_board'}), 'galenica_table': (1, ['GBG', 'PPP', 'S S'], {'G': 'glass_pane', 'B': 'brewing_stand', 'P': 'smooth_stone', 'S': 'genesis:lab_steel_plate'}), 'centrifuge': (1, ['SGS', 'RCR', 'SSS'], {'S': 'genesis:lab_steel_plate', 'G': 'glass_pane', 'R': 'redstone', 'C': 'compass'}), 'incubator': (1, ['SGS', 'GFG', 'SCS'], {'S': 'genesis:lab_steel_plate', 'G': 'genesis:sterile_glass', 'F': 'furnace', 'C': 'genesis:circuit_board'}), 'desinfector': (1, ['SHS', 'GPG', 'SCS'], {'S': 'genesis:lab_steel_plate', 'H': 'genesis:hepa_filter', 'G': 'glass_pane', 'P': 'genesis:micro_pump', 'C': 'genesis:circuit_board'}), 'dna_analyser': (1, ['SGS', 'NDN', 'SCS'], {'S': 'genesis:lab_steel_plate', 'G': 'genesis:sterile_glass', 'N': 'genesis:sensor_module', 'D': 'diamond', 'C': 'genesis:circuit_board'}), 'dna_breeder': (1, ['SGS', 'PNP', 'DCD'], {'S': 'genesis:lab_steel_plate', 'G': 'genesis:sterile_glass', 'P': 'genesis:micro_pump', 'N': 'genesis:sensor_module', 'D': 'diamond', 'C': 'cauldron'})})
+
+
 # Machine recipes for the JEI display: (machine, inputs, output, temperature or None)
 def jei_rows():
     G = lambda n: f"genesis:{n}"
@@ -247,7 +251,8 @@ def custom_model(path):
     if not path.exists():
         return False
     try:
-        return "elements" in json.loads(path.read_text(encoding="utf-8"))
+        model = json.loads(path.read_text(encoding="utf-8"))
+        return "elements" in model or "loader" in model
     except ValueError:
         return True
 

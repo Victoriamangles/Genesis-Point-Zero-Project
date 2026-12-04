@@ -155,11 +155,14 @@ public final class GenesisMod {
             case "plasmid_syringe_purge" -> new GenePurgeItem(props.stacksTo(e.maxStack()));
             case "syringe_empty" -> new SyringeItem(props.stacksTo(e.maxStack()));
             case "thermometer" -> new ThermometerItem(props.stacksTo(e.maxStack()));
+            case "insect_repellent", "vaccine_viral", "vaccine_bacterial" -> new com.victoriamangles.genesis.pathogen.PreventionItem(props.stacksTo(e.maxStack()), e.id());
+            case "rapid_test" -> new com.victoriamangles.genesis.pathogen.DiagnosticItem(props.stacksTo(e.maxStack()), false);
+            case "diagnostic_scanner" -> new com.victoriamangles.genesis.pathogen.DiagnosticItem(props.stacksTo(1), true);
             case "mask" -> new MaskItem(props); // Haltbarkeit = Tragezeit, daher kein stacksTo
-            case "bioseal_helmet" -> new net.minecraft.world.item.ArmorItem(com.victoriamangles.genesis.pathogen.BioSeal.MATERIAL, net.minecraft.world.item.ArmorItem.Type.HELMET, props);
-            case "bioseal_chest" -> new net.minecraft.world.item.ArmorItem(com.victoriamangles.genesis.pathogen.BioSeal.MATERIAL, net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, props);
-            case "bioseal_legs" -> new net.minecraft.world.item.ArmorItem(com.victoriamangles.genesis.pathogen.BioSeal.MATERIAL, net.minecraft.world.item.ArmorItem.Type.LEGGINGS, props);
-            case "bioseal_boots" -> new net.minecraft.world.item.ArmorItem(com.victoriamangles.genesis.pathogen.BioSeal.MATERIAL, net.minecraft.world.item.ArmorItem.Type.BOOTS, props);
+            case "bioseal_helmet" -> new com.victoriamangles.genesis.pathogen.BioSealArmorItem(net.minecraft.world.item.ArmorItem.Type.HELMET, props);
+            case "bioseal_chest" -> new com.victoriamangles.genesis.pathogen.BioSealArmorItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, props);
+            case "bioseal_legs" -> new com.victoriamangles.genesis.pathogen.BioSealArmorItem(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, props);
+            case "bioseal_boots" -> new com.victoriamangles.genesis.pathogen.BioSealArmorItem(net.minecraft.world.item.ArmorItem.Type.BOOTS, props);
             // Curios-Teile (Slots hands/head per Daten-Tag); Haltbarkeit 210, Reparatur am Amboss mit Sterile Fabric
             case "bioseal_gloves", "bioseal_filter" -> new Item(props.durability(com.victoriamangles.genesis.core.BioSealRules.DURABILITY)) {
                 @Override public boolean isValidRepairItem(net.minecraft.world.item.ItemStack s, net.minecraft.world.item.ItemStack r) {
@@ -173,6 +176,8 @@ public final class GenesisMod {
     public GenesisMod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
         BLOCKS.register(modBus);
+        com.victoriamangles.genesis.world.Doctor.register(modBus);
+        MinecraftForge.EVENT_BUS.register(com.victoriamangles.genesis.world.Outbreaks.class);
         EFFECTS.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);

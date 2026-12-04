@@ -8,7 +8,7 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public record StatusPacket(BlockPos pos, int cols, int rows, int energy, int capacity, int mode, int reach, int autofuel, int fuel, byte[] cells) {
+public record StatusPacket(BlockPos pos, int cols, int rows, int energy, int capacity, int mode, int reach, int autofuel, int fuel, boolean together, byte[] cells) {
 
     void write(FriendlyByteBuf buf) {
         buf.writeBlockPos(pos);
@@ -20,12 +20,13 @@ public record StatusPacket(BlockPos pos, int cols, int rows, int energy, int cap
         buf.writeVarInt(reach);
         buf.writeVarInt(autofuel);
         buf.writeVarInt(fuel);
+        buf.writeBoolean(together);
         buf.writeByteArray(cells);
     }
 
     static StatusPacket read(FriendlyByteBuf buf) {
         return new StatusPacket(buf.readBlockPos(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
-                buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readByteArray(SiloGroup.MAX_SIDE * SiloGroup.MAX_SIDE));
+                buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readByteArray(SiloGroup.MAX_SIDE * SiloGroup.MAX_SIDE));
     }
 
     void handle(Supplier<NetworkEvent.Context> context) {

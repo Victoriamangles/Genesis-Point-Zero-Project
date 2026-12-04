@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:syringe_empty"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.root.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.root.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:syringe_empty"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@ import com.victoriamangles.genesis.core.GenesisIds;
 import com.victoriamangles.genesis.lab.SampleData;
 import com.victoriamangles.genesis.player.GenesisPlayerData;
 import com.victoriamangles.genesis.player.PlayerDataEvents;
+import com.victoriamangles.genesislib.GenesisTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -103,6 +104,15 @@ public final class BioSeal {
         for (int i = 0; i < 4; i++) f[i] = fraction(player.getItemBySlot(SLOTS[i]), BioSealRules.ARMOR.get(i));
         if (c) for (int i = 0; i < 2; i++) f[4 + i] = fraction(curio(player, BioSealRules.CURIOS.get(i)), BioSealRules.CURIOS.get(i));
         d.biosealIntegrity = BioSealRules.integrity(f, BioSealRules.requiredParts(c));
+        if (foreignSuit(player)) d.biosealIntegrity = 1f;
+    }
+
+    /** Kompletter Schutzanzug einer anderen Mod (Tags {@code genesis:hazmat/...}). */
+    private static boolean foreignSuit(LivingEntity e) {
+        return e.getItemBySlot(EquipmentSlot.HEAD).is(GenesisTags.HAZMAT_HEAD)
+                && e.getItemBySlot(EquipmentSlot.CHEST).is(GenesisTags.HAZMAT_CHEST)
+                && e.getItemBySlot(EquipmentSlot.LEGS).is(GenesisTags.HAZMAT_LEGS)
+                && e.getItemBySlot(EquipmentSlot.FEET).is(GenesisTags.HAZMAT_FEET);
     }
 
     public static float integrity(Player player) {
@@ -117,6 +127,7 @@ public final class BioSeal {
 
     /** Sichere Blutabnahme: Handschuhe (mit Curios) bzw. Torso (ohne Curios, Handschuh-Funktion eingebaut). */
     public static boolean handsProtected(Player player) {
+        if (foreignSuit(player)) return true;
         return curiosLoaded() ? fraction(curio(player, "bioseal_gloves"), "bioseal_gloves") > 0
                 : fraction(player.getItemBySlot(EquipmentSlot.CHEST), "bioseal_chest") > 0;
     }

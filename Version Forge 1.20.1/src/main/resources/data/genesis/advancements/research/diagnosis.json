@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:rapid_test"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.diagnosis.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.diagnosis.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:rapid_test"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/steel"
+}

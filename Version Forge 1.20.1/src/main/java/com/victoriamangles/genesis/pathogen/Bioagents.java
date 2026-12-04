@@ -157,6 +157,10 @@ public final class Bioagents {
     /** Ansteckung durch einen Kampfstoff (Superviren-Regel des BioSeal-Anzugs). */
     public static void infect(LivingEntity target, String pathogen, Entity source, float chance) {
         IPathogen p = GenesisRegistries.pathogen(pathogen);
+        if (p instanceof DataPathogen data && !(target instanceof ServerPlayer)) {
+            if (target.getRandom().nextFloat() < chance) data.afflict(target);
+            return;
+        }
         if (!(p instanceof LaunchPathogen lp)) {
             if (p != null) p.exposeByBioagent(target, source, chance);
             return;

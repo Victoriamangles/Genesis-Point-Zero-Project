@@ -118,7 +118,7 @@ public class LaunchStationBlockEntity extends BlockEntity {
     }
 
     /** @param combined true = {@code power} enthält die Ladung schon (summierte Salve) */
-    public Result launch(int aimX, int aimZ, int x, int z, UUID owner, float power, boolean combined) {
+    public Result launch(int aimX, int aimZ, int x, int z, UUID owner, float power, boolean combined, int wait) {
         if (!(level instanceof ServerLevel server)) return Result.WAIT;
         ItemStack warhead = items.getItem(WARHEAD);
         if (!isWarhead(warhead)) return Result.NO_ROCKET;
@@ -146,13 +146,12 @@ public class LaunchStationBlockEntity extends BlockEntity {
             // nahes Ziel: sichtbar im Bogen hinfliegen; der Zielchunk wird für die Bodenhöhe geladen
             server.getChunk(x >> 4, z >> 4);
             int ground = server.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
-            server.addFreshEntity(BioRocket.arc(server, nozzle, new Vec3(x + 0.5, ground, z + 0.5), pathogen, owner).power(power).fat(Yield.fat(powder)));
+            server.addFreshEntity(BioRocket.arc(server, nozzle, new Vec3(x + 0.5, ground, z + 0.5), pathogen, owner).power(power).fat(Yield.fat(powder)).wait(wait));
         } else {
             // weites Ziel: steigen, verschwinden, über dem Ziel herabstürzen
-            Flights.get(server).add(x, z, pathogen, owner, 100 + (int) (distance / 2), power);
-            server.addFreshEntity(BioRocket.ascending(server, nozzle.x, nozzle.y, nozzle.z, BioRocket.agentOf(pathogen)).fat(Yield.fat(powder)));
+            Flights.get(server).add(x, z, pathogen, owner, 100 + (int) (distance / 2) + wait + FlightPath.LIFT_TICKS, power);
+            server.addFreshEntity(BioRocket.ascending(server, nozzle.x, nozzle.y, nozzle.z, BioRocket.agentOf(pathogen)).fat(Yield.fat(powder)).wait(wait));
         }
-        server.playSound(null, worldPosition, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.BLOCKS, 3f, 0.5f);
         return Result.LAUNCHED;
     }
 
@@ -161,18 +160,44 @@ public class LaunchStationBlockEntity extends BlockEntity {
         ItemStack warhead = items.getItem(WARHEAD);
         WarheadPayload payload = GenesisRegistries.payloadByRocket(warhead);
         // 1..3 Sorte, je Dickenstufe um 3 versetzt
-        int agent = payload == null ? 0 : BioRocket.agentOf(payload.key()) + 3 * Yield.fat(Yield.powder(warhead));
-        if (level != null && getBlockState().getValue(LaunchStationBlock.AGENT) != agent) showRocket(agent);
+        int agent = payload == null ? 0 : BioRocket.agentOf(payload.key()) + BioRocket.AGENTS.length * Yield.fat(Yield.powder(warhead));
+        if (level != null && shown != agent) showRocket(agent);
     }
 
-    /** Zeigt oder versteckt die Rakete in der Anlage. */
+    /** Welche Rakete in der Anlage steht (0 keine); der Client zeichnet sie. */
+    private int shown;
+
+    public int shown() { return shown; }
+
     private void showRocket(int agent) {
-        var facing = getBlockState().getValue(LaunchStationBlock.FACING);
-        for (int cell : SiloLayout.CELLS) {
-            BlockPos at = worldPosition.offset(LaunchStationBlock.offset(cell, facing));
-            BlockState part = level.getBlockState(at);
-            if (part.is(BioweaponsMod.STATION.get())) level.setBlock(at, part.setValue(LaunchStationBlock.AGENT, agent), 2);
-        }
+        shown = agent;
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("shown", shown);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) { shown = tag.getInt("shown"); }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection connection,
+                             net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) handleUpdateTag(packet.getTag());
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition).inflate(6, 8, 6);
     }
 
     @Override

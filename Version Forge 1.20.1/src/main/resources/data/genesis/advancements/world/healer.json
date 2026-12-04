@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:antiviral"
+    },
+    "title": {
+      "translate": "advancements.genesis.world.healer.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.world.healer.desc"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "genesis:world/doctor"
+}

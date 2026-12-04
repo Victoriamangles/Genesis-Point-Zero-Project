@@ -84,7 +84,7 @@ public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(font, "CENTRIFUGE CONTROL v0.1 | GENESIS POINT ZERO SYSTEMS", 8, 6, NEON, false);
+        LabGui.header(g, font, "centrifuge", menu.progress(), CentrifugeCore.DURATION);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
         float t = menu.temp();
         boolean off = Math.abs(t - menu.target()) > CentrifugeCore.TOLERANCE;
@@ -115,6 +115,8 @@ public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
         renderBackground(g);
         super.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
+        LabGui.tooltips(g, font, "centrifuge", mx - leftPos, my - topPos, mx, my,
+                menu.energy(), CentrifugeCore.CAPACITY, menu.progress(), CentrifugeCore.DURATION, true);
     }
 }
 

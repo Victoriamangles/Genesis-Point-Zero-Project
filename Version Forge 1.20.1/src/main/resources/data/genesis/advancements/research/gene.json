@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "genesis:plasmid_syringe_filled"
+    },
+    "title": {
+      "translate": "advancements.genesis.research.gene.title"
+    },
+    "description": {
+      "translate": "advancements.genesis.research.gene.desc"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "genesis:plasmid_syringe_filled"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "genesis:research/breeder"
+}
