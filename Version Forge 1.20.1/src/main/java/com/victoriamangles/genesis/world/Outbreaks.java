@@ -2,6 +2,9 @@ package com.victoriamangles.genesis.world;
 
 import com.victoriamangles.genesis.GenesisConfig;
 import com.victoriamangles.genesis.core.GenesisIds;
+import com.victoriamangles.genesis.pathogen.DiagnosticItem;
+import com.victoriamangles.genesis.pathogen.ThermometerItem;
+import net.minecraft.world.entity.LivingEntity;
 import com.victoriamangles.genesis.pathogen.MobInfection;
 import com.victoriamangles.genesis.pathogen.PathogenManager;
 import com.victoriamangles.genesislib.GenesisRegistries;
@@ -62,6 +65,16 @@ public final class Outbreaks {
             event.setCanceled(true);
             return;
         }
+    }
+
+    /** Messgeräte gehen vor: sonst öffnet sich erst das Handelsfenster, oder das Tier setzt sich bzw. wird geritten. */
+    @SubscribeEvent
+    public static void examine(PlayerInteractEvent.EntityInteract event) {
+        ItemStack stack = event.getItemStack();
+        if (!(event.getTarget() instanceof LivingEntity target) || !(stack.getItem() instanceof ThermometerItem || stack.getItem() instanceof DiagnosticItem)) return;
+        stack.getItem().interactLivingEntity(stack, event.getEntity(), target, event.getHand());
+        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+        event.setCanceled(true);
     }
 
     @SubscribeEvent
