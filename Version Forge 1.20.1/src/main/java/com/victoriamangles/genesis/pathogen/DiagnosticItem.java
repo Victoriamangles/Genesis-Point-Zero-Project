@@ -65,7 +65,7 @@ public class DiagnosticItem extends Item {
         Map<String, Integer> found = findings(target);
         if (scanner) {
             user.sendSystemMessage(Component.translatable("message.genesis.scan.head", target.getDisplayName()).withStyle(ChatFormatting.AQUA));
-            if (target instanceof ServerPlayer p) user.sendSystemMessage(Component.translatable("message.genesis.thermometer", p.getDisplayName(), ThermometerItem.reading(p)));
+            user.sendSystemMessage(Component.translatable("message.genesis.thermometer", target.getDisplayName(), ThermometerItem.reading(target)));
             if (found.isEmpty()) user.sendSystemMessage(Component.translatable("message.genesis.scan.clean").withStyle(ChatFormatting.GREEN));
             found.forEach((id, stage) -> {
                 Component name = Component.translatable("pathogen." + id.replace(':', '.'));

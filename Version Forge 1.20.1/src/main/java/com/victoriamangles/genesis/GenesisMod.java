@@ -95,6 +95,8 @@ public final class GenesisMod {
                 BlockBehaviour.Properties p = BlockBehaviour.Properties.of()
                         .mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion() /* eigene Modelle, keine vollen Würfel */;
                 if (e.id().equals("centrifuge")) return new CentrifugeBlock(p);
+                if (e.id().equals("vaccine_fridge")) return new com.victoriamangles.genesis.machine.VaccineFridgeBlock(p);
+                if (e.id().equals("microscope") || e.id().equals("hospital_bed")) return new com.victoriamangles.genesis.machine.WardBlock(p, e.id());
                 LabRecipes.Machine m = LabRecipes.Machine.byId(e.id());
                 return m != null ? new LabMachineBlock(p, m) : new Block(p);
             });
@@ -115,6 +117,8 @@ public final class GenesisMod {
     public static final RegistryObject<BlockEntityType<LabMachineBlockEntity>> LAB_MACHINE_BE = BLOCK_ENTITIES.register("lab_machine",
             () -> BlockEntityType.Builder.of(LabMachineBlockEntity::new, java.util.Arrays.stream(LabRecipes.Machine.values())
                     .filter(m -> BLOCK_MAP.containsKey(m.id)).map(m -> BLOCK_MAP.get(m.id).get()).toArray(Block[]::new)).build(null));
+    public static final RegistryObject<BlockEntityType<com.victoriamangles.genesis.machine.VaccineFridgeBlockEntity>> VACCINE_FRIDGE_BE = BLOCK_ENTITIES.register("vaccine_fridge",
+            () -> BlockEntityType.Builder.of(com.victoriamangles.genesis.machine.VaccineFridgeBlockEntity::new, BLOCK_MAP.get("vaccine_fridge").get()).build(null));
     public static final RegistryObject<MenuType<LabMachineMenu>> LAB_MACHINE_MENU = MENUS.register("lab_machine",
             () -> IForgeMenuType.create(LabMachineMenu::new));
 

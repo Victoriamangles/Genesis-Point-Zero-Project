@@ -476,5 +476,13 @@
   "message.genesis.prevention.wound_antiseptic": "Wounds are protected for 10 minutes.",
   "message.genesis.prevention.water_filter": "Water cannot infect you for 10 minutes.",
   "message.genesis.prevention.post_exposure": "Vaccinated in time: the disease is prevented.",
-  "message.genesis.antibiotic_misuse": "Antibiotics do not help here. Needless use breeds resistance."
+  "message.genesis.antibiotic_misuse": "Antibiotics do not help here. Needless use breeds resistance.",
+  "block.genesis.microscope": "Microscope",
+  "block.genesis.hospital_bed": "Hospital Bed",
+  "block.genesis.vaccine_fridge": "Vaccine Fridge",
+  "message.genesis.bed.rest": "You rest. Care eases symptoms but does not cure.",
+  "message.genesis.microscope.need_sample": "Hold a blood sample.",
+  "message.genesis.microscope.clean": "No pathogens visible.",
+  "message.genesis.microscope.too_small": "Nothing to see. Viruses are too small for a light microscope.",
+  "message.genesis.microscope.found": "Under the microscope: %s"
 }

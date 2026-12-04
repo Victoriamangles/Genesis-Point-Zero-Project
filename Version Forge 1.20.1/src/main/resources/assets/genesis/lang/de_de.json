@@ -476,5 +476,13 @@
   "message.genesis.prevention.wound_antiseptic": "Wunden sind 10 Minuten lang geschützt.",
   "message.genesis.prevention.water_filter": "Wasser kann dich 10 Minuten lang nicht anstecken.",
   "message.genesis.prevention.post_exposure": "Die Impfung kam rechtzeitig: Ausbruch verhindert.",
-  "message.genesis.antibiotic_misuse": "Antibiotika helfen hier nicht. Unnötige Einnahme fördert Resistenzen."
+  "message.genesis.antibiotic_misuse": "Antibiotika helfen hier nicht. Unnötige Einnahme fördert Resistenzen.",
+  "block.genesis.microscope": "Mikroskop",
+  "block.genesis.hospital_bed": "Krankenbett",
+  "block.genesis.vaccine_fridge": "Impfstoff-Kühlschrank",
+  "message.genesis.bed.rest": "Du ruhst dich aus. Pflege lindert die Beschwerden, heilt aber nicht.",
+  "message.genesis.microscope.need_sample": "Halte eine Blutprobe in der Hand.",
+  "message.genesis.microscope.clean": "Keine Erreger zu sehen.",
+  "message.genesis.microscope.too_small": "Nichts erkennbar. Viren sind für das Lichtmikroskop zu klein.",
+  "message.genesis.microscope.found": "Unter dem Mikroskop: %s"
 }

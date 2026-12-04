@@ -6,6 +6,9 @@
     "genesis:dna_analyser",
     "genesis:dna_breeder",
     "genesis:desinfector",
-    "genesis:galenica_table"
+    "genesis:galenica_table",
+    "genesis:microscope",
+    "genesis:hospital_bed",
+    "genesis:vaccine_fridge"
   ]
 }

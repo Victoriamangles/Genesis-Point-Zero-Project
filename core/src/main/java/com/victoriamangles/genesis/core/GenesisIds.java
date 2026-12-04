@@ -137,6 +137,9 @@ public final class GenesisIds {
         new Entry("dna_breeder", Group.MACHINE, 64, "DNA Breeder", "DNA Breeder"),
         new Entry("desinfector", Group.MACHINE, 64, "Desinfector", "Desinfector"),
         new Entry("galenica_table", Group.MACHINE, 64, "Galenica Table", "Galenica Table"),
+        new Entry("microscope", Group.MACHINE, 64, "Mikroskop", "Microscope"),
+        new Entry("hospital_bed", Group.MACHINE, 64, "Krankenbett", "Hospital Bed"),
+        new Entry("vaccine_fridge", Group.MACHINE, 64, "Impfstoff-Kühlschrank", "Vaccine Fridge"),
         new Entry("military_warheads_table", Group.MACHINE, 64, "Military Warheads Table", "Military Warheads Table"),
         new Entry("bioagent_dispenser", Group.MACHINE, 64, "Bioagent Dispenser", "Bioagent Dispenser")
     );

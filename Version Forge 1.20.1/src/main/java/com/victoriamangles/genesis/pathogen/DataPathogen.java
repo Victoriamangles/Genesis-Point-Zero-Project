@@ -48,6 +48,12 @@ public class DataPathogen extends LaunchPathogen {
     private final boolean vaccinable;
     final boolean lastingImmunity;
     final String kindName;
+
+    /** virus, bacterium, fungus oder parasite */
+    public String kind() {
+        return kindName;
+    }
+
     private final JsonObject symptoms;
 
     private DataPathogen(PathogenDefinitions.Def def, JsonObject o) {

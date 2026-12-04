@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    " S ",
+    "PCP"
+  ],
+  "key": {
+    "G": {
+      "item": "genesis:sterile_glass"
+    },
+    "S": {
+      "item": "genesis:sensor_module"
+    },
+    "P": {
+      "item": "genesis:lab_steel_plate"
+    },
+    "C": {
+      "item": "genesis:circuit_board"
+    }
+  },
+  "result": {
+    "item": "genesis:microscope",
+    "count": 1
+  }
+}
