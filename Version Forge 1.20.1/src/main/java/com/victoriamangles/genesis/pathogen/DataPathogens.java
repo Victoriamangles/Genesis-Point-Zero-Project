@@ -83,7 +83,7 @@ public final class DataPathogens {
             ResourceLocation type = ForgeRegistries.ENTITY_TYPES.getKey(attacker.getType());
             if (type != null) expose(p, "mob", type.toString(), attacker);
         }
-        expose(p, "wound", event.getSource().getMsgId(), null);
+        if (!PreventionItem.disinfected(p)) expose(p, "wound", event.getSource().getMsgId(), null);
     }
 
     @SubscribeEvent
@@ -110,7 +110,7 @@ public final class DataPathogens {
             if (!(ip instanceof DataPathogen d)) continue;
             for (DataPathogen.Source s : d.sources) {
                 boolean here = switch (s.type()) {
-                    case "water" -> p.isInWater() && s.ids().stream().anyMatch(biome::contains);
+                    case "water" -> p.isInWater() && !PreventionItem.filtered(p) && s.ids().stream().anyMatch(biome::contains);
                     case "biome" -> s.ids().stream().anyMatch(biome::contains);
                     case "cave" -> cave;
                     // Mücken: feuchte Gebiete unter freiem Himmel, vor allem nachts oder bei Regen

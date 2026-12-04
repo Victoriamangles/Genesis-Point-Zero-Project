@@ -83,7 +83,12 @@ public class MedicineItem extends Item {
             }
             case CURE_CORONA, CURE_SPECIAL, DRUG -> {
                 int healed = PathogenManager.applyCure(target, stack);
-                if (healed < 0) {
+                if (healed < 0 && "antibiotic".equals(com.victoriamangles.genesis.lab.SampleData.path(stack))) {
+                    // unnötig geschluckt: wirkt nicht gegen Viren und fördert Resistenzen
+                    PreventionItem.misuse(target);
+                    user.sendSystemMessage(Component.translatable("message.genesis.antibiotic_misuse"));
+                    healed = 0;
+                } else if (healed < 0) {
                     user.sendSystemMessage(Component.translatable(kind == Kind.CURE_SPECIAL
                             ? "message.genesis.medicine.special_wrong_stage" : "message.genesis.medicine.no_effect"));
                     return false;

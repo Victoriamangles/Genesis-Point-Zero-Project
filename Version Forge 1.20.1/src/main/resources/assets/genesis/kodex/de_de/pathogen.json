@@ -15,6 +15,26 @@
     {
       "title": "Galenica-Rezepte",
       "text": "1x Impfung (Spritze): 1x Basis-Serum + 1x Erregerprofil + 1x Leere Spritze\n\n1x Normales Medi Kit: 1x Sterile Fabric + 1x Basis-Serum + 2x Pillenhülle\n\n1x Corona-Medikament: 1x Basis-Serum + 1x Erregerprofil + 1x Pillenhülle\n\n1x Spezial-Heilmittel: 1x Basis-Serum + 1x Plasma-Konzentrat + 1x Goldener Apfel\n\n4x Fiebersenker: 4x Pillenhülle + 4x Schneeball + 2x Zucker\n\n4x Pillenhülle: 1x Kelp Shell (Getrocknet)\n\n2x Desinfektionsseife: 1x Honigwabe + 2x Knochenmehl\n\n2x Sterile Fabric: 1x Weiße Wolle + 1x Desinfektionsseife\n\n2x Zellmedium (Rein): 2x Zucker + 1x Schleimball + 1x Glasflasche\n\n1x Gen-Löscher: 1x Plasmid-Spritze (leer) + 1x Plasma-Konzentrat + 2x Fermentiertes Spinnenauge\n\n1x Genesis Kodex: Erreger: 1x Buch + 1x Leere Spritze\n\n1x Genesis Kodex: DNA: 1x Buch + 1x Plasmid-Spritze (leer)"
+    },
+    {
+      "title": "Das Immunsystem",
+      "text": "Die angeborene Abwehr (Haut, Schleimhäute, Fresszellen) wirkt sofort. Die erworbene Abwehr bildet Antikörper und Gedächtniszellen. Darum erkrankt man an manchen Krankheiten nur einmal.\n\nIm Spiel: nach Masern, Mumps, Windpocken und einigen anderen bleibst du immun."
+    },
+    {
+      "title": "Antibiotika und Resistenzen",
+      "text": "Antibiotika wirken nur gegen Bakterien, nie gegen Viren. Unnötige Einnahme fördert resistente Keime, ein weltweit großes Problem.\n\nIm Spiel: ein unnötiges Antibiotikum macht spätere Antibiotika für dich schwächer. Das legt sich mit der Zeit."
+    },
+    {
+      "title": "Impfen",
+      "text": "Eine Impfung zeigt der Abwehr einen harmlosen Teil oder eine abgeschwächte Form. Bei Tollwut und Tetanus hilft die Impfung auch noch kurz nach der Verletzung.\n\nIm Spiel: Impfstoff während der Inkubation verhindert beide."
+    },
+    {
+      "title": "Hygiene und Wasser",
+      "text": "Händewaschen, durchgegartes Essen und sauberes Wasser verhindern sehr viele Infektionen. Bei Durchfall rettet vor allem der Ersatz von Wasser und Salzen Leben.\n\nIm Spiel: Wasserfilter-Tabletten, Wunddesinfektion, Elektrolytlösung."
+    },
+    {
+      "title": "Hinweis",
+      "text": "Dieses Buch erklärt Grundwissen vereinfacht und ersetzt keine ärztliche Beratung."
     }
   ]
 }

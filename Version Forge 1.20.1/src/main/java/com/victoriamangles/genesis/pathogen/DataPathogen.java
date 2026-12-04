@@ -46,6 +46,8 @@ public class DataPathogen extends LaunchPathogen {
     /** virus, bacterium, fungus, parasite */
     private final String kind;
     private final boolean vaccinable;
+    final boolean lastingImmunity;
+    final String kindName;
     private final JsonObject symptoms;
 
     private DataPathogen(PathogenDefinitions.Def def, JsonObject o) {
@@ -56,6 +58,8 @@ public class DataPathogen extends LaunchPathogen {
         ending = text(o, "ending", "recover");
         kind = text(o, "kind", "virus");
         vaccinable = o.has("vaccine") && o.get("vaccine").getAsBoolean();
+        lastingImmunity = o.has("immunity") && o.get("immunity").getAsBoolean();
+        kindName = kind;
         teleport = o.has("teleport") && o.get("teleport").getAsBoolean();
         freeze = o.has("freeze") && o.get("freeze").getAsBoolean();
         symptoms = o.has("symptoms") ? o.getAsJsonObject("symptoms") : new JsonObject();
@@ -93,7 +97,8 @@ public class DataPathogen extends LaunchPathogen {
 
     /** Durch einen Mehrfach-Impfstoff geschützt? */
     boolean immune(net.minecraft.world.entity.player.Player p) {
-        return vaccinable && PreventionItem.immune(p, kind);
+        return vaccinable && PreventionItem.immune(p, kind)
+                || lastingImmunity && PreventionItem.remembers(p, getId().toString());
     }
 
     @Override

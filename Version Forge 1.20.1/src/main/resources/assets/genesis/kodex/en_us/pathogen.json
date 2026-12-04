@@ -15,6 +15,26 @@
     {
       "title": "Galenica recipes",
       "text": "1x Vaccine Syringe: 1x Base Serum + 1x Pathogen Profile + 1x Empty Syringe\n\n1x Medkit: 1x Sterile Fabric + 1x Base Serum + 2x Pill Capsule\n\n1x Corona Medication: 1x Base Serum + 1x Pathogen Profile + 1x Pill Capsule\n\n1x Special Cure: 1x Base Serum + 1x Plasma Concentrate + 1x Golden Apple\n\n4x Antipyretic: 4x Pill Capsule + 4x Snowball + 2x Sugar\n\n4x Pill Capsule: 1x Dried Kelp Shell\n\n2x Disinfectant Soap: 1x Honeycomb + 2x Bone Meal\n\n2x Sterile Fabric: 1x White Wool + 1x Disinfectant Soap\n\n2x Clean Cell Medium: 2x Sugar + 1x Slime Ball + 1x Glass Bottle\n\n1x Gene Purge Syringe: 1x Empty Plasmid Syringe + 1x Plasma Concentrate + 2x Fermented Spider Eye\n\n1x Genesis Codex: Pathogens: 1x Book + 1x Empty Syringe\n\n1x Genesis Codex: DNA: 1x Book + 1x Empty Plasmid Syringe"
+    },
+    {
+      "title": "The immune system",
+      "text": "Innate defence (skin, mucosa, phagocytes) acts at once. Adaptive defence builds antibodies and memory cells, so some diseases strike only once.\n\nIn game: measles, mumps, chickenpox and a few others leave you immune."
+    },
+    {
+      "title": "Antibiotics and resistance",
+      "text": "Antibiotics work against bacteria only, never viruses. Needless use breeds resistant germs, a major global problem.\n\nIn game: a needless antibiotic weakens later ones for you. It fades over time."
+    },
+    {
+      "title": "Vaccination",
+      "text": "A vaccine shows the immune system a harmless part or weakened form. For rabies and tetanus it still helps shortly after the injury.\n\nIn game: vaccinating during incubation prevents both."
+    },
+    {
+      "title": "Hygiene and water",
+      "text": "Hand washing, cooked food and clean water prevent many infections. In diarrhoeal disease, replacing water and salts saves lives.\n\nIn game: purification tablets, antiseptic, rehydration salts."
+    },
+    {
+      "title": "Note",
+      "text": "This book simplifies basic knowledge and is no substitute for medical advice."
     }
   ]
 }

@@ -60,6 +60,9 @@ public final class GenesisIds {
         new Entry("insect_repellent", Group.MEDICAL, 16, "Insektenschutzmittel", "Insect Repellent"),
         new Entry("vaccine_viral", Group.MEDICAL, 16, "Virus-Impfstoff (Mehrfach)", "Combined Viral Vaccine"),
         new Entry("vaccine_bacterial", Group.MEDICAL, 16, "Bakterien-Impfstoff (Mehrfach)", "Combined Bacterial Vaccine"),
+        new Entry("oral_rehydration", Group.MEDICAL, 16, "Elektrolytlösung", "Oral Rehydration Salts"),
+        new Entry("wound_antiseptic", Group.MEDICAL, 16, "Wunddesinfektion", "Wound Antiseptic"),
+        new Entry("water_filter", Group.MEDICAL, 16, "Wasserfilter-Tabletten", "Water Purification Tablets"),
         // --- Schutzausrüstung (Rüstungsverhalten folgt in Phase 2, jetzt als Platzhalter-Items) ---
         new Entry("mask", Group.PROTECTION, 1, "Schutzmaske", "Face Mask"),
         new Entry("bioseal_helmet", Group.PROTECTION, 1, "BioSeal Helm", "BioSeal Helmet"),

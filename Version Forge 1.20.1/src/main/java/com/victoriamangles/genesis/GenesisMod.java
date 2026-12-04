@@ -155,7 +155,7 @@ public final class GenesisMod {
             case "plasmid_syringe_purge" -> new GenePurgeItem(props.stacksTo(e.maxStack()));
             case "syringe_empty" -> new SyringeItem(props.stacksTo(e.maxStack()));
             case "thermometer" -> new ThermometerItem(props.stacksTo(e.maxStack()));
-            case "insect_repellent", "vaccine_viral", "vaccine_bacterial" -> new com.victoriamangles.genesis.pathogen.PreventionItem(props.stacksTo(e.maxStack()), e.id());
+            case "insect_repellent", "vaccine_viral", "vaccine_bacterial", "oral_rehydration", "wound_antiseptic", "water_filter" -> new com.victoriamangles.genesis.pathogen.PreventionItem(props.stacksTo(e.maxStack()), e.id());
             case "rapid_test" -> new com.victoriamangles.genesis.pathogen.DiagnosticItem(props.stacksTo(e.maxStack()), false);
             case "diagnostic_scanner" -> new com.victoriamangles.genesis.pathogen.DiagnosticItem(props.stacksTo(1), true);
             case "mask" -> new MaskItem(props); // Haltbarkeit = Tragezeit, daher kein stacksTo

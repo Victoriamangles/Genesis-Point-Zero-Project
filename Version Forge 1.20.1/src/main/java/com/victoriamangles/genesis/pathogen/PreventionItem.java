@@ -39,15 +39,72 @@ public class PreventionItem extends Item {
         return data(p).getLong(REPELLENT) > p.level().getGameTime();
     }
 
+    static boolean filtered(Player p) {
+        return data(p).getLong("genesis_water_filter") > p.level().getGameTime();
+    }
+
+    static boolean disinfected(Player p) {
+        return data(p).getLong("genesis_antiseptic") > p.level().getGameTime();
+    }
+
+    /** Fehlgebrauch von Antibiotika: jede unnötige Einnahme senkt spätere Wirkung; baut sich je Spieltag ab. */
+    static int resistance(Player p) {
+        CompoundTag t = data(p);
+        long days = (p.level().getGameTime() - t.getLong("genesis_resistance_time")) / 24000;
+        return (int) Math.max(0, t.getInt("genesis_resistance") - days);
+    }
+
+    static void misuse(Player p) {
+        int level = Math.min(4, resistance(p) + 1);
+        data(p).putInt("genesis_resistance", level);
+        data(p).putLong("genesis_resistance_time", p.level().getGameTime());
+    }
+
+    /** Bleibende Immunität nach durchgemachter Krankheit. */
+    static boolean remembers(Player p, String id) {
+        return data(p).getBoolean("genesis_immune_" + id);
+    }
+
+    static void remember(Player p, String id) {
+        data(p).putBoolean("genesis_immune_" + id, true);
+    }
+
     /** @param kind "virus" oder "bacterium" */
     static boolean immune(Player p, String kind) {
         return data(p).getLong(VACCINE + kind) > p.level().getGameTime();
+    }
+
+    private InteractionResultHolder<ItemStack> done(Level level, ServerPlayer p, ItemStack stack) {
+        p.sendSystemMessage(Component.translatable("message.genesis.prevention." + id));
+        level.playSound(null, p.blockPosition(), SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.2f);
+        p.getCooldowns().addCooldown(this, 20);
+        if (!p.isCreative()) stack.shrink(1);
+        return InteractionResultHolder.success(stack);
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer p) {
+            if (id.equals("oral_rehydration")) {
+                // ersetzt Flüssigkeit und Salze: lindert, heilt aber nicht
+                var d = com.victoriamangles.genesis.player.PlayerDataEvents.get(p);
+                if (d != null) d.symptomsSuppressedExpiry = level.getGameTime() + 6000;
+                p.getFoodData().eat(2, 0.5f);
+                p.removeEffect(net.minecraft.world.effect.MobEffects.CONFUSION);
+                p.removeEffect(net.minecraft.world.effect.MobEffects.HUNGER);
+                return done(level, p, stack);
+            }
+            if (id.equals("wound_antiseptic") || id.equals("water_filter")) {
+                data(p).putLong(id.equals("water_filter") ? "genesis_water_filter" : "genesis_antiseptic", level.getGameTime() + 12000);
+                return done(level, p, stack);
+            }
+            // Impfung nach dem Biss bzw. der Verletzung wirkt, solange noch keine Zeichen da sind
+            if (id.startsWith("vaccine_")) for (String late : new String[]{"genesis:rabies", "genesis:tetanus"}) {
+                boolean matches = late.endsWith("rabies") == id.equals("vaccine_viral");
+                if (matches && PathogenManager.stage(p, late) == 0 && PathogenManager.cure(p, late))
+                    p.sendSystemMessage(Component.translatable("message.genesis.prevention.post_exposure"));
+            }
             boolean spray = id.equals("insect_repellent");
             long until = level.getGameTime() + (spray ? REPELLENT_TICKS : VACCINE_TICKS);
             data(p).putLong(spray ? REPELLENT : VACCINE + (id.equals("vaccine_viral") ? "virus" : "bacterium"), until);

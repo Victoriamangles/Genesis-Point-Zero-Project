@@ -102,6 +102,7 @@ public final class PathogenManager {
         GenesisPlayerData d = PlayerDataEvents.get(target);
         String id = full(pathogenId);
         if (d == null || d.activePathogens.remove(id) == null) return false;
+        if (GenesisRegistries.pathogen(id) instanceof DataPathogen data && data.lastingImmunity) PreventionItem.remember(target, id);
         if (id.equals(GenesisIds.MODID + ":" + PathogenDefinitions.HERPES)) {
             d.herpesPresent = false;
             d.herpesOutbreakStage = 0;
@@ -139,6 +140,7 @@ public final class PathogenManager {
             if (!p.canHeal(target, s.stage, stack)) continue;
             matched++;
             float chance = s.stage >= p.getMaxStage() && p instanceof LaunchPathogen lp ? lp.def().finalCureChance() : 1f;
+            if ("antibiotic".equals(com.victoriamangles.genesis.lab.SampleData.path(stack))) chance *= 1f - 0.15f * PreventionItem.resistance(target);
             if (target.getRandom().nextFloat() < chance) {
                 cure(target, id);
                 healed++;
