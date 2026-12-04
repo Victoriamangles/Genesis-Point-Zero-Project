@@ -67,6 +67,7 @@ public class SyringeItem extends Item {
             if (MinecraftForge.EVENT_BUS.post(new PlayerBloodSampleEvent(tp, user))) return false;
             s.source = tp.getGameProfile().getName();
             fillPathogen(tp, s);
+            s.history = com.victoriamangles.genesis.pathogen.Records.history(tp);
             result = "blood_sample_player";
         } else {
             ResourceLocation type = ForgeRegistries.ENTITY_TYPES.getKey(target.getType());
@@ -74,6 +75,8 @@ public class SyringeItem extends Item {
             s.source = target.getName().getString();
             if (GeneSources.ZOMBIES.contains(s.mob)) s.pathogen = PathogenDefinitions.INFECTED;
             else s.pathogen = com.victoriamangles.genesis.pathogen.MobInfection.firstPathogen(target);
+            s.history = com.victoriamangles.genesis.pathogen.Records.history(target);
+            s.stage = com.victoriamangles.genesis.pathogen.MobInfection.firstStage(target);
             result = "blood_sample_mob";
         }
         handlingRisk(user, target, s.pathogen);
@@ -101,7 +104,7 @@ public class SyringeItem extends Item {
     }
 
     /** Erreger mit Vorrang Infiziert > Corona > Herpes (auch latent). */
-    private static void fillPathogen(ServerPlayer p, SampleInfo s) {
+    static void fillPathogen(ServerPlayer p, SampleInfo s) {
         for (String path : new String[]{PathogenDefinitions.INFECTED, PathogenDefinitions.CORONA}) {
             int st = PathogenManager.stage(p, path);
             if (st >= 0) {

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "SMS",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "genesis:lab_steel_plate"
+    },
+    "C": {
+      "item": "genesis:circuit_board"
+    },
+    "S": {
+      "item": "genesis:sensor_module"
+    },
+    "M": {
+      "item": "genesis:micro_pump"
+    }
+  },
+  "result": {
+    "item": "genesis:pcr_cycler",
+    "count": 1
+  }
+}

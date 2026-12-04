@@ -43,7 +43,7 @@ public class LabItem extends Item {
         List<Component> out = new ArrayList<>();
         ChatFormatting g = ChatFormatting.GRAY;
         String path = SampleData.path(stack);
-        boolean raw = path != null && (path.startsWith("blood_sample") || java.util.Set.of("blood_smear", "blood_culture", "culture_grown", "gram_slide", "antibiogram_plate", "antibiogram_result").contains(path));
+        boolean raw = path != null && (path.startsWith("blood_sample") || java.util.Set.of("blood_smear", "blood_culture", "culture_grown", "gram_slide", "antibiogram_plate", "antibiogram_result", "swab_sample", "stool_sample", "stool_slide").contains(path));
         if (raw) {
             // erst die Untersuchung zeigt, was in der Probe steckt
         } else if (!s.pathogen.isEmpty()) {

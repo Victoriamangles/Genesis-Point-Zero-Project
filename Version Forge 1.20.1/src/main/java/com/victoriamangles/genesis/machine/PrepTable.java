@@ -22,7 +22,9 @@ final class PrepTable {
             return;
         }
         String result = "glass_slide".equals(c) ? "blood_smear" : "petri_dish".equals(c) ? "blood_culture" : null;
-        if (b == null || !b.startsWith("blood_sample") || result == null) {
+        if ("stool_sample".equals(b) && "glass_slide".equals(c)) result = "stool_slide";
+        else if (b == null || !b.startsWith("blood_sample")) result = null;
+        if (result == null) {
             p.sendSystemMessage(Component.translatable("message.genesis.prep.need"));
             return;
         }

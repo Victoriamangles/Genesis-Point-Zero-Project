@@ -1,5 +1,6 @@
 package com.victoriamangles.genesis.pathogen;
 
+import com.victoriamangles.genesis.core.Diagnostics;
 import com.victoriamangles.genesis.player.GenesisPlayerData;
 import com.victoriamangles.genesis.player.PlayerDataEvents;
 import net.minecraft.ChatFormatting;
@@ -21,8 +22,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Diagnose: Der Schnelltest sagt nur positiv oder negativ und übersieht frische Ansteckungen (Inkubation, wie beim
- * echten Antigentest). Der Scanner nennt jeden Erreger mit Stufe und bleibt erhalten.
+ * Antigen-Schnelltest (nur für Erreger, für die es ihn wirklich gibt, in der Inkubation negativ)
+ * und Vitalzeichen-Monitor (Temperatur, Puls, Zustand, keine Diagnose).
  */
 public class DiagnosticItem extends Item {
 
@@ -64,24 +65,20 @@ public class DiagnosticItem extends Item {
         user.getCooldowns().addCooldown(this, 40);
         Map<String, Integer> found = findings(target);
         if (scanner) {
+            // Vitalzeichen: sagt, wie es dem Patienten geht, aber nicht, woran er leidet
+            boolean ill = found.values().stream().anyMatch(stage -> stage > 0);
             user.sendSystemMessage(Component.translatable("message.genesis.scan.head", target.getDisplayName()).withStyle(ChatFormatting.AQUA));
             user.sendSystemMessage(Component.translatable("message.genesis.thermometer", target.getDisplayName(), ThermometerItem.reading(target)));
-            if (found.isEmpty()) user.sendSystemMessage(Component.translatable("message.genesis.scan.clean").withStyle(ChatFormatting.GREEN));
-            found.forEach((id, stage) -> {
-                Component name = Component.translatable("pathogen." + id.replace(':', '.'));
-                user.sendSystemMessage((stage == 0 ? Component.translatable("message.genesis.scan.incubating", name)
-                        : Component.translatable("message.genesis.scan.stage", name, stage)).withStyle(ChatFormatting.GOLD));
-                if (target instanceof Player p) {
-                    GenesisPlayerData d = PlayerDataEvents.get(p);
-                    CompoundTag tag = d == null ? null : d.activePathogens.get(id);
-                    String strain = tag == null ? "" : Strains.describe(Strains.read(tag));
-                    if (!strain.isEmpty()) user.sendSystemMessage(Component.literal("  " + strain.trim()).withStyle(ChatFormatting.LIGHT_PURPLE));
-                }
-            });
+            int pulse = (int) (target.getHealth() < target.getMaxHealth() / 2 ? 110 : ill ? 96 : 72) + target.getRandom().nextInt(7);
+            user.sendSystemMessage(Component.translatable("message.genesis.vital.pulse", pulse));
+            user.sendSystemMessage(Component.translatable(ill ? "message.genesis.vital.ill" : "message.genesis.vital.fine")
+                    .withStyle(ill ? ChatFormatting.GOLD : ChatFormatting.GREEN));
         } else {
-            boolean positive = found.values().stream().anyMatch(stage -> stage > 0);
-            user.sendSystemMessage(Component.translatable(positive ? "message.genesis.test.positive" : "message.genesis.test.negative",
-                    target.getDisplayName()).withStyle(positive ? ChatFormatting.RED : ChatFormatting.GREEN));
+            String hit = found.entrySet().stream().filter(f -> f.getValue() > 0 && Diagnostics.RAPID.contains(Diagnostics.bare(f.getKey())))
+                    .map(f -> Diagnostics.bare(f.getKey())).findFirst().orElse(null);
+            user.sendSystemMessage(hit != null
+                    ? Component.translatable("message.genesis.test.positive_for", target.getDisplayName(), Component.translatable("pathogen.genesis." + hit)).withStyle(ChatFormatting.RED)
+                    : Component.translatable("message.genesis.test.negative", target.getDisplayName()).withStyle(ChatFormatting.GREEN));
             if (!user.isCreative()) stack.shrink(1);
         }
         user.level().playSound(null, user.blockPosition(), SoundEvents.NOTE_BLOCK_PLING.get(), SoundSource.PLAYERS, 0.5f, scanner ? 1.6f : 1.2f);

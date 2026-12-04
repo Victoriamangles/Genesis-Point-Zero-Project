@@ -127,6 +127,53 @@
         "incubator",
         "antibiogram_result"
       ]
+    },
+    {
+      "title": "PCR",
+      "text": "The polymerase chain reaction copies stretches of genetic material, doubling each cycle, so tiny traces become detectable.\n\nIn game: sample in main hand, reagents in off hand, click the device. Material must fit the disease: airways swab, gut stool, blood infections blood.",
+      "chapter": "lab",
+      "icon": "pcr_cycler",
+      "flow": [
+        "swab",
+        "swab_sample",
+        "pcr_kit",
+        "pcr_cycler"
+      ]
+    },
+    {
+      "title": "Antibody test",
+      "text": "It looks for the body response, not the organism. IgM suggests recent, IgG past infection or immunity.\n\nIn game: blood syringe + ELISA plate at the reader.",
+      "chapter": "lab",
+      "icon": "elisa_reader",
+      "flow": [
+        "blood_sample_mob",
+        "elisa_kit",
+        "elisa_reader"
+      ]
+    },
+    {
+      "title": "Stool examination",
+      "text": "Many gut parasites reveal themselves as eggs or cysts in stool.\n\n1. Use the cup on a creature (sneak: yourself).\n2. Preparation table: stool sample + glass slide.\n3. Microscope.",
+      "chapter": "lab",
+      "icon": "stool_slide",
+      "flow": [
+        "stool_cup",
+        "stool_sample",
+        "stool_slide",
+        "microscope"
+      ]
+    },
+    {
+      "title": "Examination and tracing",
+      "text": "First ask and measure, then test deliberately. Chains of infection are traced through contacts.\n\nVital monitor: temperature and pulse, no diagnosis.\nRapid test: few pathogens only.\nPatient file: click a creature to record, click air to read.",
+      "chapter": "lab",
+      "icon": "patient_file",
+      "flow": [
+        "thermometer",
+        "diagnostic_scanner",
+        "rapid_test",
+        "patient_file"
+      ]
     }
   ]
 }

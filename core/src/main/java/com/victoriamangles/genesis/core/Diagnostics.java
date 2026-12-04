@@ -1,6 +1,7 @@
 package com.victoriamangles.genesis.core;
 
 import java.util.Map;
+import java.util.Set;
 
 /** Laborwissen für Kultur, Gramfärbung und Antibiogramm (vereinfachte, typische Muster). */
 public final class Diagnostics {
@@ -24,6 +25,36 @@ public final class Diagnostics {
             Map.entry("brucellosis", new Culture("-", "coccobacilli", "RRIISR")),
             Map.entry("cryptococcosis", new Culture("+", "yeast", "")),
             Map.entry("histoplasmosis", new Culture("fungus", "yeast", "")));
+
+    /** Antigen-Schnelltests, wie es sie wirklich gibt. */
+    public static final Set<String> RAPID = Set.of("corona", "influenza", "rsv", "strep_throat", "malaria", "dengue", "rotavirus", "norovirus");
+    /** Im Stuhlpräparat mikroskopisch erkennbar (Wurmeier, Zysten). */
+    public static final Set<String> STOOL_MICRO = Set.of("tapeworm", "ascariasis", "hookworm", "schistosomiasis", "giardiasis", "amoebiasis", "cryptosporidiosis");
+    private static final Set<String> STOOL = Set.of("norovirus", "rotavirus", "salmonellosis", "cholera", "ehec", "shigellosis", "campylobacter", "typhoid",
+            "hepatitis_a", "polio", "tapeworm", "ascariasis", "hookworm", "schistosomiasis", "giardiasis", "amoebiasis", "cryptosporidiosis");
+    private static final Set<String> SWAB = Set.of("corona", "influenza", "rsv", "common_cold", "measles", "mumps", "rubella", "pertussis", "strep_throat",
+            "diphtheria", "tuberculosis", "chickenpox", "herpes", "mrsa", "wound_infection", "trachoma", "meningococcal", "pneumococcal");
+    private static final Set<String> BLOOD = Set.of("infected", "corona", "hepatitis_b", "hepatitis_c", "dengue", "zika", "west_nile", "yellow_fever",
+            "chikungunya", "hemorrhagic_fever", "hantavirus", "mononucleosis", "malaria", "borreliosis", "leptospirosis", "plague", "meningococcal",
+            "pneumococcal", "toxoplasmosis", "sleeping_sickness", "histoplasmosis", "brucellosis", "mrsa", "typhoid");
+    /** Ohne brauchbaren Antikörpertest: reine Giftwirkung, oberflächliche Infektionen. */
+    private static final Set<String> NO_ANTIBODIES = Set.of("tetanus", "botulism", "cholera", "athletes_foot", "ringworm", "candidiasis", "head_lice",
+            "common_cold", "wound_infection", "mrsa", "trachoma", "sporotrichosis");
+
+    public static String bare(String id) {
+        return id == null ? "" : id.substring(id.indexOf(':') + 1);
+    }
+
+    /** Findet die PCR den Erreger in dieser Probenart? material: blood, swab, stool. */
+    public static boolean pcr(String material, String pathogen) {
+        String p = bare(pathogen);
+        return (material.equals("blood") ? BLOOD : material.equals("swab") ? SWAB : STOOL).contains(p);
+    }
+
+    public static boolean antibodies(String pathogen) {
+        String p = bare(pathogen);
+        return !p.isEmpty() && !NO_ANTIBODIES.contains(p);
+    }
 
     /** Kultur zum Erreger (Pfad ohne Namensraum) oder null, wenn aus Blut auf Agar nichts wächst. */
     public static Culture culture(String pathogen) {

@@ -11,6 +11,8 @@
     "genesis:hospital_bed",
     "genesis:vaccine_fridge",
     "genesis:prep_table",
-    "genesis:electron_microscope"
+    "genesis:electron_microscope",
+    "genesis:pcr_cycler",
+    "genesis:elisa_reader"
   ]
 }

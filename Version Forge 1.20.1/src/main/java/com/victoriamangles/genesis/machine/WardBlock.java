@@ -66,6 +66,16 @@ public class WardBlock extends HorizontalDirectionalBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (Assays.handles(id)) {
+            if (!Assays.ready(id, player)) {
+                if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.genesis.assay." + id), false);
+            } else if (level.isClientSide) {
+                ItemStack stack = player.getMainHandItem().copy();
+                String device = id;
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.victoriamangles.genesis.client.MicroscopeScreen.openAssay(stack, device));
+            } else if (!player.isCreative()) player.getOffhandItem().shrink(1);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         if (id.equals("hospital_bed")) rest(level, p);
         else if (id.equals("prep_table")) PrepTable.prepare(p);

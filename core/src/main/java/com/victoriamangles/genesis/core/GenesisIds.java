@@ -73,6 +73,14 @@ public final class GenesisIds {
         new Entry("gram_slide", Group.MEDICAL, 16, "Gram-Präparat", "Gram Slide"),
         new Entry("antibiogram_plate", Group.MEDICAL, 16, "Angesetztes Antibiogramm", "Prepared Antibiogram"),
         new Entry("antibiogram_result", Group.MEDICAL, 16, "Antibiogramm", "Antibiogram"),
+        new Entry("swab", Group.COMPONENT, 64, "Abstrichtupfer", "Swab"),
+        new Entry("stool_cup", Group.COMPONENT, 64, "Probenbecher (Stuhl)", "Stool Cup"),
+        new Entry("swab_sample", Group.MEDICAL, 16, "Abstrichprobe", "Swab Sample"),
+        new Entry("stool_sample", Group.MEDICAL, 16, "Stuhlprobe", "Stool Sample"),
+        new Entry("stool_slide", Group.MEDICAL, 16, "Stuhlpräparat", "Stool Slide"),
+        new Entry("pcr_kit", Group.COMPONENT, 64, "PCR-Reagenzien", "PCR Reagents"),
+        new Entry("elisa_kit", Group.COMPONENT, 64, "ELISA-Testplatte", "ELISA Plate"),
+        new Entry("patient_file", Group.MEDICAL, 1, "Patientenakte", "Patient File"),
         // --- Schutzausrüstung (Rüstungsverhalten folgt in Phase 2, jetzt als Platzhalter-Items) ---
         new Entry("mask", Group.PROTECTION, 1, "Schutzmaske", "Face Mask"),
         new Entry("bioseal_helmet", Group.PROTECTION, 1, "BioSeal Helm", "BioSeal Helmet"),
@@ -152,6 +160,8 @@ public final class GenesisIds {
         new Entry("vaccine_fridge", Group.MACHINE, 64, "Impfstoff-Kühlschrank", "Vaccine Fridge"),
         new Entry("prep_table", Group.MACHINE, 64, "Probentisch", "Preparation Table"),
         new Entry("electron_microscope", Group.MACHINE, 64, "Elektronenmikroskop", "Electron Microscope"),
+        new Entry("pcr_cycler", Group.MACHINE, 64, "PCR-Gerät", "PCR Cycler"),
+        new Entry("elisa_reader", Group.MACHINE, 64, "ELISA-Lesegerät", "ELISA Reader"),
         new Entry("military_warheads_table", Group.MACHINE, 64, "Military Warheads Table", "Military Warheads Table"),
         new Entry("bioagent_dispenser", Group.MACHINE, 64, "Bioagent Dispenser", "Bioagent Dispenser")
     );

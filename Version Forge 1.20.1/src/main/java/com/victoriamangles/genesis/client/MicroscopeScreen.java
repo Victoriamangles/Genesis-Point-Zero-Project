@@ -38,6 +38,7 @@ public class MicroscopeScreen extends Screen {
     private final String path;      // Erreger ohne Namensraum, leer = gesund
     private final String kind;      // virus, bacterium, fungus, parasite
     private final long seed;
+    private final int stage;
     private final List<Component> report = new ArrayList<>();
 
     private MicroscopeScreen(String mode, SampleInfo s) {
@@ -46,6 +47,8 @@ public class MicroscopeScreen extends Screen {
         this.path = s.pathogen == null ? "" : s.pathogen.substring(s.pathogen.indexOf(':') + 1);
         this.kind = path.isEmpty() ? "" : GenesisRegistries.pathogen("genesis:" + path) instanceof DataPathogen d ? d.kind() : "virus";
         this.seed = (s.source + "|" + s.time).hashCode();
+        this.stage = s.stage;
+        this.history = s.history;
         describe();
     }
 
@@ -54,22 +57,45 @@ public class MicroscopeScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         String item = SampleData.path(stack);
-        boolean smear = "blood_smear".equals(item), culture = "culture_grown".equals(item), gram = "gram_slide".equals(item);
+        boolean smear = "blood_smear".equals(item), culture = "culture_grown".equals(item), gram = "gram_slide".equals(item), stool = "stool_slide".equals(item);
         boolean syringe = item != null && item.startsWith("blood_sample");
         if (!electron && "blood_culture".equals(item)) {
             mc.player.displayClientMessage(Component.translatable("message.genesis.micro.incubate"), false);
             return;
         }
-        if (electron ? !(smear || syringe) : !(smear || culture || gram)) {
+        if (electron ? !(smear || syringe) : !(smear || culture || gram || stool)) {
             mc.player.displayClientMessage(Component.translatable(electron ? "message.genesis.micro.need_blood" : "message.genesis.micro.need_slide"), false);
             return;
         }
-        mc.setScreen(new MicroscopeScreen(electron ? "electron" : smear ? "smear" : gram ? "gram" : "culture", SampleData.read(stack)));
+        mc.setScreen(new MicroscopeScreen(electron ? "electron" : smear ? "smear" : gram ? "gram" : stool ? "stool" : "culture", SampleData.read(stack)));
     }
 
     /** Antibiogramm: Hemmhöfe rund um die Testplättchen. */
     public static void openPlate(ItemStack stack) {
         Minecraft.getInstance().setScreen(new MicroscopeScreen("antibiogram", SampleData.read(stack)));
+    }
+
+    private static String material = "blood";
+    private String history = "";
+
+    /** PCR-Kurve bzw. ELISA-Mikrotiterplatte. */
+    public static void openAssay(ItemStack stack, String device) {
+        material = com.victoriamangles.genesis.machine.Assays.material(device, SampleData.path(stack));
+        Minecraft.getInstance().setScreen(new MicroscopeScreen(device.equals("pcr_cycler") ? "pcr" : "elisa", SampleData.read(stack)));
+    }
+
+    private boolean pcrHit() {
+        return !path.isEmpty() && Diagnostics.pcr(material, path);
+    }
+
+    private boolean igm() {
+        return stage > 0 && Diagnostics.antibodies(path);
+    }
+
+    private List<String> igg() {
+        List<String> out = new ArrayList<>();
+        for (String p : history.split(",")) if (Diagnostics.antibodies(p)) out.add(p);
+        return out;
     }
 
     private Component name() {
@@ -82,6 +108,27 @@ public class MicroscopeScreen extends Screen {
 
     private void describe() {
         switch (mode) {
+            case "stool" -> {
+                if (Diagnostics.STOOL_MICRO.contains(path)) {
+                    line("stool.found");
+                    line("fits", name());
+                } else {
+                    line("stool.none");
+                }
+            }
+            case "pcr" -> {
+                line("pcr.material." + material);
+                if (pcrHit()) {
+                    line("pcr.positive", name());
+                    line("pcr.hint");
+                } else line("pcr.negative");
+            }
+            case "elisa" -> {
+                if (igm()) line("elisa.igm", name());
+                for (String p : igg()) line("elisa.igg", Component.translatable("pathogen.genesis." + p));
+                if (!igm() && igg().isEmpty()) line("elisa.none");
+                line("elisa.hint");
+            }
             case "gram" -> {
                 var c = Diagnostics.culture(path);
                 if (c == null) return;
@@ -143,11 +190,14 @@ public class MicroscopeScreen extends Screen {
         renderBackground(g);
         int cx = width / 2, cy = Math.max(RADIUS + 22, height / 2 - 34);
         g.drawCenteredString(font, title, cx, cy - RADIUS - 16, 0xFFFFFF);
-        disc(g, cx, cy, RADIUS + 5, 0xFF101418);
+        if (!mode.equals("pcr") && !mode.equals("elisa")) disc(g, cx, cy, RADIUS + 5, 0xFF101418);
         Random r = new Random(seed);
         switch (mode) {
             case "culture" -> culture(g, cx, cy, r);
             case "gram" -> gram(g, cx, cy, r);
+            case "stool" -> stool(g, cx, cy, r);
+            case "pcr" -> curve(g, cx, cy);
+            case "elisa" -> wells(g, cx, cy, r);
             case "antibiogram" -> antibiogram(g, cx, cy, r);
             case "electron" -> electron(g, cx, cy, r);
             default -> smear(g, cx, cy, r);
@@ -326,6 +376,69 @@ public class MicroscopeScreen extends Screen {
             disc(g, x, y, 6, 0xFFFFFFFF);
             g.drawString(font, String.valueOf(i + 1), x - 2, y - 3, 0xFF202020, false);
         }
+    }
+
+    /** Stuhlpräparat mit Nahrungsresten; dazwischen Wurmeier oder Zysten. */
+    private void stool(GuiGraphics g, int cx, int cy, Random r) {
+        disc(g, cx, cy, RADIUS, 0xFFEDE3C4);
+        for (int i = 0; i < 90; i++) {
+            int[] p = spot(cx, cy, 5, r);
+            disc(g, p[0], p[1], 1 + r.nextInt(3), r.nextBoolean() ? 0xFFB39A62 : 0xFFCBB47E);
+        }
+        if (!Diagnostics.STOOL_MICRO.contains(path)) return;
+        for (int i = 0; i < 6; i++) {
+            int[] p = spot(cx, cy, 14, r);
+            int x = p[0], y = p[1];
+            switch (path) {
+                case "giardiasis" -> {                  // birnenförmig mit zwei "Augen" und Geißeln
+                    disc(g, x, y, 6, 0xFF7C8FA6);
+                    disc(g, x, y + 5, 4, 0xFF7C8FA6);
+                    disc(g, x - 2, y - 1, 1, 0xFF22324A);
+                    disc(g, x + 2, y - 1, 1, 0xFF22324A);
+                    g.fill(x, y + 9, x + 1, y + 16, 0xFF7C8FA6);
+                }
+                case "amoebiasis", "cryptosporidiosis" -> {
+                    int size = path.equals("amoebiasis") ? 7 : 3;
+                    disc(g, x, y, size, path.equals("amoebiasis") ? 0xFF8C8FB5 : 0xFFD0487A);
+                    if (size > 3) for (int k = 0; k < 4; k++) disc(g, x - 3 + 2 * k, y - 2 + (k % 2) * 4, 1, 0xFF303060);
+                }
+                default -> {                            // Eier: ovale Schale
+                    for (int k = -4; k <= 4; k++) disc(g, x + k, y, 6 - Math.abs(k) / 3, 0xFF6E4A1E);
+                    int inner = path.equals("hookworm") ? 0xFFF2EBD8 : 0xFFC79A4A;
+                    for (int k = -3; k <= 3; k++) disc(g, x + k, y, 4 - Math.abs(k) / 3, inner);
+                    if (path.equals("schistosomiasis")) g.fill(x + 8, y + 3, x + 13, y + 5, 0xFF6E4A1E); // Stachel
+                    if (path.equals("tapeworm")) disc(g, x, y, 2, 0xFF6E4A1E);
+                }
+            }
+        }
+    }
+
+    /** Echtzeit-PCR: bei einem Treffer steigt die Fluoreszenz S-förmig über die Schwelle. */
+    private void curve(GuiGraphics g, int cx, int cy) {
+        int x = cx - 90, y = cy - 60;
+        g.fill(x - 6, y - 6, x + 186, y + 126, 0xFF101418);
+        g.fill(x, y + 112, x + 180, y + 113, 0xFFAAAAAA);
+        g.fill(x, y, x + 1, y + 113, 0xFFAAAAAA);
+        g.fill(x, y + 80, x + 180, y + 81, 0xFFB04040);           // Schwellenwert
+        for (int i = 0; i < 180; i++) {
+            double sample = pcrHit() ? 100 / (1 + Math.exp(-(i - 105) / 9.0)) : 3;
+            double control = 100 / (1 + Math.exp(-(i - 80) / 9.0));
+            g.fill(x + i, y + 108 - (int) control, x + i + 1, y + 110 - (int) control, 0xFF5090D0);
+            g.fill(x + i, y + 108 - (int) sample, x + i + 1, y + 110 - (int) sample, 0xFF50D070);
+        }
+        g.drawString(font, Component.translatable("gui.genesis.micro.pcr.axis"), x + 4, y + 2, 0xFFBBBBBB, false);
+    }
+
+    /** Mikrotiterplatte: gelbe Näpfchen = Antikörper gebunden. */
+    private void wells(GuiGraphics g, int cx, int cy, Random r) {
+        g.fill(cx - 88, cy - 52, cx + 88, cy + 52, 0xFFB9C4C8);
+        int hits = (igm() ? 1 : 0) + Math.min(5, igg().size());
+        for (int row = 0; row < 4; row++)
+            for (int col = 0; col < 8; col++) {
+                boolean control = col == 0 && row == 0;
+                boolean hit = col == 2 && row == 0 && igm() || row == 1 && col >= 2 && col < 2 + igg().size();
+                disc(g, cx - 70 + col * 20, cy - 36 + row * 24, 8, control || hit && hits > 0 ? 0xFFE8C62E : 0xFFF2F4F4);
+            }
     }
 
     /** Graustufenbild; Form nach Virusfamilie. */

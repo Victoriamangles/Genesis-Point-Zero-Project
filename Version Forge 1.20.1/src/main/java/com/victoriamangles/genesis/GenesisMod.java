@@ -96,7 +96,7 @@ public final class GenesisMod {
                         .mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion() /* eigene Modelle, keine vollen Würfel */;
                 if (e.id().equals("centrifuge")) return new CentrifugeBlock(p);
                 if (e.id().equals("vaccine_fridge")) return new com.victoriamangles.genesis.machine.VaccineFridgeBlock(p);
-                if (java.util.Set.of("microscope", "hospital_bed", "prep_table", "electron_microscope").contains(e.id())) return new com.victoriamangles.genesis.machine.WardBlock(p, e.id());
+                if (java.util.Set.of("microscope", "hospital_bed", "prep_table", "electron_microscope", "pcr_cycler", "elisa_reader").contains(e.id())) return new com.victoriamangles.genesis.machine.WardBlock(p, e.id());
                 LabRecipes.Machine m = LabRecipes.Machine.byId(e.id());
                 return m != null ? new LabMachineBlock(p, m) : new Block(p);
             });
@@ -126,7 +126,7 @@ public final class GenesisMod {
     private static final java.util.Set<String> LAB_ITEMS = java.util.Set.of("blood_sample_player", "blood_sample_mob",
             "plasma_clean", "plasma_infected", "plasma_viral_high", "plasma_concentrate", "lymph_fluid", "cerebrospinal_fluid",
             "gene_material_raw", "pathogen_sample_viral", "pathogen_sample_bacterial", "pathogen_concentrate", "serum_base",
-            "pathogen_profile", "blood_smear", "blood_culture", "culture_grown", "gram_slide", "antibiogram_plate", "antibiogram_result");
+            "pathogen_profile", "blood_smear", "blood_culture", "culture_grown", "gram_slide", "antibiogram_plate", "antibiogram_result", "swab_sample", "stool_sample", "stool_slide");
 
     /** Creative Tab „Genesis Point Zero“ mit allen Inhalten in Gruppen-Reihenfolge. */
     /** Medikamente der Daten-Erreger (vorerst nur 1.20.1). */
@@ -158,6 +158,9 @@ public final class GenesisMod {
             case "genesis_kodex_dna" -> new com.victoriamangles.genesis.kodex.KodexItem(props.stacksTo(1), "dna");
             case "plasmid_syringe_purge" -> new GenePurgeItem(props.stacksTo(e.maxStack()));
             case "syringe_empty" -> new SyringeItem(props.stacksTo(e.maxStack()));
+            case "swab" -> new com.victoriamangles.genesis.lab.SwabItem(props.stacksTo(e.maxStack()), "swab_sample");
+            case "stool_cup" -> new com.victoriamangles.genesis.lab.SwabItem(props.stacksTo(e.maxStack()), "stool_sample");
+            case "patient_file" -> new com.victoriamangles.genesis.pathogen.PatientFileItem(props.stacksTo(1));
             case "thermometer" -> new ThermometerItem(props.stacksTo(e.maxStack()));
             case "insect_repellent", "vaccine_viral", "vaccine_bacterial", "oral_rehydration", "wound_antiseptic", "water_filter" -> new com.victoriamangles.genesis.pathogen.PreventionItem(props.stacksTo(e.maxStack()), e.id());
             case "rapid_test" -> new com.victoriamangles.genesis.pathogen.DiagnosticItem(props.stacksTo(e.maxStack()), false);

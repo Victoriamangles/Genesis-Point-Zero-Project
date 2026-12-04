@@ -86,6 +86,7 @@ public final class PathogenManager {
         PathogenState s = PathogenState.infect(pathogen.rollIncubationTicks(target.getRandom()));
         d.activePathogens.put(id, write(s));
         if (id.equals(GenesisIds.MODID + ":" + PathogenDefinitions.HERPES)) d.herpesPresent = true;
+        Records.contact(target, source);
         // der Stamm des Überträgers geht mit und kann dabei mutieren
         if (source instanceof ServerPlayer from) {
             GenesisPlayerData fd = PlayerDataEvents.get(from);
@@ -102,6 +103,7 @@ public final class PathogenManager {
         GenesisPlayerData d = PlayerDataEvents.get(target);
         String id = full(pathogenId);
         if (d == null || d.activePathogens.remove(id) == null) return false;
+        Records.recovered(target, id);
         if (GenesisRegistries.pathogen(id) instanceof DataPathogen data && data.lastingImmunity) PreventionItem.remember(target, id);
         if (id.equals(GenesisIds.MODID + ":" + PathogenDefinitions.HERPES)) {
             d.herpesPresent = false;

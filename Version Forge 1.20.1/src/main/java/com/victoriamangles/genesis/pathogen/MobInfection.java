@@ -56,6 +56,13 @@ public final class MobInfection {
         return "";
     }
 
+    /** Stufe des ersten Erregers (0 = Inkubation oder gesund). */
+    public static int firstStage(LivingEntity e) {
+        if (!e.getPersistentData().contains(ROOT)) return 0;
+        for (String k : root(e).getAllKeys()) return PathogenManager.read(root(e).getCompound(k)).stage;
+        return 0;
+    }
+
     public static boolean infect(LivingEntity e, IPathogen p, Entity source) {
         String id = p.getId().toString();
         if (!infectable(e) || has(e, id)) return false;
@@ -63,6 +70,7 @@ public final class MobInfection {
         CompoundTag r = root(e);
         r.put(id, PathogenManager.write(PathogenState.infect(p.rollIncubationTicks(e.getRandom()))));
         e.getPersistentData().put(ROOT, r);
+        Records.contact(e, source);
         return true;
     }
 
@@ -95,6 +103,7 @@ public final class MobInfection {
             } else if (lp instanceof DataPathogen data) {
                 if (c == PathogenState.Change.FINAL_EXPIRED && "recover".equals(data.ending())) {
                     r.remove(id);
+                    Records.recovered(e, id);
                     continue;
                 }
                 if (c == PathogenState.Change.FINAL_EXPIRED && "lethal".equals(data.ending())) {

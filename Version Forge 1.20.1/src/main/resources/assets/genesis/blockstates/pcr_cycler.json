@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "genesis:block/pcr_cycler"
+    },
+    "facing=east": {
+      "model": "genesis:block/pcr_cycler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "genesis:block/pcr_cycler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "genesis:block/pcr_cycler",
+      "y": 270
+    }
+  }
+}

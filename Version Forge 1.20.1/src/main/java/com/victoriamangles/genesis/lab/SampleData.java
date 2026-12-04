@@ -36,6 +36,7 @@ public final class SampleData {
         s.purity = t.contains(SampleInfo.K_PURITY) ? t.getInt(SampleInfo.K_PURITY) : -1;
         s.cryo = t.getBoolean(SampleInfo.K_CRYO);
         s.time = t.getLong(SampleInfo.K_TIME);
+        s.history = t.getString(SampleInfo.K_HISTORY);
         return s;
     }
 

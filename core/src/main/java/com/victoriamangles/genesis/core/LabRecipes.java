@@ -191,7 +191,8 @@ public final class LabRecipes {
     private static Result incubatorResult(String program, Stack[] in, int purity) {
         boolean plate = program.equals("culture") || program.equals("antibiogram");
         int[] use = plate ? new int[]{1, 0} : new int[]{1, 1};
-        if (purity < CentrifugeRecipes.MIN_PURITY) return new Result(use, List.of(), true);
+        // Bebrüten hat keine "Reinheit"; die Temperatur überwacht die Maschine
+        if (!plate && purity < CentrifugeRecipes.MIN_PURITY) return new Result(use, List.of(), true);
         if (plate) return new Result(use, List.of(new CentrifugeRecipes.Output(program.equals("culture") ? "culture_grown" : "antibiogram_result", 1, in[0].info().copy())), false);
         SampleInfo d = new SampleInfo();
         d.purity = purity;

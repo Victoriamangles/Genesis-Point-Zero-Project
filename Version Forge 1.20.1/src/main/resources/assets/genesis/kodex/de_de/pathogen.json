@@ -127,6 +127,53 @@
         "incubator",
         "antibiogram_result"
       ]
+    },
+    {
+      "title": "PCR",
+      "text": "Die Polymerase-Kettenreaktion vervielfältigt Erbgut-Abschnitte; in Zyklen verdoppelt sich die Menge. So findet man kleinste Spuren.\n\nIm Spiel: Probe in die Haupthand, Reagenzien in die Zweithand, Gerät anklicken. Die Probenart muss zur Krankheit passen: Atemwege Abstrich, Darm Stuhl, Blutinfektionen Blut.",
+      "chapter": "lab",
+      "icon": "pcr_cycler",
+      "flow": [
+        "swab",
+        "swab_sample",
+        "pcr_kit",
+        "pcr_cycler"
+      ]
+    },
+    {
+      "title": "Antikörpertest",
+      "text": "Er sucht nicht den Erreger, sondern die Antwort des Körpers. IgM spricht für eine frische, IgG für eine frühere Infektion oder Immunität.\n\nIm Spiel: Blutspritze + ELISA-Testplatte am Lesegerät.",
+      "chapter": "lab",
+      "icon": "elisa_reader",
+      "flow": [
+        "blood_sample_mob",
+        "elisa_kit",
+        "elisa_reader"
+      ]
+    },
+    {
+      "title": "Stuhluntersuchung",
+      "text": "Viele Darmparasiten verraten sich durch Eier oder Zysten im Stuhl.\n\n1. Probenbecher am Wesen benutzen (Schleichen: selbst).\n2. Probentisch: Stuhlprobe + Objektträger.\n3. Mikroskop.",
+      "chapter": "lab",
+      "icon": "stool_slide",
+      "flow": [
+        "stool_cup",
+        "stool_sample",
+        "stool_slide",
+        "microscope"
+      ]
+    },
+    {
+      "title": "Untersuchung und Ermittlung",
+      "text": "Zuerst Befragen und Messen, dann gezielt testen. Wer wen angesteckt hat, ermittelt man über Kontakte.\n\nVitalzeichen-Monitor: Temperatur und Puls, keine Diagnose.\nSchnelltest: nur wenige Erreger.\nPatientenakte: Wesen anklicken zum Eintragen, in die Luft zum Lesen.",
+      "chapter": "lab",
+      "icon": "patient_file",
+      "flow": [
+        "thermometer",
+        "diagnostic_scanner",
+        "rapid_test",
+        "patient_file"
+      ]
     }
   ]
 }
