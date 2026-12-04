@@ -1,0 +1,313 @@
+package com.victoriamangles.genesis.client;
+
+import com.victoriamangles.genesis.core.SampleInfo;
+import com.victoriamangles.genesis.lab.SampleData;
+import com.victoriamangles.genesis.pathogen.DataPathogen;
+import com.victoriamangles.genesislib.GenesisRegistries;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+
+/**
+ * Blick durch das Mikroskop. Gezeigt wird nur, was die Methode in Wirklichkeit zeigen kann:
+ * Blutausstrich (Lichtmikroskop), Blutkultur auf Agar, Viruspartikel (Elektronenmikroskop).
+ */
+public class MicroscopeScreen extends Screen {
+
+    private static final Set<String> NEUTRO = Set.of("plague", "meningococcal", "pneumococcal", "mrsa", "wound_infection", "strep_throat",
+            "scarlet_fever", "diphtheria", "leptospirosis", "legionellosis", "salmonellosis", "shigellosis", "campylobacter", "borreliosis",
+            "tuberculosis", "amoebiasis");
+    private static final Set<String> LYMPHO = Set.of("mononucleosis", "pertussis", "toxoplasmosis", "brucellosis");
+    private static final Set<String> EOSINO = Set.of("tapeworm", "ascariasis", "hookworm", "schistosomiasis", "river_blindness");
+    private static final Set<String> FEW_PLATELETS = Set.of("dengue", "hemorrhagic_fever", "hantavirus", "malaria", "yellow_fever");
+    /** Im Ausstrich selbst zu sehen (bei Parasiten im Blut bzw. schwerer Blutvergiftung). */
+    private static final Set<String> IN_SMEAR = Set.of("malaria", "sleeping_sickness", "plague", "meningococcal", "pneumococcal", "mrsa", "histoplasmosis");
+    /** Wachsen aus Blut auf gewöhnlichen Nährböden. */
+    private static final Set<String> GROWS = Set.of("plague", "meningococcal", "pneumococcal", "mrsa", "wound_infection", "salmonellosis",
+            "typhoid", "brucellosis", "cryptococcosis", "histoplasmosis");
+
+    private static final int RADIUS = 72;
+
+    private final String mode;      // smear, culture, electron
+    private final String path;      // Erreger ohne Namensraum, leer = gesund
+    private final String kind;      // virus, bacterium, fungus, parasite
+    private final long seed;
+    private final List<Component> report = new ArrayList<>();
+
+    private MicroscopeScreen(String mode, SampleInfo s) {
+        super(Component.translatable("gui.genesis.micro." + mode));
+        this.mode = mode;
+        this.path = s.pathogen == null ? "" : s.pathogen.substring(s.pathogen.indexOf(':') + 1);
+        this.kind = path.isEmpty() ? "" : GenesisRegistries.pathogen("genesis:" + path) instanceof DataPathogen d ? d.kind() : "virus";
+        this.seed = (s.source + "|" + s.time).hashCode();
+        describe();
+    }
+
+    /** Öffnet die passende Ansicht oder erklärt, was für dieses Gerät fehlt. */
+    public static void open(ItemStack stack, boolean electron) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        String item = SampleData.path(stack);
+        SampleInfo s = SampleData.read(stack);
+        boolean smear = "blood_smear".equals(item), culture = "blood_culture".equals(item);
+        boolean syringe = item != null && item.startsWith("blood_sample");
+        if (electron ? !(smear || syringe) : !(smear || culture)) {
+            mc.player.displayClientMessage(Component.translatable(electron ? "message.genesis.micro.need_blood" : "message.genesis.micro.need_slide"), false);
+            return;
+        }
+        if (culture && mc.level.getGameTime() - s.time < 2400) {
+            long left = (2400 - (mc.level.getGameTime() - s.time)) / 20;
+            mc.player.displayClientMessage(Component.translatable("message.genesis.micro.growing", left), false);
+            return;
+        }
+        mc.setScreen(new MicroscopeScreen(electron ? "electron" : smear ? "smear" : "culture", s));
+    }
+
+    private Component name() {
+        return Component.translatable("pathogen.genesis." + path);
+    }
+
+    private void line(String key, Object... args) {
+        report.add(Component.translatable("gui.genesis.micro." + key, args));
+    }
+
+    private void describe() {
+        switch (mode) {
+            case "culture" -> {
+                if (!path.isEmpty() && GROWS.contains(path)) {
+                    line("culture.growth");
+                    line("fits", name());
+                } else {
+                    line("culture.none");
+                    if (kind.equals("virus")) line("culture.virus");
+                }
+            }
+            case "electron" -> {
+                if (kind.equals("virus")) {
+                    line("electron.found");
+                    line("fits", name());
+                } else line("electron.none");
+            }
+            default -> {
+                if (IN_SMEAR.contains(path)) {
+                    line("smear.visible");
+                    line("fits", name());
+                    return;
+                }
+                if (FEW_PLATELETS.contains(path)) line("smear.platelets");
+                if (EOSINO.contains(path)) line("smear.eosino");
+                else if (LYMPHO.contains(path) || kind.equals("virus")) line("smear.lympho");
+                else if (NEUTRO.contains(path)) line("smear.neutro");
+                else if (!FEW_PLATELETS.contains(path)) line("smear.normal");
+                if (kind.equals("virus")) line("smear.virus_small");
+                else if (!path.isEmpty()) line("smear.elsewhere");
+            }
+        }
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+        renderBackground(g);
+        int cx = width / 2, cy = Math.max(RADIUS + 22, height / 2 - 30);
+        g.drawCenteredString(font, title, cx, cy - RADIUS - 16, 0xFFFFFF);
+        disc(g, cx, cy, RADIUS + 5, 0xFF101418);
+        Random r = new Random(seed);
+        switch (mode) {
+            case "culture" -> culture(g, cx, cy, r);
+            case "electron" -> electron(g, cx, cy, r);
+            default -> smear(g, cx, cy, r);
+        }
+        int y = cy + RADIUS + 12;
+        for (Component c : report)
+            for (var part : font.split(c, Math.min(320, width - 20))) {
+                g.drawCenteredString(font, part, cx, y, 0xE8E8E8);
+                y += 10;
+            }
+        super.render(g, mouseX, mouseY, partial);
+    }
+
+    // ---------------------------------------------------------------- Zeichnen
+
+    private static void disc(GuiGraphics g, int x, int y, int r, int color) {
+        for (int dy = -r; dy <= r; dy++) {
+            int w = (int) Math.sqrt(r * r - dy * dy);
+            g.fill(x - w, y + dy, x + w + 1, y + dy + 1, color);
+        }
+    }
+
+    /** Zufälliger Punkt im Sichtfeld mit Abstand zum Rand. */
+    private static int[] spot(int cx, int cy, int margin, Random r) {
+        double a = r.nextDouble() * Math.PI * 2, d = Math.sqrt(r.nextDouble()) * (RADIUS - margin);
+        return new int[]{cx + (int) (Math.cos(a) * d), cy + (int) (Math.sin(a) * d)};
+    }
+
+    private void smear(GuiGraphics g, int cx, int cy, Random r) {
+        disc(g, cx, cy, RADIUS, 0xFFF3E6E4);
+        boolean pale = path.equals("hookworm");
+        // rote Blutkörperchen: Scheiben mit heller Mitte, ohne Zellkern
+        List<int[]> red = new ArrayList<>();
+        for (int y = -RADIUS; y < RADIUS; y += 13)
+            for (int x = -RADIUS; x < RADIUS; x += 13) {
+                int px = cx + x + r.nextInt(5), py = cy + y + r.nextInt(5);
+                if ((px - cx) * (px - cx) + (py - cy) * (py - cy) > (RADIUS - 7) * (RADIUS - 7) || r.nextFloat() < 0.12f) continue;
+                disc(g, px, py, pale ? 5 : 6, pale ? 0xFFE0A9A4 : 0xFFCF6F6C);
+                disc(g, px, py, pale ? 3 : 2, 0xFFEDC3BF);
+                red.add(new int[]{px, py});
+            }
+        int neutro = NEUTRO.contains(path) ? 5 : 1;
+        int lympho = LYMPHO.contains(path) || kind.equals("virus") ? 5 : 1;
+        int eos = EOSINO.contains(path) ? 4 : 0;
+        for (int i = 0; i < neutro; i++) {               // Neutrophile: gelappter Kern
+            int[] p = spot(cx, cy, 14, r);
+            disc(g, p[0], p[1], 9, 0xFFE9D6EC);
+            disc(g, p[0] - 4, p[1] - 2, 3, 0xFF5B3A8C);
+            disc(g, p[0] + 1, p[1] + 3, 3, 0xFF5B3A8C);
+            disc(g, p[0] + 4, p[1] - 3, 3, 0xFF5B3A8C);
+        }
+        for (int i = 0; i < lympho; i++) {               // Lymphozyten: großer runder Kern; bei Virusinfekten teils vergrößert
+            int[] p = spot(cx, cy, 14, r);
+            int size = lympho > 1 && i % 2 == 0 ? 11 : 7;
+            disc(g, p[0], p[1], size, 0xFF9FB6E0);
+            disc(g, p[0] - (size > 7 ? 2 : 0), p[1], 5, 0xFF45307A);
+        }
+        for (int i = 0; i < eos; i++) {                  // Eosinophile: zwei Kernlappen, orange Körnchen
+            int[] p = spot(cx, cy, 14, r);
+            disc(g, p[0], p[1], 9, 0xFFEFB48A);
+            for (int k = 0; k < 14; k++) disc(g, p[0] - 7 + r.nextInt(15), p[1] - 6 + r.nextInt(13), 1, 0xFFE0702A);
+            disc(g, p[0] - 4, p[1], 3, 0xFF5B3A8C);
+            disc(g, p[0] + 4, p[1], 3, 0xFF5B3A8C);
+        }
+        int platelets = FEW_PLATELETS.contains(path) ? 4 : 28;
+        for (int i = 0; i < platelets; i++) {
+            int[] p = spot(cx, cy, 4, r);
+            disc(g, p[0], p[1], 1, 0xFF8A62A8);
+        }
+        if (!IN_SMEAR.contains(path)) return;
+        switch (path) {
+            case "malaria" -> {                          // Ringformen in roten Blutkörperchen
+                for (int i = 0; i < Math.min(9, red.size()); i++) {
+                    int[] p = red.get(r.nextInt(red.size()));
+                    disc(g, p[0] + 1, p[1], 3, 0xFF4B3C9E);
+                    disc(g, p[0] + 1, p[1], 2, 0xFFCF6F6C);
+                    g.fill(p[0] + 3, p[1] - 3, p[0] + 5, p[1] - 1, 0xFF7A1630);
+                }
+            }
+            case "sleeping_sickness" -> {                // Trypanosomen: geschlängelt zwischen den Zellen
+                for (int i = 0; i < 5; i++) {
+                    int[] p = spot(cx, cy, 20, r);
+                    for (int k = -12; k <= 12; k++) disc(g, p[0] + k, p[1] + (int) (Math.sin(k / 3.0) * 3), Math.abs(k) < 8 ? 2 : 0, 0xFF43237A);
+                }
+            }
+            case "histoplasmosis" -> {                   // kleine Hefen innerhalb von Fresszellen
+                for (int i = 0; i < 3; i++) {
+                    int[] p = spot(cx, cy, 16, r);
+                    disc(g, p[0], p[1], 12, 0xFFD9C8E6);
+                    for (int k = 0; k < 7; k++) disc(g, p[0] - 7 + r.nextInt(15), p[1] - 7 + r.nextInt(15), 2, 0xFF51317F);
+                }
+            }
+            default -> {                                 // Bakterien
+                for (int i = 0; i < 16; i++) {
+                    int[] p = spot(cx, cy, 8, r);
+                    switch (path) {
+                        case "meningococcal", "pneumococcal" -> {   // Diplokokken
+                            disc(g, p[0] - 2, p[1], 2, 0xFF2D1B69);
+                            disc(g, p[0] + 2, p[1], 2, 0xFF2D1B69);
+                        }
+                        case "mrsa" -> {                             // Haufenkokken
+                            for (int k = 0; k < 5; k++) disc(g, p[0] + r.nextInt(7) - 3, p[1] + r.nextInt(7) - 3, 2, 0xFF2D1B69);
+                        }
+                        default -> {                                 // Pest: Stäbchen mit dunklen Polen
+                            g.fill(p[0] - 3, p[1] - 1, p[0] + 4, p[1] + 2, 0xFF9D8BD0);
+                            g.fill(p[0] - 3, p[1] - 1, p[0] - 1, p[1] + 2, 0xFF2D1B69);
+                            g.fill(p[0] + 2, p[1] - 1, p[0] + 4, p[1] + 2, 0xFF2D1B69);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** Blutagar-Platte mit Kolonien. */
+    private void culture(GuiGraphics g, int cx, int cy, Random r) {
+        disc(g, cx, cy, RADIUS, 0xFFB9C4C8);
+        disc(g, cx, cy, RADIUS - 3, 0xFF8E1F22);
+        if (!GROWS.contains(path)) return;
+        boolean fungus = kind.equals("fungus");
+        int color = path.equals("mrsa") ? 0xFFE8D27A : path.equals("pneumococcal") ? 0xFFB7B9A8 : fungus ? 0xFFEDE6D6 : 0xFFD8D8D0;
+        for (int i = 0; i < (fungus ? 14 : 45); i++) {
+            int[] p = spot(cx, cy, 10, r);
+            int size = fungus ? 3 + r.nextInt(5) : 1 + r.nextInt(3);
+            if (path.equals("pneumococcal")) disc(g, p[0], p[1], size + 2, 0xFF5E5A2A); // grünlicher Hof
+            disc(g, p[0], p[1], size, color);
+        }
+    }
+
+    /** Graustufenbild; Form nach Virusfamilie. */
+    private void electron(GuiGraphics g, int cx, int cy, Random r) {
+        disc(g, cx, cy, RADIUS, 0xFF8A8A8A);
+        for (int i = 0; i < 500; i++) {
+            int[] p = spot(cx, cy, 1, r);
+            g.fill(p[0], p[1], p[0] + 1, p[1] + 1, r.nextBoolean() ? 0xFF9A9A9A : 0xFF767676);
+        }
+        if (!kind.equals("virus")) return;
+        for (int i = 0; i < 9; i++) {
+            int[] p = spot(cx, cy, 18, r);
+            int x = p[0], y = p[1];
+            switch (path) {
+                case "rabies" -> {                       // geschossförmig
+                    g.fill(x - 5, y - 4, x + 5, y + 11, 0xFF2E2E2E);
+                    disc(g, x, y - 4, 5, 0xFF2E2E2E);
+                    for (int k = -3; k < 11; k += 3) g.fill(x - 4, y + k, x + 4, y + k + 1, 0xFFB5B5B5);
+                }
+                case "hemorrhagic_fever" -> {            // lange Fäden
+                    for (int k = -18; k <= 18; k++) disc(g, x + k, y + (int) (Math.sin(k / 6.0 + i) * 5), 2, 0xFF2E2E2E);
+                }
+                case "norovirus", "polio", "hepatitis_a", "common_cold" -> {
+                    disc(g, x, y, 4, 0xFF2E2E2E);        // klein, ohne Hülle
+                    disc(g, x, y, 2, 0xFFC4C4C4);
+                }
+                case "rotavirus" -> {                    // Radform
+                    disc(g, x, y, 8, 0xFF2E2E2E);
+                    disc(g, x, y, 5, 0xFFB5B5B5);
+                    g.fill(x - 7, y, x + 8, y + 1, 0xFF2E2E2E);
+                    g.fill(x, y - 7, x + 1, y + 8, 0xFF2E2E2E);
+                    disc(g, x, y, 2, 0xFF2E2E2E);
+                }
+                case "herpes", "chickenpox", "mononucleosis" -> {
+                    disc(g, x, y, 11, 0xFF4A4A4A);       // Hülle um ein kantiges Kapsid
+                    disc(g, x, y, 9, 0xFFA8A8A8);
+                    disc(g, x, y, 5, 0xFF262626);
+                }
+                default -> {                             // behüllt, mit Fortsätzen (Corona: lange Keulen)
+                    int spikes = path.equals("corona") ? 4 : 2;
+                    for (int k = 0; k < 14; k++) {
+                        double a = k * Math.PI * 2 / 14;
+                        disc(g, x + (int) Math.round(Math.cos(a) * (8 + spikes)), y + (int) Math.round(Math.sin(a) * (8 + spikes)),
+                                path.equals("corona") ? 2 : 1, 0xFF2E2E2E);
+                    }
+                    disc(g, x, y, 8, 0xFF3A3A3A);
+                    disc(g, x, y, 6, 0xFF9E9E9E);
+                }
+            }
+        }
+    }
+}
+
+/*
+ * author:      Victoriamangles
+ * coding:      Victoriamangles
+ * description: Mikroskop-Ansichten (1.20.1)
+ */

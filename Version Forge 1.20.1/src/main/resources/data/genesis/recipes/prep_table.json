@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SBS",
+    "PPP",
+    "P P"
+  ],
+  "key": {
+    "S": {
+      "item": "genesis:glass_slide"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "P": {
+      "item": "genesis:lab_steel_plate"
+    }
+  },
+  "result": {
+    "item": "genesis:prep_table",
+    "count": 1
+  }
+}

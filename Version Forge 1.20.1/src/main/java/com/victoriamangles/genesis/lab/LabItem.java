@@ -29,12 +29,14 @@ public class LabItem extends Item {
         SampleInfo s = SampleData.read(stack);
         List<Component> out = new ArrayList<>();
         ChatFormatting g = ChatFormatting.GRAY;
-        if (!s.pathogen.isEmpty()) {
+        String path = SampleData.path(stack);
+        boolean raw = path != null && (path.startsWith("blood_sample") || path.equals("blood_smear") || path.equals("blood_culture"));
+        if (raw) {
+            // erst die Untersuchung zeigt, was in der Probe steckt
+        } else if (!s.pathogen.isEmpty()) {
             Component p = Component.translatable("pathogen.genesis." + s.pathogen);
             out.add((s.stage > 0 ? Component.translatable("tooltip.genesis.pathogen_stage", p, s.stage)
                     : Component.translatable("tooltip.genesis.pathogen", p)).withStyle(ChatFormatting.RED));
-        } else if ("blood_sample_player".equals(SampleData.path(stack)) && !s.source.isEmpty()) {
-            out.add(Component.translatable("tooltip.genesis.healthy").withStyle(ChatFormatting.GREEN));
         }
         if (!s.mob.isEmpty()) {
             String[] id = s.mob.split(":", 2);

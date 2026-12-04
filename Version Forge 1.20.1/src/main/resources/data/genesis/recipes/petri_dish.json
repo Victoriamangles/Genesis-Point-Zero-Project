@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G G",
+    " A ",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "A": {
+      "item": "minecraft:dried_kelp"
+    }
+  },
+  "result": {
+    "item": "genesis:petri_dish",
+    "count": 6
+  }
+}

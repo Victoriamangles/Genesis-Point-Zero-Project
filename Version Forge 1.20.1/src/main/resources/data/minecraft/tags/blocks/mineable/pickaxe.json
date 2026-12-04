@@ -9,6 +9,8 @@
     "genesis:galenica_table",
     "genesis:microscope",
     "genesis:hospital_bed",
-    "genesis:vaccine_fridge"
+    "genesis:vaccine_fridge",
+    "genesis:prep_table",
+    "genesis:electron_microscope"
   ]
 }

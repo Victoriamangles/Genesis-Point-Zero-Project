@@ -1,11 +1,6 @@
 package com.victoriamangles.genesis.machine;
 
-import com.victoriamangles.genesis.core.SampleInfo;
-import com.victoriamangles.genesis.lab.SampleData;
-import com.victoriamangles.genesis.pathogen.DataPathogen;
 import com.victoriamangles.genesis.player.PlayerDataEvents;
-import com.victoriamangles.genesislib.GenesisRegistries;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -26,8 +21,10 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 
-/** Mikroskop (Proben ansehen) und Krankenbett (Ruhe und Pflege). */
+/** Laborgeräte ohne eigenes Menü: Mikroskope, Probentisch, Krankenbett. */
 public class WardBlock extends HorizontalDirectionalBlock {
 
     private final String id;
@@ -53,15 +50,25 @@ public class WardBlock extends HorizontalDirectionalBlock {
         return switch (id) {
             case "hospital_bed" -> Block.box(0, 0, 0, 16, 9, 16);
             case "microscope" -> Block.box(3, 0, 3, 13, 15, 13);
+            case "prep_table" -> Block.box(0, 0, 0, 16, 14, 16);
             default -> Block.box(1, 0, 1, 15, 16, 15);
         };
     }
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (id.equals("microscope") || id.equals("electron_microscope")) {
+            if (level.isClientSide) {
+                ItemStack stack = player.getMainHandItem().copy();
+                boolean electron = id.equals("electron_microscope");
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.victoriamangles.genesis.client.MicroscopeScreen.open(stack, electron));
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         if (id.equals("hospital_bed")) rest(level, p);
-        else look(p, p.getItemInHand(hand));
+        else if (id.equals("prep_table")) PrepTable.prepare(p);
         return InteractionResult.CONSUME;
     }
 
@@ -76,31 +83,10 @@ public class WardBlock extends HorizontalDirectionalBlock {
         p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         p.sendSystemMessage(Component.translatable("message.genesis.bed.rest"));
     }
-
-    /** Lichtmikroskop: Bakterien, Pilze und Parasiten sind sichtbar, Viren sind dafür zu klein. */
-    private void look(ServerPlayer p, ItemStack stack) {
-        String item = SampleData.path(stack);
-        if (item == null || !item.startsWith("blood_sample")) {
-            p.sendSystemMessage(Component.translatable("message.genesis.microscope.need_sample"));
-            return;
-        }
-        SampleInfo s = SampleData.read(stack);
-        if (s.healthy()) {
-            p.sendSystemMessage(Component.translatable("message.genesis.microscope.clean").withStyle(ChatFormatting.GREEN));
-            return;
-        }
-        String path = s.pathogen.substring(s.pathogen.indexOf(':') + 1);
-        if (!(GenesisRegistries.pathogen("genesis:" + path) instanceof DataPathogen data) || data.kind().equals("virus")) {
-            p.sendSystemMessage(Component.translatable("message.genesis.microscope.too_small").withStyle(ChatFormatting.YELLOW));
-            return;
-        }
-        p.sendSystemMessage(Component.translatable("message.genesis.microscope.found",
-                Component.translatable("pathogen.genesis." + path)).withStyle(ChatFormatting.GOLD));
-    }
 }
 
 /*
  * author:      Victoriamangles
  * coding:      Victoriamangles
- * description: Mikroskop und Krankenbett (1.20.1)
+ * description: Mikroskope, Probentisch und Krankenbett (1.20.1)
  */

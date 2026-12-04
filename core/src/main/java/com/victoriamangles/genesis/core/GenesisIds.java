@@ -63,6 +63,10 @@ public final class GenesisIds {
         new Entry("oral_rehydration", Group.MEDICAL, 16, "Elektrolytlösung", "Oral Rehydration Salts"),
         new Entry("wound_antiseptic", Group.MEDICAL, 16, "Wunddesinfektion", "Wound Antiseptic"),
         new Entry("water_filter", Group.MEDICAL, 16, "Wasserfilter-Tabletten", "Water Purification Tablets"),
+        new Entry("glass_slide", Group.COMPONENT, 64, "Objektträger", "Glass Slide"),
+        new Entry("petri_dish", Group.COMPONENT, 64, "Agarplatte", "Agar Plate"),
+        new Entry("blood_smear", Group.MEDICAL, 16, "Blutausstrich", "Blood Smear"),
+        new Entry("blood_culture", Group.MEDICAL, 16, "Blutkultur", "Blood Culture"),
         // --- Schutzausrüstung (Rüstungsverhalten folgt in Phase 2, jetzt als Platzhalter-Items) ---
         new Entry("mask", Group.PROTECTION, 1, "Schutzmaske", "Face Mask"),
         new Entry("bioseal_helmet", Group.PROTECTION, 1, "BioSeal Helm", "BioSeal Helmet"),
@@ -140,6 +144,8 @@ public final class GenesisIds {
         new Entry("microscope", Group.MACHINE, 64, "Mikroskop", "Microscope"),
         new Entry("hospital_bed", Group.MACHINE, 64, "Krankenbett", "Hospital Bed"),
         new Entry("vaccine_fridge", Group.MACHINE, 64, "Impfstoff-Kühlschrank", "Vaccine Fridge"),
+        new Entry("prep_table", Group.MACHINE, 64, "Probentisch", "Preparation Table"),
+        new Entry("electron_microscope", Group.MACHINE, 64, "Elektronenmikroskop", "Electron Microscope"),
         new Entry("military_warheads_table", Group.MACHINE, 64, "Military Warheads Table", "Military Warheads Table"),
         new Entry("bioagent_dispenser", Group.MACHINE, 64, "Bioagent Dispenser", "Bioagent Dispenser")
     );

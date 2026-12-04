@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "genesis:block/electron_microscope"
+    },
+    "facing=east": {
+      "model": "genesis:block/electron_microscope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "genesis:block/electron_microscope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "genesis:block/electron_microscope",
+      "y": 270
+    }
+  }
+}
